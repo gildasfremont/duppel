@@ -2,33 +2,33 @@
 
 # Düppel
 
-Essayer et tester l'interface d'une application Mac sans Mac, pendant qu'une IA la développe.
+Try and test the interface of a Mac app without a Mac, while an AI builds it.
 
-*Düppel lets an AI agent test the web interface of a Mac app on Linux, without a Mac. The tool and its documentation are in French.*
+*The commands, their messages and [METHODE.md](METHODE.md), the full reference, are still in French. The translation has started with this page.*
 
-Une application Mac ne s'ouvre pas dans le cloud, où travaillent beaucoup d'agents. Sur un Mac, la tester prend l'écran et la souris. Düppel coupe le problème en deux :
+A Mac app doesn't open in the cloud, where many coding agents work. On a Mac, testing it takes over the screen and the mouse. Düppel splits the problem in two:
 
-- **sur le Mac**, une fois, il fait tourner l'application cachée, sur des données fictives, et note ses réponses ;
-- **partout ailleurs**, il ouvre la vraie interface dans un navigateur et répond à la place de l'application.
+- **on the Mac**, once, it runs the app hidden, on made-up data, and records its answers;
+- **everywhere else**, it opens the real interface in a browser and answers in the app's place.
 
-L'agent peut alors cliquer partout, comparer l'avant et l'après de chaque modification, et corriger, sans occuper votre ordinateur. Vous ouvrez la même interface dans votre navigateur. La page de présentation, avec des images : [duppel.gildas.fyi](https://duppel.gildas.fyi).
+The agent can then click everything, compare before and after each change, and fix what broke, without using your computer. You open the same interface in your own browser. The presentation page, in French, has pictures: [duppel.gildas.fyi](https://duppel.gildas.fyi).
 
-## Pour quelles applications
+## Which apps it works with
 
-**Il faut que l'interface soit une page web**, affichée dans la fenêtre par une `WKWebView`, et que tout ce qu'elle demande à l'application passe par un seul endroit. Une interface en SwiftUI ou en AppKit ne s'essaie pas ainsi. Le détail des conditions, et des applications auxquelles Düppel ne convient pas, est dans [METHODE.md](METHODE.md), « L'architecture que cela impose ».
+**The interface has to be a web page**, shown in the window by a `WKWebView`, by Tauri or by Electron, and everything it asks of the app has to go through a single place. An interface written in SwiftUI or AppKit can't be tested this way. The exact requirements, and the kinds of apps Düppel doesn't suit, are in [METHODE.md](METHODE.md), under “L'architecture que cela impose”.
 
-## Premier essai
+## First run
 
-Le dépôt contient une petite application de tâches, inventée, déjà branchée. Il faut Python 3.10 ou plus récent, et git.
+The repository includes a small to-do app, made up for the purpose and already connected. You need Python 3.10 or later, and git.
 
-Le copier, puis entrer dans son dossier ; toutes les commandes qui suivent s'y lancent :
+Clone it and move into its folder. Every command below runs from there:
 
 ```bash
 git clone https://github.com/gildasfremont/duppel.git
 cd duppel
 ```
 
-Sur un Mac :
+On a Mac:
 
 ```bash
 python3 -m venv .venv
@@ -37,68 +37,83 @@ pip install playwright
 playwright install webkit
 ```
 
-Sous Linux, rien à préparer : le premier outil qui en a besoin installe ce qui manque (voir « À savoir avant de le lancer »). Pour garder le Python du système intact, créez d'abord le même environnement virtuel que sur un Mac.
+On Linux there is nothing to prepare: the first tool that needs something installs it (see “Before you run it”). To leave the system Python untouched, create the same virtual environment as on a Mac first.
 
-Vérifier que le faux Mac répond comme le vrai (quelques secondes) :
+Check that the fake Mac answers like the real one (a few seconds):
 
 ```bash
 python3 methode/faux_mac.py exemple/contrat/app.json
 ```
 
-Ouvrir l'interface pour s'en servir ; la commande donne une adresse à ouvrir dans un navigateur, puis rend la main en quelques secondes. La page reste servie par un serveur en arrière-plan, qui se ferme seul après 30 minutes sans personne pour la regarder ; pour le fermer tout de suite :
+Open the interface and use it. The command prints an address to open in a browser, then returns after a few seconds. A background server keeps serving the page, and closes by itself after 30 minutes with nobody looking at it. The second command closes it right away:
 
 ```bash
 python3 methode/fenetre.py exemple/contrat/app.json
 python3 methode/fenetre.py --arreter
 ```
 
-Laisser l'outil cliquer sur tout, dans chaque écran et chaque taille de fenêtre (une à plusieurs minutes) :
+Let the tool click everything, on every screen and at every window size (one to several minutes):
 
 ```bash
 python3 methode/interface.py exemple/contrat/app.json
 ```
 
-## Sur votre application
+## The commands, in English
 
-Avec Claude Code, déclarez le serveur MCP, une fois pour tous vos projets :
+| Command | What it does |
+|---|---|
+| `faux_mac.py` | Replays on the fake Mac the checks recorded on the real app, and compares the answers |
+| `fenetre.py` | Serves the interface so that you can use it |
+| `interface.py` | Clicks through every screen and reports what is hidden, dead or broken |
+| `comparer.py` | Compares every screen before and after a change |
+| `visiter.py` | Puts every screen side by side on contact sheets |
+| `incoherences.py` | Looks for screens that disagree with each other |
+| `piloter.py` | Lets an agent drive the interface freely |
+| `photographier.py` | Retakes the screenshots you described, for each version |
+| `cote_mac.py` | On a Mac: runs the real app, hidden, and checks its answers |
+
+## With your own app
+
+With Claude Code, register the MCP server once for all your projects:
 
 ```bash
-claude mcp add --scope user duppel -- python3 <chemin de ce dépôt>/methode/serveur_mcp.py
+claude mcp add --scope user duppel -- python3 <path to this repository>/methode/serveur_mcp.py
 ```
 
-Si vous avez créé un environnement virtuel, remplacez `python3` par `<chemin de ce dépôt>/.venv/bin/python3`.
+If you created a virtual environment, replace `python3` with `<path to this repository>/.venv/bin/python3`.
 
-Demandez ensuite à l'agent, dans votre projet : « Utilise Düppel pour tester cette app. » Il lit le guide, dit si l'application s'y prête, puis la branche réglage par réglage. Tout autre agent qui parle MCP peut s'en servir, et chaque outil se lance aussi à la main. La marche à suivre est dans [METHODE.md](METHODE.md), « La reprendre pour une autre application ».
+Then ask the agent, in your project: “Use Düppel to test this app.” It reads the guide, tells you whether the app is a good fit, then connects it setting by setting. Any other agent that speaks MCP can use it, and every tool also runs by hand. The steps are in [METHODE.md](METHODE.md), under “La reprendre pour une autre application”.
 
-## À savoir avant de le lancer
+## Before you run it
 
-Düppel exécute du code sur votre machine. Voici ses effets :
+Düppel runs code on your machine. This is what it does there:
 
-- il lance votre application cachée, quand vous essayez le côté Mac. Ses actions sont réelles, sur les données que vous lui donnez : prenez des données fictives. Le réglage `bac` l'enferme (`sandbox-exec`) : elle ne lit plus votre dossier personnel hors du projet, n'écrit que dans les dossiers temporaires, ne joint ni vos contacts, ni votre agenda, ni vos photos, ni le trousseau, et ses connexions sortantes sont refusées. Ce n'est pas une coupure totale du réseau : les noms de domaine se résolvent encore, et elle peut ouvrir un port sur votre poste ;
-- sous Linux, s'il manque Playwright ou WebKit, le premier outil qui en a besoin les installe : Playwright par `pip` dans le Python qui le lance (avec `--break-system-packages` si la distribution protège le sien), les bibliothèques du système par `apt-get`, en administrateur ou par `sudo` sans mot de passe, et WebKit depuis le site de Playwright, ou, s'il est refusé, depuis l'image Playwright de Microsoft (`mcr.microsoft.com`). Sur un Mac, rien ne s'installe seul : l'outil dit la commande à lancer ;
-- sur un Mac, il compile une petite bibliothèque (`methode/invisible.m`) et la charge dans le WebKit de Playwright, pour que sa fenêtre reste transparente. Il ne touche pas à Safari ;
-- `fenetre` laisse tourner un serveur en arrière-plan, un seul par poste, qui n'écoute que votre poste (`127.0.0.1`). Il se ferme après 30 minutes sans personne pour regarder la page, ou par `fenetre.py --arreter` ; son adresse et son journal sont dans le dossier temporaire (`duppel-atelier-<vous>`) ;
-- les comparaisons d'écrans gardent leurs images dans le dossier temporaire, pour les 10 dernières versions ;
-- `installer` écrit dans votre projet : `outils/duppel`, `.claude/skills` et `.mcp.json` ;
-- `ensemble`, pour que plusieurs agents travaillent ensemble, commite et pousse la branche courante de votre projet, jamais une autre. Sur la branche principale, il refuse sans votre demande. La phrase qu'un agent annonce devient un fichier `travaux/*.json` et un message de commit : publics si votre dépôt l'est ;
-- `ensemble` et la page d'essai (`fenetre`, toutes les 10 s tant qu'on la regarde) lisent les branches de votre dépôt distant, rangées à part (`refs/duppel/*`) ; pour fusionner, `ensemble` (en prenant le travail des autres) et la page d'essai complètent un clone écourté. `attente`, et le bouton « Mettre à jour » de la page, écrivent `attente.json` dans votre projet. Les autres outils ne joignent pas le réseau ;
-- au démarrage, le serveur MCP demande au dépôt d'où vous avez copié Düppel (`git ls-remote`, sur GitHub si vous l'avez pris ici) s'il a une version plus récente ; si oui, il la reçoit dans un dossier temporaire pour dire ce qui a changé ;
-- sous Linux, les installations ci-dessus téléchargent leurs paquets. Aucune autre donnée ne part.
+- It launches your app, hidden, when you test the Mac side. Its actions are real, on the data you give it, so give it made-up data. The `bac` setting confines it (`sandbox-exec`): it can no longer read your home folder outside the project, it writes only to temporary folders, it can't reach your contacts, calendar, photos or keychain, and its outgoing connections are refused. This is not a complete network cut-off: domain names still resolve, and the app can open a port on your machine.
+- On Linux, if Playwright or WebKit is missing, the first tool that needs them installs them: Playwright with `pip`, into the Python that runs it (with `--break-system-packages` if the distribution protects its own); the system libraries with `apt-get`, as root or through `sudo`; and WebKit from Playwright's site or, if that is refused, from Microsoft's Playwright image (`mcr.microsoft.com`). On a Mac nothing installs itself: the tool tells you which command to run.
+- On a Mac, it compiles a small library (`methode/invisible.m`) and loads it into Playwright's WebKit, so that its window stays transparent. It doesn't touch Safari.
+- `fenetre` leaves one background server running per machine, listening only on that machine (`127.0.0.1`). It closes after 30 minutes with nobody looking at the page, or with `fenetre.py --arreter`. Its address and log are in the temporary folder (`duppel-atelier-<you>`).
+- Screen comparisons keep their images in the temporary folder, for the last 10 versions.
+- `installer` writes to your project: `outils/duppel`, `.claude/skills` and `.mcp.json`.
+- `attente`, and the page's “Mettre à jour” (Update) button, write `attente.json` to your project.
+- `ensemble`, which lets several agents work together, commits and pushes your project's current branch, never another one. On the main branch it refuses unless you ask for it. The sentence an agent announces becomes a `travaux/*.json` file and a commit message, both public if your repository is.
+- `ensemble` and the test page (`fenetre`, every 10 s while someone is looking) read the branches of your remote repository and store them separately (`refs/duppel/*`). To merge, they complete a shallow clone. The other tools don't use the network.
+- At startup, the MCP server asks the repository you cloned Düppel from (`git ls-remote`, on GitHub if you got it here) whether there is a newer version. If there is, it fetches it into a temporary folder to count how far behind you are.
+- On Linux, the installations above download their packages. No other data leaves your machine.
 
-Les réponses notées sont enregistrées avec votre projet. Si vous avez pris de vraies données, elles y sont aussi.
+The recorded answers are saved with your project. If you recorded them on real data, that data is in there too.
 
-`methode/symboles.py` fait dessiner par macOS les icônes SF Symbols que votre interface demande. Ces dessins appartiennent à Apple, qui en limite l'usage : lisez sa licence avant de les publier. Ce dépôt n'en contient aucun.
+`methode/symboles.py` has macOS draw the SF Symbols icons your interface asks for. Those drawings belong to Apple, which restricts their use: read its licence before you publish them. This repository contains none.
 
-## État du projet
+## Project status
 
-C'est un projet personnel, publié tel quel, sans garantie ni promesse de suivi. Ses noms et ses réglages peuvent changer sans préavis.
+This is a personal project, published as is, with no warranty and no promise of support. Names and settings may change without notice.
 
-Ce dépôt est une copie, refaite à chaque avancée depuis le dépôt où l'outil se développe. Une demande de fusion ne peut donc pas y être acceptée directement ; une *issue* qui décrit le cas est la bienvenue, sans certitude de réponse.
+This repository is a copy, rebuilt after each step from the repository where the tool is developed, so pull requests can't be merged here directly. An issue describing your case is welcome, in English or French, though I may not reply.
 
-Düppel n'est lié ni à Apple, ni à Anthropic, ni à Microsoft.
+Düppel is not affiliated with Apple, Anthropic or Microsoft.
 
 ## Licence
 
-[MIT](LICENSE) : vous pouvez l'utiliser, le modifier et le redistribuer, même dans un produit payant, en gardant la mention de l'auteur.
+[MIT](LICENSE): you may use it, change it and redistribute it, even in a paid product, as long as you keep the author's notice.
 
-Les polices de `methode/` (`police.woff2`, `police-chasse-fixe.woff2`) ne sont pas sous MIT : chacune garde sa licence, posée à côté d'elle (`police-licence.txt`, `police-chasse-fixe-licence.txt`).
+The fonts in `methode/` (`police.woff2`, `police-chasse-fixe.woff2`) are not under MIT. Each keeps its own licence, stored next to it (`police-licence.txt`, `police-chasse-fixe-licence.txt`).
