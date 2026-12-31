@@ -4,14 +4,14 @@
 
 Try and test the interface of a Mac app without a Mac, while an AI builds it.
 
-*[METHODE.md](METHODE.md), the full reference, is in English. The commands, their options and their messages are still in French; the English table below says what each one does.*
+*[METHODE.md](METHODE.md) is the full reference. A few file names are still in French.*
 
 A Mac app doesn't open in the cloud, where many coding agents work. On a Mac, testing it takes over the screen and the mouse. Düppel splits the problem in two:
 
 - **on the Mac**, once, it runs the app hidden, on made-up data, and records its answers;
 - **everywhere else**, it opens the real interface in a browser and answers in the app's place.
 
-The agent can then click everything, compare before and after each change, and fix what broke, without using your computer. You open the same interface in your own browser. The presentation page, in French, has pictures: [duppel.gildas.fyi](https://duppel.gildas.fyi).
+The agent can then click everything, compare before and after each change, and fix what broke, without using your computer. You open the same interface in your own browser. The [presentation page](https://duppel.gildas.fyi/en/) shows it in pictures.
 
 ## Which apps it works with
 

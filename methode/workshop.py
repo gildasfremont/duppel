@@ -149,8 +149,9 @@ class App:
         for b in l:
             conflit, neuf = self.fusionner(d, tete, b["ref"])
             if conflit:
-                # With whom: the first branch already in that touches the same files.
-                avec_qui = next((x["cle"] for x in l if x["cle"] in r["dedans"] and d.touches(x["ref"], b["ref"]) & set(conflit)), d.principale)
+                # With whom: the first branch already in that conflicts with it on its own; failing that, the first that touches the same files.
+                voisins = [x for x in l if x["cle"] in r["dedans"] and d.touches(x["ref"], b["ref"]) & set(conflit)]
+                avec_qui = next((x["cle"] for x in voisins if self.fusionner(d, x["ref"], b["ref"])[0]), voisins[0]["cle"] if voisins else d.principale)
                 r["dehors"].append({"cle": b["cle"], "avec": avec_qui, "fichiers": conflit})
                 continue
             tete = neuf

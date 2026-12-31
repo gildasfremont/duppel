@@ -4,7 +4,7 @@ Düppel's reference text. To discover it and run a first test: [README.md](READM
 
 Düppel tests a Mac app built with an AI, in two halves. Everything that depends on the machine is checked on the Mac, with the app hidden. Everything you can see and click is checked on Linux, on a cloud machine, with no Mac at all.
 
-The tools are in `methode/`. `example/` is a small to-do app, made up for the purpose, that shows them at work. The commands, options, file names and keys are still in French: they change later, and the French names will keep working. The example app's names and labels are quoted as the code has them today.
+The tools are in `methode/`. `example/` is a small to-do app, made up for the purpose, that shows them at work. The commands, options and keys are in English, and their former French names keep working. A few file names are still in French. The example app's names and labels are quoted as the code has them today.
 
 ## The problem
 
