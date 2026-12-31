@@ -1,31 +1,31 @@
 import AppKit
 import WebKit
 
-/// Le banc : l'application se laisse interroger ligne par ligne, sans rien montrer. Elle n'a ni icône dans le Dock, ni menu, ni
-/// focus (`.prohibited`), et sa fenêtre n'est jamais affichée.
+/// The bench: the app lets itself be queried line by line, without showing anything. It has no Dock icon, no menu, no
+/// focus (`.prohibited`), and its window is never shown.
 ///
-///     message <json>   comme si l'interface l'avait envoyé ; la réponse sort par « reponse <json> »
-///     neuf             revenir aux données fictives de départ
-///     fenetre          la place des feux, la plus petite taille, et ce qui se voit à l'écran, ou s'y est vu (rien, attendu)
-///     interface        ce que la vraie interface a demandé depuis son ouverture, le texte qu'elle montre, combien de pages elle
-///                      emboîte ou pose à côté, et le texte de chaque page emboîtée ou posée qui a parlé au cœur
-///     apart            les autres fenêtres de l'app, cachées elles aussi : pour chacune, l'adresse de sa page, la place de ses
-///                      feux, sa taille, sa plus petite taille, ce que sa page montre et ce qu'elle a demandé
-///     places l h p [f] chaque vue web de la fenêtre, à cette taille de contenu, en plein écran (p = 1) ou non : son adresse,
-///                      sa place, si elle se voit, dans l'ordre où elles se recouvrent ; avec f, la photo de la fenêtre, écrite là
-///     temoin           le texte d'une page témoin, sans rien de l'application : vide, c'est le poste qui n'affiche aucune page
+///     message <json>   as if the interface had sent it; the reply comes out as "reponse <json>"
+///     neuf             go back to the starting made-up data
+///     fenetre          where the traffic lights are, the minimum size, and what is visible on screen, or was (nothing, expected)
+///     interface        what the real interface has asked since it opened, the text it shows, how many pages it nests or
+///                      places beside it, and the text of each nested or placed page that talked to the core
+///     apart            the app's other windows, hidden too: for each, its page's URL, where its traffic lights are, its size,
+///                      its minimum size, what its page shows and what it asked
+///     places w h p [f] each web view of the window, at this content size, full screen (p = 1) or not: its URL, its frame,
+///                      whether it is visible, in stacking order; with f, a capture of the window, written there
+///     temoin           the text of a control page, with nothing of the app: empty means this computer shows no page at all
 ///
-/// Chaque ordre fini se dit par « ok <n> » : l'essai attend cet accusé, jamais un délai.
+/// Each finished command is acknowledged with "ok <n>": the test waits for this acknowledgement, never for a delay.
 @MainActor public enum Banc {
     static var temoin: Temoin?
     private static var autres: () -> [Fenetre] = { [] }
-    /// Les fenêtres vues à l'écran après chaque ordre, même reparties depuis : un passage bref compte aussi.
+    /// The windows seen on screen after each command, even if gone since: a brief appearance counts too.
     static var vues: [String: String] = [:]
 
-    /// À appeler avant de créer la première fenêtre : chacune garde alors ce que sa page demande.
+    /// Call before creating the first window: each one then keeps what its page asks.
     public static func preparer() { Fenetre.essai = true }
 
-    /// `autres` : les fenêtres ouvertes en plus de la principale, à cet instant. Au banc, l'application les crée sans les montrer.
+    /// `autres`: the windows open besides the main one, at this moment. On the bench, the app creates them without showing them.
     public static func lancer(coeur: Coeur, pont: Pont, fenetre f: Fenetre, autres: @escaping () -> [Fenetre] = { [] }) -> Never {
         self.autres = autres
         Fenetre.essai = true
@@ -39,7 +39,7 @@ import WebKit
             while let l = readLine() {
                 n += 1
                 let numero = n
-                // Un ordre après l'autre : le suivant n'est lu qu'une fois celui-ci fini.
+                // One command after another: the next is read only once this one is finished.
                 let fini = DispatchSemaphore(value: 0)
                 DispatchQueue.main.async {
                     MainActor.assumeIsolated {
@@ -48,17 +48,17 @@ import WebKit
                 }
                 fini.wait()
             }
-            // L'essai est parti : l'app cachée ne lui survit pas.
+            // The test has gone: the hidden app doesn't outlive it.
             exit(0)
         }
         app.run()
         exit(0)
     }
 
-    /// Chaque fenêtre visible, nommée : sa classe, son titre, sa place, et l'ordre après lequel elle est apparue.
+    /// Each visible window, named: its class, its title, its frame, and the command after which it appeared.
     private static func regarder(_ ordre: String) {
         for w in NSApp.windows where w.isVisible {
-            let nom = "\(type(of: w)) « \(w.title) » \(Int(w.frame.width))×\(Int(w.frame.height)) en \(Int(w.frame.minX)),\(Int(w.frame.minY)), niveau \(w.level.rawValue), opacité \(w.alphaValue)"
+            let nom = "\(type(of: w)) “\(w.title)” \(Int(w.frame.width))×\(Int(w.frame.height)) at \(Int(w.frame.minX)),\(Int(w.frame.minY)), level \(w.level.rawValue), opacity \(w.alphaValue)"
             if vues[nom] == nil { vues[nom] = String(ordre.prefix(80)) }
         }
     }
@@ -77,7 +77,7 @@ import WebKit
             let m = f.fenetre.minSize
             dire("fenetre", ["feux": f.feux, "tailleMin": [Int(m.width), Int(m.height)],
                              "visibles": NSApp.windows.filter(\.isVisible).count, "devant": NSApp.isActive,
-                             "vues": vues.map { "\($0.key), après « \($0.value) »" }.sorted()])
+                             "vues": vues.map { "\($0.key), after “\($0.value)”" }.sorted()])
         case "interface":
             f.compter { texte, emboitees in
                 f.textesDesCadres { c in
@@ -87,7 +87,7 @@ import WebKit
             }
             return
         case "apart":
-            // Une fenêtre après l'autre : la page de chacune rend son texte à son rythme.
+            // One window after another: each one's page returns its text at its own pace.
             var l: [[String: Any]] = []
             func suivante(_ reste: ArraySlice<Fenetre>) {
                 guard let g = reste.first else { dire("apart", ["fenetres": l]); return fini() }
@@ -101,8 +101,8 @@ import WebKit
             suivante(autres()[...])
             return
         case "places":
-            // places <largeur> <hauteur> <plein écran : 0 ou 1> [<photo.png>] : la fenêtre cachée mise à cette taille de contenu,
-            // en plein écran ou non (comme si elle y passait, sans rien montrer), sa mise en page posée, puis chaque vue web.
+            // places <width> <height> <full screen: 0 or 1> [<photo.png>]: the hidden window set to this content size, full
+            // screen or not (as if it went there, without showing anything), its layout done, then each web view.
             let m = l.split(separator: " ").dropFirst().map(String.init)
             guard m.count >= 3, let lg = Double(m[0]), let ht = Double(m[1]) else { break }
             let avant = (f.fenetre.contentView?.bounds.size ?? f.fenetre.frame.size, f.pleinEcran), plein = m[2] == "1"
@@ -119,7 +119,7 @@ import WebKit
             }
             return
         case "temoin":
-            // Sur un poste qui ne démarre pas WebKit, la page ne finit jamais de charger : on dit où elle en est, sans l'attendre.
+            // On a computer where WebKit doesn't start, the page never finishes loading: report how far it got, without waiting.
             let t = temoin ?? Temoin()
             temoin = t
             guard t.chargee else {
@@ -127,12 +127,12 @@ import WebKit
                 break
             }
             t.vue.evaluateJavaScript("document.body ? document.body.innerText : ''") { x, e in
-                dire("temoin", ["attendu": Temoin.texte, "texte": x as? String ?? "", "etat": e.map { "\($0.localizedDescription)" } ?? "chargée"])
+                dire("temoin", ["attendu": Temoin.texte, "texte": x as? String ?? "", "etat": e.map { "\($0.localizedDescription)" } ?? "loaded"])
                 fini()
             }
             return
         default:
-            FileHandle.standardError.write(Data("ordre inconnu : \(ordre)\n".utf8))
+            FileHandle.standardError.write(Data("unknown command: \(ordre)\n".utf8))
         }
         fini()
     }
@@ -144,10 +144,10 @@ import WebKit
     }
 }
 
-/// La pastille des Outils d'écriture. Dès qu'un texte est sélectionné dans la page (une modale qui remplit son champ), WebKit demande
-/// à macOS de la poser à côté, dans une fenêtre accrochée à celle de l'app ; accrochée, elle fait venir la fenêtre cachée à l'écran.
-/// `writingToolsBehavior = .none` ne l'arrête pas (vu sur macOS 27.2). Au banc, cette fenêtre-là, et elle seule, ne s'affiche pas :
-/// toute autre se voit, et M5 la compte.
+/// The Writing Tools badge. As soon as text is selected in the page (a modal that fills its field), WebKit asks macOS to place
+/// it alongside, in a window attached to the app's; once attached, it brings the hidden window on screen.
+/// `writingToolsBehavior = .none` doesn't stop it (seen on macOS 27.2). On the bench, that window, and that window only, is not
+/// shown: any other is visible, and M5 counts it.
 extension NSWindow {
     static func sansPastille() {
         for (a, b) in [(#selector(NSWindow.order(_:relativeTo:)), #selector(NSWindow.bancOrder(_:relativeTo:))),
@@ -156,7 +156,7 @@ extension NSWindow {
         }
     }
     private var estPastille: Bool { NSStringFromClass(type(of: self)) == "WTAffordanceWindow" }
-    // Les deux noms sont échangés : s'appeler ici, c'est appeler la fonction d'AppKit.
+    // The two names are swapped: calling itself here calls AppKit's function.
     @objc private dynamic func bancOrder(_ place: NSWindow.OrderingMode, relativeTo autre: Int) {
         if place == .out || !estPastille { bancOrder(place, relativeTo: autre) }
     }
@@ -165,12 +165,12 @@ extension NSWindow {
     }
 }
 
-/// Une page témoin, sans rien de l'application : si elle ne s'affiche pas, c'est le poste qui n'affiche aucune page.
+/// A control page, with nothing of the app: if it doesn't display, this computer displays no page at all.
 @MainActor final class Temoin: NSObject, WKNavigationDelegate {
-    static let texte = "témoin"
+    static let texte = "control"
     let vue = WKWebView(frame: NSRect(x: 0, y: 0, width: 200, height: 100), configuration: WKWebViewConfiguration())
     private(set) var chargee = false
-    private(set) var etat = "en chargement"
+    private(set) var etat = "en chargement"   // compared by cote_mac.py: renamed along with the bench protocol
 
     override init() {
         super.init()
@@ -179,7 +179,7 @@ extension NSWindow {
     }
 
     func webView(_ w: WKWebView, didFinish n: WKNavigation!) { chargee = true }
-    func webView(_ w: WKWebView, didFail n: WKNavigation!, withError e: Error) { etat = "échec : \(e.localizedDescription)" }
-    func webView(_ w: WKWebView, didFailProvisionalNavigation n: WKNavigation!, withError e: Error) { etat = "échec : \(e.localizedDescription)" }
-    func webViewWebContentProcessDidTerminate(_ w: WKWebView) { etat = "le processus de la page s'est arrêté" }
+    func webView(_ w: WKWebView, didFail n: WKNavigation!, withError e: Error) { etat = "failed: \(e.localizedDescription)" }
+    func webView(_ w: WKWebView, didFailProvisionalNavigation n: WKNavigation!, withError e: Error) { etat = "failed: \(e.localizedDescription)" }
+    func webViewWebContentProcessDidTerminate(_ w: WKWebView) { etat = "the page's process stopped" }
 }

@@ -2,7 +2,7 @@
 name = "duppel"
 version = "0.0.0"
 edition = "2021"
-description = "Le banc de Düppel pour une application Tauri : l'app se laisse interroger ligne par ligne, sans rien montrer."
+description = "Düppel's bench for a Tauri app: the app lets itself be queried line by line, without showing anything."
 publish = false
 
 [dependencies]
@@ -14,8 +14,8 @@ objc2 = "0.6"
 objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSButton", "NSControl", "NSGraphics", "NSResponder", "NSView", "NSWindow", "NSRunningApplication"] }
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSGeometry", "NSString"] }
 
-# Hors de macOS : de quoi vérifier le cœur sans Mac, sous Linux (WebKitGTK). Les versions de Tauri, celles de 2.x qui en ont deux :
-# l'extension prend celles que l'app a déjà, sans la faire changer de version de Tauri.
+# Outside macOS: what it takes to check the core without a Mac, on Linux (WebKitGTK). Tauri's versions, those of 2.x that have two:
+# the plugin takes the ones the app already has, without making it change Tauri version.
 [target.'cfg(not(target_os = "macos"))'.dependencies]
 gtk = ">=0.18, <0.20"
 webkit2gtk = ">=2, <4"

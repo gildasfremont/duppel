@@ -1,4 +1,4 @@
-//! La part du banc propre à macOS : les feux, la pastille des Outils d'écriture, les fenêtres vues à l'écran, la page témoin.
+//! The macOS-specific part of the bench: the traffic lights, the Writing Tools badge, the windows seen on screen, the control page.
 use super::TEMOIN;
 use objc2::{msg_send, rc::Retained, runtime::{AnyClass, AnyObject, Imp, Sel}, sel, MainThreadMarker};
 use objc2_app_kit::{NSApplication, NSWindow, NSWindowButton};
@@ -7,13 +7,13 @@ use serde_json::{json, Value};
 use std::sync::OnceLock;
 use tauri::{ActivationPolicy, AppHandle, WebviewWindow};
 
-/// Au banc : ni icône dans le Dock, ni menu, ni focus, et pas de pastille.
+/// On the bench: no Dock icon, no menu, no focus, and no badge.
 pub fn preparer(app: &AppHandle) -> tauri::Result<()> {
     sans_pastille();
     app.set_activation_policy(ActivationPolicy::Prohibited)
 }
 
-/// Combien de fenêtres de l'app se voient à l'écran, et si elle est passée devant.
+/// How many of the app's windows are visible on screen, and whether it came to the front.
 pub fn ecran(_: &AppHandle) -> (usize, bool) {
     let a = NSApplication::sharedApplication(MainThreadMarker::new().unwrap());
     (a.windows().iter().filter(|w| w.isVisible()).count(), a.isActive())
@@ -21,7 +21,7 @@ pub fn ecran(_: &AppHandle) -> (usize, bool) {
 
 fn ns(w: &WebviewWindow) -> Option<Retained<NSWindow>> { unsafe { Retained::retain(w.ns_window().ok()?.cast()) } }
 
-/// Les feux dans l'interface, mesurés sur la vraie fenêtre : gauche, haut, droite, bas, depuis le coin haut gauche.
+/// The traffic lights in the interface, measured on the real window: left, top, right, bottom, from the top-left corner.
 pub fn mesures(w: &WebviewWindow) -> Value {
     let Some(w) = ns(w) else { return json!({}) };
     let t = w.contentView().map(|v| v.bounds().size).unwrap_or_default();
@@ -37,19 +37,19 @@ pub fn mesures(w: &WebviewWindow) -> Value {
     })
 }
 
-/// Une fenêtre cachée a déjà sa taille : rien à faire.
+/// A hidden window already has its size: nothing to do.
 pub fn disposer(_: &WebviewWindow) {}
 
-/// Chaque fenêtre visible, nommée.
+/// Each visible window, named.
 pub fn visibles(_: &AppHandle) -> Vec<String> {
     NSApplication::sharedApplication(MainThreadMarker::new().unwrap()).windows().iter().filter(|w| w.isVisible()).map(|w| {
         let r = w.frame();
-        format!("{} « {} » {}×{} en {},{}", w.class().name().to_string_lossy(), w.title(), r.size.width, r.size.height, r.origin.x, r.origin.y)
+        format!("{} “{}” {}×{} at {},{}", w.class().name().to_string_lossy(), w.title(), r.size.width, r.size.height, r.origin.x, r.origin.y)
     }).collect()
 }
 
-/// Une page sans rien de l'application, dans une vue de WebKit créée ici : son titre une fois chargée, sinon rien. Tauri n'y est pour
-/// rien, et ne répond d'ailleurs jamais sur une page vide (`about:blank`).
+/// A page with nothing of the app, in a WebKit view created here: its title once loaded, otherwise nothing. Tauri plays no part,
+/// and in any case never responds on an empty page (`about:blank`).
 pub fn temoin() -> String {
     thread_local!(static VUE: Option<Retained<AnyObject>> = AnyClass::get(c"WKWebView").map(|c| unsafe {
         let v: Retained<AnyObject> = msg_send![c, new];
@@ -60,8 +60,8 @@ pub fn temoin() -> String {
     VUE.with(|v| v.as_ref().and_then(|v| unsafe { msg_send![&**v, title] }).map(|t: Retained<NSString>| t.to_string()).unwrap_or_default())
 }
 
-/// La pastille des Outils d'écriture, que WebKit accroche à une fenêtre cachée dès qu'un texte y est sélectionné, ce qui la fait venir
-/// à l'écran (voir `sansPastille` dans Banc.swift). Au banc, elle seule ne s'affiche pas : toute autre fenêtre se voit et se compte.
+/// The Writing Tools badge, which WebKit attaches to a hidden window as soon as text is selected in it, which brings the window on
+/// screen (see `sansPastille` in Banc.swift). On the bench, it alone is not displayed: any other window is visible and counted.
 fn sans_pastille() {
     static ORDER: OnceLock<Imp> = OnceLock::new();
     static ENFANT: OnceLock<Imp> = OnceLock::new();

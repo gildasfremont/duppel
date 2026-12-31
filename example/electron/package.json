@@ -1,0 +1,9 @@
+{
+  "name": "tasks-electron",
+  "private": true,
+  "description": "The example app built with Electron: the same interface and the same contract as the Swift one, with a core in JavaScript.",
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "45.8.3"
+  }
+}

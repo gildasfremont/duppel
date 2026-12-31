@@ -1,6 +1,6 @@
-// Glissé dans le WebKit des essais, sur un Mac : ses fenêtres sont transparentes, et les clics passent au travers.
-// Sans fenêtre demandée, WebKit en ouvre quand même une, posée loin de l'écran ; quand les écrans changent, macOS peut la ramener
-// à la vue (arrivé le 31 décembre 2026). Les images ne changent pas : elles viennent de WebKit, pas de l'écran.
+// Injected into the tests' WebKit, on a Mac: its windows are transparent, and clicks pass through them.
+// With no window asked for, WebKit opens one anyway, placed far off screen; when the displays change, macOS can bring it back
+// into view (happened on 31 December 2026). Screenshots don't change: they come from WebKit, not from the screen.
 #import <AppKit/AppKit.h>
 #import <objc/runtime.h>
 

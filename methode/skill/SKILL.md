@@ -1,51 +1,51 @@
 ---
 name: web-ou-recompilation
-description: Avant de modifier une application Mac dont l'interface est une page web, savoir et dire si la remarque se règle tout de suite dans le web ou demande une recompilation. À suivre dès qu'une personne commente l'app (« ça va pas », « déplace ça », « ajoute… », « pourquoi c'est lent »), avant de toucher au moindre fichier, et avant de lancer une compilation.
+description: Before changing a Mac app whose interface is a web page, know and say whether the note is settled right away in the web or needs a rebuild. To follow as soon as a person comments on the app ("that's not right", "move this", "add…", "why is it slow"), before touching any file, and before starting a build.
 ---
 
-<!-- Source : le dépôt de Düppel, methode/skill/SKILL.md. Posé dans le projet par `installer`, pour que la session le trouve seule. Descend : une retouche se propose au dépôt de Düppel. -->
+<!-- Source: the Düppel repository, methode/skill/SKILL.md. Put into the project by `install`, so the session finds it on its own. Direction: down; an edit is suggested to the Düppel repository. -->
 
-# Web ou recompilation
+# Web or rebuild
 
-La personne regarde son app et commente. Une retouche du web se voit aussitôt ; une recompilation la fait attendre et peut lui prendre son app. Elle ne s'y prépare pas de la même façon : elle doit savoir laquelle vient **avant** la modification.
+The person looks at their app and comments. A web edit shows at once; a rebuild makes them wait and can take their app away from them. They don't prepare for it the same way: they need to know which one is coming **before** the change.
 
-## À chaque remarque
+## At each note
 
-1. **Traduire la remarque en besoins** : quelle donnée l'écran doit montrer, quelle action il doit demander, quels fichiers changeront. Lire l'interface et le contrat s'il le faut ; ne rien écrire encore.
-2. **Classer** : l'outil `prevoir` de Düppel, toutes les remarques du message en un seul appel. Une donnée ou une action absente du contrat se nomme quand même, sous le nom qu'elle aurait (`taches.epinglee`) : c'est elle qui fait la différence. Sans l'outil : `python3 outils/duppel/methode/prevoir.py <app.json> "<remarque> => <besoins, fichiers>"`.
-3. **L'annoncer aussitôt** : un message à la personne, une ligne par remarque, écrit juste après `prevoir` et avant tout autre outil. L'outil le rend tout prêt. Le compte rendu final ne le remplace pas : elle aurait attendu sans savoir. Puis agir :
+1. **Turn the note into needs**: what data the screen must show, what action it must ask for, which files will change. Read the interface and the contract if needed; don't write anything yet.
+2. **Classify**: Düppel's `plan` tool, all the notes of the message in a single call. A piece of data or an action missing from the contract is still named, under the name it would have (`tasks.pinned`): that is what makes the difference. Without the tool: `python3 outils/duppel/methode/plan.py <app.json> "<note> => <needs, files>"`.
+3. **Announce it at once**: a message to the person, one line per note, written right after `plan` and before any other tool. The tool returns it ready. The final report doesn't replace it: they would have waited without knowing. Then act:
 
-| Verdict | Suite |
+| Verdict | Next |
 |---|---|
-| Immédiat | Le faire, sans attendre de réponse. L'inscrire avec `attente`, `sansMac`, tant que l'app ne l'a pas |
-| Recompilation | Ne pas compiler. L'inscrire avec l'outil `attente` : elle rejoint les autres dans la barre de la page d'essai |
-| Les deux | Faire d'abord la part web et la montrer devant le faux Mac, en disant qu'elle est simulée. Le reste s'inscrit avec `attente` |
-| Inconnu | Lire le code du cœur, puis annoncer. Ne pas parier sur « immédiat » |
+| Instant | Do it, without waiting for an answer. List it with `pending`, `webOnly`, as long as the app doesn't have it |
+| Rebuild | Don't build. List it with the `pending` tool: it joins the others in the bar of the test page |
+| Both | Do the web part first and show it in front of the fake Mac, saying that it is simulated. The rest is listed with `pending` |
+| Unknown | Read the core's code, then announce. Don't bet on "instant" |
 
-L'annonce ne donne une durée que si elle a été mesurée. L'outil la rend quand la fiche la porte.
+The announcement only gives a duration if it was measured. The tool returns it when the manifest carries it.
 
-## Pièges
+## Pitfalls
 
-- **Un nom déjà au contrat ne suffit pas.** Une valeur nouvelle (une quatrième priorité), un calcul, un tri fait par le cœur, une règle de refus : c'est le cœur, donc une recompilation.
-- **Un besoin du cœur ne se cache pas dans le web.** Une donnée gardée par la page seule (`localStorage`, une variable) disparaît ou contredit l'app. Elle ne convient que pour un état propre à l'écran : un filtre, un panneau replié. Sinon, dire que c'est une recompilation.
-- **Découverte en cours de route.** Si le travail annoncé « immédiat » demande le cœur, s'arrêter, le dire, et laisser la personne choisir : la part web seule, ou la recompilation.
-- **Voir dans la page d'essai n'est pas voir dans l'app.** L'outil dit comment l'app ouverte prend le changement ; s'il répond « inconnu », le dire tel quel.
+- **A name already in the contract isn't enough.** A new value (a fourth priority), a calculation, a sort done by the core, a rejection rule: that is the core, so a rebuild.
+- **A need of the core isn't hidden in the web.** Data kept by the page alone (`localStorage`, a variable) disappears or contradicts the app. It only suits a state that belongs to the screen: a filter, a collapsed panel. Otherwise, say it is a rebuild.
+- **Found out along the way.** If work announced as "instant" needs the core, stop, say so, and let the person choose: the web part alone, or the rebuild.
+- **Seeing it in the test page isn't seeing it in the app.** The tool says how the open app picks up the change; if it answers "unknown", say so as it is.
 
-## Montrer la part web d'abord
+## Show the web part first
 
-Le faux Mac sait simuler avant que le cœur ne sache faire : ajouter le champ au contrat, facultatif (`"oui-non?"`), ou l'action, puis son effet dans le fichier de règles. L'interface doit supporter que le champ manque. Ne pas toucher au relevé ni ajouter d'essai : ils attendent le vrai cœur. Montrer par `piloter` ou `fenetre`, et dire quelle part est simulée. Cette interface ne va pas dans l'app avant la recompilation. Si l'action sort de l'app (un envoi, une connexion, le micro), la déclarer dans les simulations plutôt que dans le contrat, avec ses échecs : guide("Simuler l'extérieur").
+The fake Mac can simulate before the core knows how: add the field to the contract, optional (`"boolean?"`), or the action, then its effect in the rules file. The interface must cope with the field being missing. Don't touch the recording or add a check: they wait for the real core. Show it with `drive` or `window`, and say which part is simulated. This interface doesn't go into the app before the rebuild. If the action leaves the app (sending, signing in, the microphone), declare it in the simulations rather than in the contract, with its failures: guide("Simulating the outside world").
 
-## La liste d'attente
+## The pending list
 
-La personne lit les modifications en attente dans la barre de la page d'essai (« Mise à jour · 3 ») et y donne son go. La conversation n'en refait pas la liste.
+The person reads the pending changes in the bar of the test page ("Update · 3") and gives their go there. The conversation doesn't list them again.
 
-- **Inscrire** chaque modification qui n'est pas encore dans l'app, dès qu'elle est annoncée (`attente`, geste `ajouter`), en une phrase dans ses mots à elle : l'effet qu'elle verra, court, sans terme technique (« Épingler une tâche », pas « ajoute le champ epinglee »). `aEcrire` tant que le code n'existe pas, puis `ecrit`. `sansMac` pour une retouche du web qui n'a rien à recompiler ; si l'app embarque son interface (`dansLApp` : `recompilation`), il lui faut le Mac comme aux autres. Une icône marque celles qui passent par le Mac.
-- **Attendre le go.** Page servie par `fenetre.py` sur ce poste : lancer `python3 outils/duppel/methode/attente.py <app.json> --attendre` en arrière-plan ; il finit quand elle appuie sur « Mettre à jour ». Page ouverte par un lien : la refaire avec `fenetre` et la republier quand la liste change ; le bouton y donne un message à coller dans la conversation, à enregistrer avec le geste `go`.
-- **Ne jamais se donner le go.** Il vaut pour les modifications qu'elle a vues ; celles inscrites après attendent le leur. Si leur code est déjà écrit, il partirait avec : le dire avant de compiler.
-- **Dans l'app** : geste `fait`, une fois la compilation réussie ; sans rien à recompiler, une fois l'app rechargée ou relancée.
+- **List** each change that isn't in the app yet, as soon as it is announced (`pending`, op `add`), in one sentence in their own words: the effect they will see, short, without technical terms ("Pin a task", not "add the pinned field"). `notWritten` as long as the code doesn't exist, then `written`. `webOnly` for a web edit that has nothing to rebuild; if the app bundles its interface (`scope.inApp`: `rebuild`), it needs the Mac like the others. An icon marks those that go through the Mac.
+- **Wait for the go.** Page served by `window.py` on this machine: run `python3 outils/duppel/methode/pending.py <app.json> --wait` in the background; it ends when they press "Update". Page opened through a link: remake it with `window` and publish it again when the list changes; the button there gives a message to paste into the conversation, to record with the `go` op.
+- **Never give yourself the go.** It covers the changes they saw; those listed after wait for their own. If their code is already written, it would go along: say so before building.
+- **In the app**: op `done`, once the build has succeeded; with nothing to rebuild, once the app has been reloaded or relaunched.
 
-## Avant de compiler
+## Before building
 
-- Avoir l'accord de la personne, donné pour cette recompilation-là. Une recompilation qu'elle vient de demander elle-même vaut accord.
-- Regrouper : une seule recompilation pour toutes les remarques qui en attendent une. Le code du cœur peut s'écrire d'avance.
-- `prevoir` avec `depuis` (le commit d'avant le travail) relit les fichiers vraiment modifiés, et dit si une recompilation s'est glissée sans avoir été annoncée.
+- Have the person's consent, given for this particular rebuild. A rebuild they have just asked for themselves counts as consent.
+- Group them: a single rebuild for all the notes waiting for one. The core's code can be written in advance.
+- `plan` with `since` (the commit from before the work) reads again the files actually changed, and says whether a rebuild slipped in without being announced.

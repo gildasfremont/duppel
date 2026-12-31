@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tasks</title>
+<link rel="stylesheet" href="interface/taches.css">
+</head>
+<body>
+<div id="app">
+  <nav id="side" aria-label="Lists"></nav>
+  <header id="top">
+    <button id="back" aria-label="Back">‹</button>
+    <button id="forward" aria-label="Forward">›</button>
+    <h1 id="title"></h1>
+    <input id="search" type="search" placeholder="Search" aria-label="Search">
+  </header>
+  <main id="center"></main>
+  <aside id="detail" aria-label="Detail" hidden></aside>
+  <div id="bar"></div>
+</div>
+<div id="layers"></div>
+<!-- An image the app makes and serves itself: the test replaces it with a neutral image ("servis" in the manifest). -->
+<img id="thumbnail" src="/thumbnails/home.png" alt="" style="position:fixed;right:8px;bottom:8px;width:24px;height:24px;pointer-events:none">
+<script src="other-link/pont.js"></script>
+<script src="interface/taches.js"></script>
+</body>
+</html>

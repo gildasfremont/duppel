@@ -1,9 +1,0 @@
-{
-  "name": "taches-electron",
-  "private": true,
-  "description": "L'app d'exemple faite avec Electron : la même interface et le même contrat que celle en Swift, un cœur en JavaScript.",
-  "main": "main.js",
-  "devDependencies": {
-    "electron": "45.8.3"
-  }
-}

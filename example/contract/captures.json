@@ -1,0 +1,11 @@
+{
+  "manifest": "app.json",
+  "out": "../captures",
+  "common": {"size": "window", "scale": 2, "window": {"radius": 12}},
+  "screenshots": {
+    "home": {"caption": "The tasks of a list", "scene": "list"},
+    "calendar": {"caption": "Tasks placed on their date", "scene": "calendar", "size": [1400, 860]},
+    "move": {"caption": "Moving a task to another list", "scene": "list", "gestures": ["click Other actions: Replace the hallway light bulb", "hover Move to"]},
+    "delete": {"caption": "The confirmation, on its own", "scene": "confirmation", "around": "[role=alertdialog]"}
+  }
+}

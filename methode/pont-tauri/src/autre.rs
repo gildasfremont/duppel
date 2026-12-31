@@ -1,5 +1,5 @@
-//! La part du banc hors de macOS : sous Linux, avec WebKitGTK. Elle sert à vérifier le cœur sans Mac ; une app Linux n'est pas le but.
-//! Une fenêtre GTK n'a pas de feux, et sa plus petite taille ne se relit pas : `mesures` le dit (`nonMesures`), sans rien inventer.
+//! The part of the bench outside macOS: on Linux, with WebKitGTK. It is for checking the core without a Mac; a Linux app is not the goal.
+//! A GTK window has no traffic lights, and its minimum size can't be read back: `mesures` says so (`nonMesures`), without making anything up.
 use super::TEMOIN;
 use gtk::prelude::*;
 use serde_json::{json, Value};
@@ -8,12 +8,12 @@ use webkit2gtk::WebViewExt;
 
 pub fn preparer(_: &AppHandle) -> tauri::Result<()> { Ok(()) }
 
-/// Les fenêtres de l'app, hors de l'écran ou pas : une fenêtre hors écran (`OffscreenWindow`, la page témoin) ne s'affiche jamais.
+/// The app's windows, off screen or not: an off-screen window (`OffscreenWindow`, the control page) is never displayed.
 fn fenetres() -> impl Iterator<Item = gtk::Window> {
     gtk::Window::list_toplevels().into_iter().filter_map(|w| w.downcast::<gtk::Window>().ok()).filter(|w| !w.is::<gtk::OffscreenWindow>())
 }
 
-/// Combien de fenêtres de l'app se voient à l'écran, et si l'une a pris le focus.
+/// How many of the app's windows are visible on screen, and whether one has taken focus.
 pub fn ecran(_: &AppHandle) -> (usize, bool) {
     (fenetres().filter(|w| w.is_visible()).count(), fenetres().any(|w| w.is_active()))
 }
@@ -24,17 +24,17 @@ pub fn mesures(w: &WebviewWindow) -> Value {
     json!({"taille": [t.width as i64, t.height as i64], "nonMesures": ["feux", "tailleMin"]})
 }
 
-/// Chaque fenêtre visible, nommée.
+/// Each visible window, named.
 pub fn visibles(_: &AppHandle) -> Vec<String> {
     fenetres().filter(|w| w.is_visible()).map(|w| {
         let (l, h) = w.size();
         let (x, y) = w.position();
-        format!("{} « {} » {l}×{h} en {x},{y}", gtk::glib::prelude::ObjectExt::type_(&w).name(), w.title().unwrap_or_default())
+        format!("{} “{}” {l}×{h} at {x},{y}", gtk::glib::prelude::ObjectExt::type_(&w).name(), w.title().unwrap_or_default())
     }).collect()
 }
 
-/// Une page sans rien de l'application, dans une vue de WebKitGTK créée ici, dans une fenêtre hors de l'écran : son titre une fois
-/// chargée, sinon rien.
+/// A page with nothing of the app, in a WebKitGTK view created here, in an off-screen window: its title once loaded,
+/// otherwise nothing.
 pub fn temoin() -> String {
     thread_local!(static VUE: webkit2gtk::WebView = {
         let v = webkit2gtk::WebView::new();
@@ -47,13 +47,13 @@ pub fn temoin() -> String {
     VUE.with(|v| v.title().map(|t| t.to_string()).unwrap_or_default())
 }
 
-/// Une fenêtre GTK cachée ne donne pas de taille à sa page : wry y cache aussi la vue web, que GTK ne dispose plus. Sa page n'a alors
-/// ni largeur ni hauteur, et ne montre presque rien. On montre la vue, et ce qui la porte, dans sa fenêtre, qui reste cachée (rien ne vient à l'écran), et on
-/// donne à la fenêtre sa taille. Sur macOS, une fenêtre cachée a déjà la sienne.
+/// A hidden GTK window gives its page no size: wry also hides the web view there, which GTK then no longer lays out. Its page then
+/// has neither width nor height, and shows almost nothing. So the view, and what holds it, is shown inside its window, which stays
+/// hidden (nothing comes on screen), and the window is given its size. On macOS, a hidden window already has its own.
 pub fn disposer(w: &WebviewWindow) {
     let (Ok(g), Ok(t), Ok(e)) = (w.gtk_window(), w.inner_size(), w.scale_factor()) else { return };
     let t = t.to_logical::<i32>(e);
-    // Tout ce que la fenêtre contient : la vue web et les boîtes qui la portent.
+    // Everything the window contains: the web view and the boxes that hold it.
     fn dedans(w: &gtk::Widget, l: &mut Vec<gtk::Widget>) {
         if let Some(c) = w.downcast_ref::<gtk::Container>() { c.children().iter().for_each(|x| { l.push(x.clone()); dedans(x, l) }) }
     }

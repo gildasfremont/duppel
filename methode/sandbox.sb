@@ -1,0 +1,20 @@
+(version 1)
+; The hidden app, locked in ("bac": true in the manifest). Changing its home folder (HOME) isn't enough to keep it away from
+; the real data: macOS serves contacts and calendars through services, whatever that folder is. PROJET: the app's repository.
+(allow default)
+; Files: of the home folder, the app's repository alone, read-only. It only writes into the temporary folders.
+(deny file-read* (subpath "/Users"))
+(allow file-read-metadata (literal "/Users"))
+(allow file-read* (subpath (param "PROJET")))
+(deny file-write* (require-not (require-any (subpath "/private/tmp") (subpath "/private/var/folders") (subpath "/dev"))))
+; Services: contacts, calendar, photos, accounts, permissions (so microphone and camera), keychain, clipboard, notifications.
+(deny mach-lookup (global-name-regex #"^com\.apple\.(contactsd|AddressBook|calaccessd|CalendarAgent|CalendarStore|iCal|photos|accountsd|tccd|SecurityServer|securityd|secd|pasteboard|usernoted|usernotifications|imagent|identityservicesd|suggestd)"))
+; The microphone, the camera and the photo library go through their own servers, which ask for permission themselves: cutting
+; tccd isn't enough, the server is cut. The app's sound goes with the microphone (same audio server). On macOS 27.2,
+; applecamerad, photolibraryd and mediaanalysisd don't exist (PhotoKit still reads nothing there under this profile): kept for
+; other versions.
+(deny mach-lookup (global-name-regex #"^com\.apple\.(audio\.|cmio|appleh13camerad|applecamerad|photolibraryd|photoanalysisd|mediaanalysisd)"))
+; The outside: no network, no other app opened or controlled.
+(deny network-outbound (remote ip))
+(deny lsopen)
+(deny appleevent-send)

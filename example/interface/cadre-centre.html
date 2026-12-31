@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tasks</title>
+<link rel="stylesheet" href="taches.css">
+<!-- The center frame, inside cadres.html: the list, the detail, the bar, and a task's menu. When narrow, the detail takes the
+     list's place. -->
+<style>
+html #app { grid-template: "center detail" 1fr / minmax(0, 1fr) auto; }
+html #bar { left: 14px; max-width: calc(100% - 28px); }
+html #detail { width: 270px; border-left: 1px solid var(--line); }
+html #app.open #center { display: block; }
+html #app.open #bar { display: flex; }
+@media (max-width: 716px) {
+  html #app.open { grid-template-columns: 0 1fr; }
+  html #app.open #center, html #app.open #bar { display: none; }
+  html #detail { width: auto; border: 0; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="center"></main>
+  <aside id="detail" aria-label="Detail" hidden></aside>
+  <div id="bar"></div>
+</div>
+<div id="menus"></div>
+<script src="pont.js"></script>
+<script src="taches.js"></script>
+</body>
+</html>

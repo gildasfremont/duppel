@@ -1,17 +1,17 @@
-//! Le banc : l'application se laisse interroger ligne par ligne, sans rien montrer, comme `Banc.swift` pour un cœur en Swift. Lancée
-//! avec `--banc`, elle n'a ni icône dans le Dock, ni menu, ni focus ; à elle de créer ses fenêtres cachées quand `essai()` est vrai.
-//! Sans `--banc`, rien d'ici n'agit.
+//! The bench: the app lets itself be queried line by line, without showing anything, like `Banc.swift` for a Swift core. Launched
+//! with `--banc`, it has no Dock icon, no menu, no focus; it is up to the app to create its windows hidden when `essai()` is true.
+//! Without `--banc`, nothing here does anything.
 //!
-//!     message <json>   {commande, args, num} : comme si l'interface l'avait demandée ; la réponse sort par « reponse <json> »
-//!     neuf             revenir aux données fictives de départ
-//!     fenetre          la place des feux, la plus petite taille, et ce qui se voit à l'écran, ou s'y est vu (rien, attendu)
-//!     interface        la fenêtre principale (« main », sinon la première) : l'adresse de sa page, ses demandes, son texte
-//!     apart            les autres fenêtres, cachées elles aussi : l'adresse de leur page, leurs mesures, leur texte, leurs demandes
-//!     temoin           le texte d'une page témoin, sans rien de l'application : vide, c'est le poste qui n'affiche aucune page
+//!     message <json>   {commande, args, num}: as if the interface had asked; the reply comes out as "reponse <json>"
+//!     neuf             go back to the starting made-up data
+//!     fenetre          where the traffic lights are, the minimum size, and what is visible on screen, or was (nothing, expected)
+//!     interface        the main window ("main", otherwise the first): its page's URL, its requests, its text
+//!     apart            the other windows, hidden too: their page's URL, their measurements, their text, their requests
+//!     temoin           the text of a control page, with nothing of the app: empty means this computer shows no page at all
 //!
-//! Chaque ordre fini se dit par « ok <n> » : l'essai attend cet accusé, jamais un délai.
-//! La part propre à macOS (les feux, la pastille, les fenêtres vues) est dans `macos.rs` ; hors de macOS, `autre.rs` fait la même chose
-//! avec GTK, pour vérifier le cœur sans Mac.
+//! Each finished command is acknowledged with "ok <n>": the test waits for this acknowledgement, never for a delay.
+//! The macOS-specific part (traffic lights, the Writing Tools badge, windows seen) is in `macos.rs`; outside macOS, `autre.rs` does
+//! the same with GTK, to check the core without a Mac.
 #[cfg(target_os = "macos")]
 mod macos;
 #[cfg(target_os = "macos")]
@@ -35,21 +35,21 @@ use tauri::{
     AppHandle, Manager, WebviewWindow, Wry,
 };
 
-/// Une demande du banc porte cet en-tête : elle ne compte pas parmi celles des pages.
+/// A request from the bench carries this header: it doesn't count among the pages' requests.
 const DU_BANC: &str = "duppel-banc";
-pub(crate) const TEMOIN: &str = "témoin";
-/// Une page qui ne répond pas ne bloque pas l'essai : elle passe pour vide, et l'essai redemande.
+pub(crate) const TEMOIN: &str = "control";
+/// A page that doesn't respond doesn't block the test: it counts as empty, and the test asks again.
 const PAGE_MUETTE: Duration = Duration::from_secs(2);
 
-/// Ce que chaque page a demandé, par fenêtre.
+/// What each page asked, by window.
 static DEMANDES: Mutex<BTreeMap<String, Vec<Value>>> = Mutex::new(BTreeMap::new());
-/// Les fenêtres vues à l'écran après chaque ordre, même reparties depuis : un passage bref compte aussi.
+/// The windows seen on screen after each command, even if gone since: a brief appearance counts too.
 static VUES: Mutex<BTreeMap<String, String>> = Mutex::new(BTreeMap::new());
 
-/// L'app est-elle lancée par un essai ? Ses fenêtres se créent alors cachées, sans focus.
+/// Was the app launched by a test? Its windows are then created hidden, without focus.
 pub fn essai() -> bool { std::env::args().any(|a| a == "--banc") }
 
-/// À poser autour de `generate_handler![…]` : pendant un essai, ce que les pages demandent se retient.
+/// To wrap around `generate_handler![…]`: during a test, what the pages ask is recorded.
 pub fn noter(suite: impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static) -> impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static {
     let essai = essai();
     move |i| {
@@ -61,14 +61,14 @@ pub fn noter(suite: impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static) -> imp
     }
 }
 
-/// Le banc, en extension de l'app. `neuf` : revenir à l'état de départ, et le redire aux pages.
+/// The bench, as a plugin of the app. `neuf`: go back to the starting state, and tell the pages again.
 pub fn banc(neuf: impl Fn(&AppHandle) + Send + Sync + 'static) -> TauriPlugin<Wry> {
     let neuf = Arc::new(neuf);
     tauri::plugin::Builder::new("duppel")
         .setup(|app, _| {
             if essai() {
-                // Une page qui montre sa fenêtre ou prend le focus d'elle-même (`getCurrentWindow().show()`) le demande en vain
-                // pendant l'essai : sa promesse est rejetée, et la fenêtre reste cachée. Le cœur, lui, n'est pas retenu.
+                // A page that shows its window or takes focus by itself (`getCurrentWindow().show()`) asks in vain during the
+                // test: its promise is rejected, and the window stays hidden. The core is not held back.
                 app.add_capability(tauri::ipc::CapabilityBuilder::new(DU_BANC).windows(["*"]).webviews(["*"])
                     .permission("core:window:deny-show").permission("core:window:deny-set-focus").permission("core:window:deny-unminimize")
                     .permission("core:webview:deny-set-webview-focus"))?;
@@ -82,7 +82,7 @@ pub fn banc(neuf: impl Fn(&AppHandle) + Send + Sync + 'static) -> TauriPlugin<Wr
                 dire("pret", None);
                 std::thread::spawn(move || {
                     for (n, l) in std::io::stdin().lock().lines().map_while(Result::ok).enumerate() {
-                        // Un ordre après l'autre : le suivant n'est lu qu'une fois celui-ci fini.
+                        // One command after another: the next is read only once this one is finished.
                         let (fini, attendre) = mpsc::channel();
                         let (a, neuf) = (app.clone(), neuf.clone());
                         let _ = app.run_on_main_thread(move || obeir(&a, &l, &*neuf, Box::new({
@@ -96,7 +96,7 @@ pub fn banc(neuf: impl Fn(&AppHandle) + Send + Sync + 'static) -> TauriPlugin<Wr
                         let _ = regarde.recv();
                         dire(&format!("ok {}", n + 1), None);
                     }
-                    // L'essai est parti : l'app cachée ne lui survit pas.
+                    // The test has gone: the hidden app doesn't outlive it.
                     std::process::exit(0);
                 });
             }
@@ -116,7 +116,7 @@ fn obeir(app: &AppHandle, l: &str, neuf: &dyn Fn(&AppHandle), fini: Fini) {
             let mut d = principale(app).map(|w| poste::mesures(&w)).unwrap_or(json!({}));
             d["visibles"] = visibles.into();
             d["devant"] = devant.into();
-            d["vues"] = VUES.lock().unwrap().iter().map(|(f, o)| format!("{f}, après « {o} »")).collect();
+            d["vues"] = VUES.lock().unwrap().iter().map(|(f, o)| format!("{f}, after “{o}”")).collect();
             dire("fenetre", Some(d));
         }
         "interface" => if let Some(w) = principale(app) {
@@ -131,14 +131,14 @@ fn obeir(app: &AppHandle, l: &str, neuf: &dyn Fn(&AppHandle), fini: Fini) {
         }
         "temoin" => {
             let t = poste::temoin();
-            dire("temoin", Some(json!({"attendu": TEMOIN, "texte": t, "etat": if t.is_empty() { "en chargement" } else { "chargée" }})));
+            dire("temoin", Some(json!({"attendu": TEMOIN, "texte": t, "etat": if t.is_empty() { "en chargement" } else { "loaded" }})));
         }
-        _ => eprintln!("ordre inconnu : {ordre}"),
+        _ => eprintln!("unknown command: {ordre}"),
     }
     fini()
 }
 
-/// La demande entre par la fonction de Tauri qui reçoit celles des pages : mêmes commandes, mêmes arguments, mêmes droits.
+/// The request comes in through the Tauri function that receives the pages' requests: same commands, same arguments, same permissions.
 fn message(app: &AppHandle, m: Value, fini: Fini) {
     let (num, Some(w)) = (m["num"].clone(), principale(app)) else { return fini() };
     let demande = InvokeRequest {
@@ -153,14 +153,14 @@ fn message(app: &AppHandle, m: Value, fini: Fini) {
     w.on_message(demande, Box::new(move |_, _, r, _, _| {
         dire("reponse", Some(match r {
             InvokeResponse::Ok(b) => json!({"num": num, "valeur": b.deserialize::<Value>().unwrap_or_default()}),
-            // Une erreur de Tauri est une valeur : un texte est le code du refus, le reste se garde entier.
+            // A Tauri error is a value: a string is the error code, anything else is kept whole.
             InvokeResponse::Err(e) => json!({"num": num, "erreur": {"code": e.0.as_str().map(String::from).unwrap_or_else(|| e.0.to_string())}}),
         }));
         fini()
     }));
 }
 
-/// La fenêtre principale : « main », le nom que Tauri donne d'office, sinon la première.
+/// The main window: "main", the name Tauri gives by default, otherwise the first.
 fn principale(app: &AppHandle) -> Option<WebviewWindow> {
     app.get_webview_window("main").or_else(|| app.webview_windows().into_iter().min_by(|a, b| a.0.cmp(&b.0)).map(|x| x.1))
 }
@@ -179,7 +179,7 @@ fn a_part(mut reste: Vec<WebviewWindow>, mut dites: Vec<Value>, fini: Fini) {
     texte(&w, move |t| { d["texte"] = t; dites.push(d); a_part(reste, dites, fini) });
 }
 
-/// L'adresse d'une page, rapportée à l'interface comme l'écrit la fiche : « tache.html?id=n1 ».
+/// A page's URL, relative to the interface as the manifest writes it: "tache.html?id=n1".
 fn adresse(w: &WebviewWindow) -> String {
     w.url().map(|u| u.path().trim_start_matches('/').to_owned() + &u.query().map(|q| format!("?{q}")).unwrap_or_default()).unwrap_or_default()
 }
@@ -198,7 +198,7 @@ fn evaluer(w: &WebviewWindow, js: &str, puis: impl FnOnce(Value) + Send + 'stati
     });
 }
 
-/// Chaque fenêtre visible, nommée, et l'ordre après lequel elle est apparue.
+/// Each visible window, named, and the command after which it appeared.
 fn regarder(app: &AppHandle, ordre: &str) {
     for nom in poste::visibles(app) {
         VUES.lock().unwrap().entry(nom).or_insert_with(|| ordre.chars().take(80).collect());

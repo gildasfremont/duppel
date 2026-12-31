@@ -1,983 +1,988 @@
-# La méthode
+# The method
 
-Le texte de référence de Düppel. Pour le découvrir et faire un premier essai : [README.md](README.md). L'outil `guide` du serveur MCP lit ce texte section par section.
+Düppel's reference text. To discover it and run a first test: [README.md](README.md). The MCP server's `guide` tool reads this text section by section.
 
-Düppel teste une application Mac développée avec une IA, en deux moitiés. Tout ce qui dépend de la machine se vérifie sur le Mac, application cachée. Tout ce qui se voit et se clique se vérifie sous Linux, dans une machine du cloud, sans Mac.
+Düppel tests a Mac app built with an AI, in two halves. Everything that depends on the machine is checked on the Mac, with the app hidden. Everything you can see and click is checked on Linux, on a cloud machine, with no Mac at all.
 
-Les outils sont dans `methode/`. `exemple/` est une petite application de tâches, inventée, qui sert à les voir marcher.
+The tools are in `methode/`. `example/` is a small to-do app, made up for the purpose, that shows them at work. The commands, options, file names and keys are still in French: they change later, and the French names will keep working. The example app's names and labels are quoted as the code has them today.
 
-## Le problème
+## The problem
 
-Une IA écrit du code vite, et elle a besoin de savoir aussi vite si ce code marche. Pour un site web, elle ouvre un navigateur dans sa machine du cloud, clique, regarde, recommence. Pour une application Mac, ce chemin est fermé, pour trois raisons.
+An AI writes code fast, and it needs to know just as fast whether that code works. For a website, it opens a browser on its cloud machine, clicks, looks and tries again. For a Mac app, that road is closed, for three reasons.
 
-- **Le cœur de l'application est lié à l'ordinateur.** Écrit en Swift, ou relié d'une autre façon à macOS (des fichiers, un appareil, une autorisation du système), il ne tourne que sur un Mac. Les machines du cloud où travaille une IA, celles de Claude par exemple, sont sous Linux.
-- **L'essayer prend l'écran.** Un essai qui ouvre la fenêtre, déplace la souris et tape au clavier empêche la personne de se servir de son ordinateur. Il ne peut donc ni durer, ni se répéter à chaque changement, ni se faire à plusieurs en même temps.
-- **Les essais écrits comme des parcours meurent avec l'écran qu'ils décrivent.** « Cliquer sur le deuxième bouton, puis vérifier que le panneau de droite s'ouvre » devient faux dès que l'interface change. Or, avec une IA, elle change souvent.
+- **The app's core is tied to the computer.** Written in Swift, or tied to macOS some other way (files, a device, a system permission), it only runs on a Mac. The cloud machines where an AI works, Claude's for instance, run Linux.
+- **Trying it takes over the screen.** A test that opens the window, moves the mouse and types on the keyboard stops the person from using their computer. So it can't run for long, can't run again after every change, and can't run several at a time.
+- **Tests written as click paths die with the screen they describe.** "Click the second button, then check that the right-hand panel opens" becomes wrong as soon as the interface changes. With an AI, it changes often.
 
-## L'idée
+## The idea
 
-Tout repose sur une coupure et sur ce qui passe à travers.
+Everything rests on a cut, and on what passes through it.
 
 ```
-        SUR LE MAC                                        DANS LE CLOUD (LINUX)
+          ON THE MAC                                       IN THE CLOUD (LINUX)
 
    ┌──────────────────┐                                 ┌──────────────────┐
-   │ interface (web)  │                                 │ interface (web)  │   la même,
-   └────────┬─────────┘                                 └────────┬─────────┘   au fichier près
-            │  contrat                                           │  contrat
-   ┌────────┴─────────┐        relevé des réponses      ┌────────┴─────────┐
-   │ le vrai cœur     │ ──────────────────────────────▶ │ le faux Mac      │
+   │ interface (web)  │                                 │ interface (web)  │   the same one,
+   └────────┬─────────┘                                 └────────┬─────────┘   file for file
+            │  contract                                          │  contract
+   ┌────────┴─────────┐      recording of the answers   ┌────────┴─────────┐
+   │ the real core    │ ──────────────────────────────▶ │ the fake Mac     │
    └──────────────────┘                                 └──────────────────┘
 
-   Le cœur tient-il le contrat ?                         L'interface tient-elle debout ?
+   Does the core keep the contract?                     Does the interface hold up?
 ```
 
-L'interface est une page web. Le cœur est un programme Mac. Entre les deux, un seul passage, décrit par un **contrat** : la liste des *objets* que l'interface peut lire et des *actions* qu'elle peut demander. Chaque côté se teste alors seul, face au contrat.
+The interface is a web page. The core is a Mac program. Between the two there is a single passage, described by a **contract**: the list of *objects* the interface can read and of *actions* it can ask for. Each side can then be tested on its own, against the contract.
 
-Il reste à répondre pour le Mac quand il n'est pas là. Sur le Mac, on note ce que la vraie application répond, sur des données fictives : c'est le **relevé**. Dans le cloud, un petit programme sert ce relevé à la vraie interface : c'est le **faux Mac**. L'interface ne voit pas la différence.
+That leaves answering for the Mac when it isn't there. On the Mac, we write down what the real app answers, on made-up data: this is the **recording**. In the cloud, a small program serves that recording to the real interface: this is the **fake Mac**. The interface can't tell the difference.
 
-Un faux Mac peut mentir, et des essais réussis devant un menteur ne prouvent rien. C'est pourquoi **les mêmes essais se jouent contre le vrai et contre le faux** : la même action doit rendre la même chose, changer les mêmes objets et leur donner la même valeur. C'est la pièce qui fait tenir les autres.
+A fake Mac can lie, and tests that pass in front of a liar prove nothing. That is why **the same checks run against the real Mac and against the fake one**: the same action must return the same thing, change the same objects and give them the same value. This is the part that holds the others together.
 
-### Tester des règles, pas des parcours
+### Test rules, not click paths
 
-Aucun essai ne nomme un écran, un bouton ou une suite de clics. Cela vaut des deux côtés.
+No check names a screen, a button or a sequence of clicks. This holds on both sides.
 
-- **Côté Mac**, un essai dit : « depuis ce lieu, cette action change ces objets, et aucun autre ». Un *lieu* est une situation de l'application, atteinte par des actions du contrat.
-- **Côté interface**, l'outil trouve seul tout ce qui s'offre au clic, clique, et applique des règles vraies pour n'importe quelle interface : un bouton visible s'atteint, un clic a un effet, rien ne se cache sous les boutons de la fenêtre.
+- **On the Mac side**, a check says: "from this scene, this action changes these objects, and no others". A *scene* is a situation in the app, reached through actions of the contract.
+- **On the interface side**, the tool finds by itself everything that can be clicked, clicks it, and applies rules that hold for any interface: a visible button can be reached, a click has an effect, nothing hides under the window's buttons.
 
-L'interface peut donc être refaite de fond en comble sans qu'un seul essai soit à réécrire. Seul un changement du contrat en demande, et un changement du contrat mérite qu'on s'y arrête.
+So the interface can be rebuilt from scratch without a single check to rewrite. Only a change to the contract calls for one, and a change to the contract deserves a pause.
 
-## L'architecture que cela impose
+## The architecture it requires
 
-La méthode ne s'ajoute pas à n'importe quelle application. Elle exige quatre choses.
+The method can't be bolted onto just any app. It needs four things.
 
-| Exigence | Raison |
+| Requirement | Reason |
 |---|---|
-| **L'interface est une page web**, affichée dans la fenêtre Mac par une `WKWebView` (la vue de macOS qui affiche du web avec le moteur de Safari, WebKit) | WebKit existe aussi sous Linux. Une interface écrite avec les outils d'Apple (SwiftUI, AppKit) ne se dessine que sur un Mac |
-| **Un seul passage entre l'interface et le cœur**, avec trois gestes : lire un objet, le suivre, faire une action | Ce qui passerait à côté ne serait ni vérifié sur le Mac, ni imité par le faux Mac |
-| **Le cœur décide, l'interface montre.** L'endroit où l'on se trouve dans l'application est lui-même un objet du contrat | Un lieu doit s'atteindre sans interface, pour que le Mac puisse le relever |
-| **Le cœur sait repartir à neuf** sur des données fictives, à une heure donnée | Un essai qui dépend de ce que le précédent a laissé, ou du jour qu'il est, échoue sans qu'on sache pourquoi |
+| **The interface is a web page**, shown in the Mac window by a `WKWebView` (the macOS view that displays web content with Safari's engine, WebKit) | WebKit also exists on Linux. An interface written with Apple's tools (SwiftUI, AppKit) can only be drawn on a Mac |
+| **A single passage between the interface and the core**, with three operations: read an object, watch it, run an action | Anything that went around it would be neither checked on the Mac nor imitated by the fake Mac |
+| **The core decides, the interface shows.** Where you are in the app is itself an object of the contract | A scene must be reachable without the interface, so that the Mac can record it |
+| **The core can start fresh** on made-up data, at a given time | A check that depends on what the previous one left behind, or on today's date, fails without anyone knowing why |
 
-Le prix est réel. Une interface web dans une application Mac doit reproduire elle-même ce que les composants d'Apple donnent d'office : l'aspect des contrôles, les menus, une partie du clavier et de l'accessibilité. Il faut aussi écrire deux fois l'effet de chaque action, une fois en vrai dans le cœur, une fois en abrégé pour le faux Mac.
+The cost is real. A web interface in a Mac app has to rebuild by itself what Apple's components give for free: the look of the controls, the menus, part of the keyboard handling and of accessibility. The effect of each action also has to be written twice, once for real in the core, once in short for the fake Mac.
 
-Ce prix se justifie quand l'interface change souvent et qu'une IA fait l'essentiel du travail, puisqu'elle peut alors essayer l'interface seule, autant de fois qu'il le faut, sans attendre un Mac.
+That cost pays off when the interface changes often and an AI does most of the work, because the AI can then try the interface on its own, as many times as needed, without waiting for a Mac.
 
-### Applications auxquelles elle ne convient pas
+### Apps it doesn't suit
 
-- **Celles dont l'interface est en SwiftUI ou en AppKit**, et doit le rester. Rien de ce qui se voit ne se testerait dans le cloud. La moitié Mac garde un intérêt si le cœur est bien séparé.
-- **Celles dont l'intérêt est dans le geste ou dans l'image** : dessin, montage, jeu, 3D. Les règles générales disent qu'un clic agit, pas qu'un trait suit la main.
-- **Celles qui vivent dans le système** : une extension du Finder, un économiseur d'écran, un utilitaire qui n'est qu'un menu dans la barre du haut. Presque tout y est hors de portée des outils d'ici.
-- **Celles qui n'ont presque pas de cœur lié au Mac.** Une page web ordinaire suffit, avec les outils du web.
-- **Les très petites**, faites une fois et rarement reprises. Le contrat, le relevé et les règles coûteraient plus que l'application.
+- **Apps whose interface is in SwiftUI or AppKit**, and must stay that way. Nothing you can see could be tested in the cloud. The Mac half is still worth having if the core is cleanly separated.
+- **Apps whose point is in the gesture or the image**: drawing, editing, games, 3D. The general rules say that a click does something, not that a stroke follows the hand.
+- **Apps that live inside the system**: a Finder extension, a screen saver, a utility that is only a menu in the top bar. Almost everything there is out of reach of these tools.
+- **Apps with almost no core tied to the Mac.** An ordinary web page is enough, with the usual web tools.
+- **Very small apps**, built once and rarely touched again. The contract, the recording and the rules would cost more than the app.
 
-## Les pièces
+## The parts
 
-L'application d'exemple est une liste de tâches ordinaire. Elle ne sert pas à s'organiser : elle réunit les cas qu'on retrouve dans la plupart des applications.
+The example app is an ordinary to-do list. It isn't there to get organized: it gathers the cases found in most apps.
 
-| Cas | Dans l'exemple |
+| Case | In the example |
 |---|---|
-| Des panneaux | Les listes à gauche, le détail d'une tâche à droite |
-| Des modales, l'une sur l'autre | Modifier une tâche, puis confirmer sa suppression |
-| Un menu et son sous-menu | ⋯ sur une tâche, puis « Déplacer vers » |
-| Un historique | Revenir et avancer, comme dans un navigateur |
-| Une action qu'on reprend | Annuler après une suppression |
-| Une recherche | En haut à droite |
-| Un état vide | La liste « Un jour peut-être » |
-| Un calendrier | Les tâches posées sur leur date |
-| Une barre qui flotte sur une liste qui défile | « Nouvelle tâche » |
-| Une mise en page qui change avec la fenêtre | Étroite, le détail prend la place de la liste ; en plein écran, la colonne de gauche remonte |
+| Panels | The lists on the left, a task's details on the right |
+| Modals, one on top of another | Edit a task, then confirm its deletion |
+| A menu and its submenu | ⋯ on a task, then "Move to" |
+| A history | Back and forward, as in a browser |
+| An action you can take back | Undo after a deletion |
+| A search | Top right |
+| An empty state | The "Someday" list |
+| A calendar | Tasks placed on their due date |
+| A bar floating over a scrolling list | "New Task" |
+| A layout that changes with the window | Narrow, the details take the list's place; in full screen, the left column moves up |
 
-Son cœur, en Swift, garde tout en mémoire : il répond pour de vrai à l'interface, et n'écrit rien sur le disque. Les exemples ci-dessous viennent d'elle.
+Its core, in Swift, keeps everything in memory: it really answers the interface, and writes nothing to disk. The examples below come from it.
 
-### Le contrat
+### The contract
 
-Un fichier (`exemple/contrat/contrat.json`), écrit une fois, vérifié des deux côtés :
+One file (`example/contract/contrat.json`), written once, checked on both sides:
 
 ```json
-"objets": {
-  "historique": {"champs": {"retour": "oui-non", "avance": "oui-non"}}
+"objects": {
+  "history": {"fields": {"back": "boolean", "forward": "boolean"}}
 },
 "actions": {
-  "tache.modifier": {"args": {"id": "texte", "titre": "texte", "liste": "texte", "note": "texte?", "echeance": "texte?"},
-                     "change": ["taches", "modale"],
-                     "refus": ["introuvable", "invalide"]}
+  "task.edit": {"args": {"id": "string", "title": "string", "list": "string", "note": "string?", "due": "string?"},
+                "changes": ["tasks", "modal"],
+                "errors": ["not-found", "invalid"]}
 }
 ```
 
-Il se lit ainsi : modifier une tâche demande son identifiant, un titre et une liste ; cela peut changer les tâches et fermer la modale, rien d'autre ; l'application peut refuser pour deux raisons nommées. `change` est une permission, donc une limite : une action qui touche un objet qu'elle n'annonce pas est une faute.
+It reads like this: editing a task needs its id, a title and a list; it may change the tasks and close the modal, nothing else; the app can reject it for two named reasons. `changes` is a permission, and so a limit: an action that touches an object it didn't announce is a fault.
 
-Les types sont `texte`, `nombre`, `oui-non`, `liste` et `objet`. Un `?` à la fin permet l'absence. Plusieurs types se séparent par `|` : `texte|nombre|oui-non`.
+The types are `string`, `number`, `boolean`, `list` and `object`. A trailing `?` allows the value to be missing. Several types are separated by `|`: `string|number|boolean`. An object that may be empty (a closed modal) has `"nullable": true`; a list of them, `"list": true`.
 
-Un objet qui n'est qu'une valeur (une version, un réglage, une traduction) porte `valeur` à la place de `champs` : `"version": {"valeur": "texte"}`, `"reglage": {"params": {"cle": "texte"}, "valeur": "texte|nombre|oui-non?"}`. Il se lit, se juge (M1, F2), se relève et se sert à la page comme les autres ; une règle le change en lui donnant une nouvelle valeur (`m.zoom += 1`). C'est la forme des canaux d'Electron et des commandes Tauri qui rendent un texte, un nombre ou un oui-non.
+An object that is only a value (a version, a setting, a translation) has `value` instead of `fields`: `"version": {"value": "string"}`, `"setting": {"params": {"key": "string"}, "value": "string|number|boolean?"}`. It is read, judged (M1, F2), recorded and served to the page like the others; a rule changes it by giving it a new value (`m.zoom += 1`). This is the shape of Electron channels and Tauri commands that return a string, a number or a boolean.
 
-### Les essais
+### The checks
 
-Un fichier aussi (`exemple/contrat/essais.json`), avec trois listes :
+Also one file (`example/contract/essais.json`), with three lists:
 
-- **les lieux** : des suites d'actions qui mènent à une situation, par exemple « le calendrier » ou « une suppression à confirmer ». Le premier est l'état de départ, sans aucune action ;
-- **les essais** : une action, le lieu d'où elle part, ce qu'elle rend, les objets qu'elle change ;
-- **les lectures** : les objets qui se demandent avec une clé, comme les jours fériés d'une année.
+- **the scenes** (`scenes`): sequences of actions that lead to a situation, for example "the calendar" or "a deletion waiting for confirmation". The first one is the starting state, with no action at all;
+- **the checks** (`checks`): an action, the scene it starts from (`scene`), what it returns (`returns`, left out when it is `done`; `error <code>` for a rejection), the objects it changes (`changes`);
+- **the reads** (`reads`): objects that are asked for with a key, such as the public holidays of a given year.
 
-Un argument s'écrit `$taches.0.id` : la première tâche, *telle que l'application vient de la donner*. Aucune donnée n'est recopiée à la main dans un essai.
+An argument is written `$tasks.0.id`: the first task, *as the app has just returned it*. No data is ever copied into a check by hand.
 
-Certains objets bougent sans qu'aucune action n'y soit pour rien, ou dépendent du Mac où l'on est, comme le premier jour de la semaine réglé dans macOS. On les déclare *ambiants* : leur forme est vérifiée, leur valeur ne l'est pas, et le relevé en garde une d'exemple.
+Some objects change without any action being responsible, or depend on the Mac you're on, such as the first day of the week set in macOS. They are declared *ambient* (`ambient`): their shape is checked, their value isn't, and the recording keeps one example value.
 
-### Le relevé, à une heure figée
+### The recording, at a frozen time
 
-`exemple/contrat/releve.json` garde ce que le vrai Mac a répondu dans chaque lieu, et la nouvelle valeur de ce que chaque essai a changé. Il s'écrit par une commande et ne se retouche jamais à la main.
+`example/contract/releve.json` keeps what the real Mac answered in each scene, and the new value of whatever each check changed. It is written by a command and never edited by hand.
 
-L'application d'essai reçoit l'heure au lieu de la demander au système, et le navigateur de l'essai part de cette même heure. Sans cela, une tâche « pour demain » deviendrait en retard à mesure que le relevé vieillit, et l'interface s'essaierait sur une situation qui n'a jamais existé.
+The app under test receives the time instead of asking the system for it, and the test browser starts from that same time. Without this, a task "due tomorrow" would become overdue as the recording aged, and the interface would be tested on a situation that never existed.
 
-Le relevé contient aussi deux mesures prises sur la vraie fenêtre : la place des trois boutons de couleur, et la plus petite taille permise.
+The recording also holds two measurements taken on the real window: where the three coloured buttons (the traffic lights) sit, and the minimum size allowed.
 
-### Le faux Mac
+### The fake Mac
 
-`methode/faux-mac.js` est général : il sert le relevé, retient ce que l'interface suit, et lui redit ce qui change. L'effet de chaque action est écrit par l'application, une règle courte par action (`exemple/contrat/regles.js`).
+`methode/fake-mac.js` is generic: it serves the recording, remembers what the interface watches, and tells it what changes. The effect of each action is written by the app, one short rule per action (`example/contract/regles.js`).
 
-Certaines règles ont besoin d'une mémoire qu'aucun objet ne donne : pour revenir en arrière, il faut savoir d'où l'on vient. Le faux Mac se rend donc dans un lieu par le même chemin que le vrai, action après action, puis s'en remet au relevé. Au passage, on vérifie que ce chemin l'a mené au bon endroit : c'est ce qui prouve que plusieurs actions de suite s'enchaînent comme sur le vrai Mac.
+Some rules need a memory that no object provides: to go back, you have to know where you came from. So the fake Mac reaches a scene by the same path as the real one, action after action, and then relies on the recording. Along the way, it checks that this path led it to the right place: that is what proves that several actions in a row chain together as they do on the real Mac.
 
-Quand l'interface demande une chose que le relevé ne contient pas, le faux Mac ne l'invente pas et ne se tait pas : l'essai échoue en disant quelle lecture ajouter.
+When the interface asks for something the recording doesn't hold, the fake Mac neither makes it up nor stays silent: the check fails and says which read to add.
 
-### Simuler l'extérieur
+### Simulating the outside world
 
-Certaines actions sortent de l'application : envoyer un courriel, se connecter à un service, ouvrir le micro. Dans le cloud, il n'y a ni micro ni messagerie, et c'est normal. L'écran, lui, doit s'essayer jusqu'au bout, réussite et échecs. Ces actions se simulent donc : rien ne part, et la page le dit.
+Some actions leave the app: sending an email, signing in to a service, turning on the microphone. In the cloud there is no microphone and no mail server, and that's normal. The screen, though, must be tried all the way through, success and failures alike. So these actions are simulated: nothing goes out, and the page says so.
 
-L'application les déclare dans un fichier, que sa fiche nomme (`"simulations": "externe.json"`). L'exemple est `exemple/contrat/app-externe.json` : une connexion, un envoi, une dictée.
+The app declares them in a file that its manifest names (`"simulations": "externe.json"`). The example is `example/contract/app-externe.json`: a sign-in, a send, a dictation.
 
 ```json
 "actions": {
-  "envoi.lancer": {
-    "imite": "l'envoi d'une liste par courriel",
-    "avant": [{"action": "envoi.ouvrir"}],
-    "args": {"vers": "sacha@exemple.fr"},
-    "issues": {
-      "envoyé": "L'envoi avance, puis arrive.",
-      "adresse refusée": "Refusé tout de suite : l'adresse n'existe pas.",
-      "coupure en route": "L'envoi commence, puis la connexion tombe."
+  "sending.start": {
+    "imitates": "sending a list by email",
+    "before": [{"action": "sending.open"}],
+    "args": {"to": "sacha@example.com"},
+    "outcomes": {
+      "sent": "The sending makes progress, then arrives.",
+      "address rejected": "Rejected at once: the address doesn't exist.",
+      "connection lost": "The sending starts, then the connection drops."
     }
   }
 }
 ```
 
-- `issues` : les réactions possibles, chacune avec sa phrase. La première est celle par défaut. `avant` et `args` disent comment l'essayer : ils servent à la vérification.
-- `regles` : le fichier des règles de ces actions. La règle reçoit l'issue choisie en quatrième argument. Pour une action qui dure, `f.plusTard("envoi", 700, (m) => …)` pose une étape, et `f.arreter("envoi")` les retire quand on annule.
-- `contrat` et `depart` : seulement si le cœur ne connaît pas encore ces objets et ces actions. Le contrat du vrai cœur et le relevé restent intacts, et `cote_mac.py` ne juge pas cette part. Une fois le cœur écrit, elle passe dans le contrat ordinaire.
+- `outcomes`: the possible outcomes, each with its sentence. The first one is the default. `before` and `args` say how to try it: they are used by the check.
+- `rules`: the file of rules for these actions. The rule receives the chosen outcome as its fourth argument. For an action that takes time, `f.later("sending", 700, (m) => …)` schedules a step, and `f.stop("sending")` removes the steps when it is cancelled.
+- `contract` and `start`: only if the core doesn't know these objects and actions yet. The real core's contract and the recording stay untouched, and `mac_side.py` doesn't judge this part. Once the core is written, it moves into the ordinary contract.
 
-**Quelles actions simuler :** toutes celles qui dépendent du réseau, d'un appareil, d'une autorisation du système ou d'une autre application, et celles qui durent. Pour chacune, se demander comment elle réussit, comment elle est refusée tout de suite, et comment elle casse en route. `faux_mac.py` nomme celles que le contrat marque `mac` et que rien ne simule.
+**Which actions to simulate:** every action that depends on the network, a device, a system permission or another app, and those that take time. For each one, ask how it succeeds, how it is rejected straight away, and how it breaks halfway. `fake_mac.py` names those the contract marks `outside` and that nothing simulates.
 
-Il vérifie aussi chaque issue (F4) : elle va jusqu'au bout, reste dans les limites du contrat, et ne se confond avec aucune autre. Il ne vérifie pas que le vrai service réagirait ainsi : une simulation est une hypothèse, écrite par celui qui développe.
+It also checks each outcome (F4): it goes all the way through, stays within the contract, and can't be confused with any other. It doesn't check that the real service would react that way: a simulation is an assumption, written by the developer.
 
-Une personne et une session ont le même pouvoir, chacune à sa manière :
+A person and a session have the same powers, each in their own way:
 
-| | La personne (`fenetre.py`) | La session (`piloter.py`) |
+| | The person (`window.py`) | The session (`drive.py`) |
 |---|---|---|
-| Savoir que c'est simulé | Un bandeau, sous la barre « Essai » | La réponse à chaque geste : « SIMULÉ, rien n'est parti », avec les autres issues |
-| Choisir la réaction | « Choisir le résultat », dans le bandeau | `issue envoi.lancer > coupure en route` |
-| Remplir un formulaire | Il se remplit seul ; le bandeau propose les autres jeux | `remplir Compte expiré` |
-| Attendre | Les étapes durent, comme en vrai | `finir` mène à la fin tout de suite |
-| Aller droit au but | | `faire <action> <args>`, sans passer par l'écran |
+| Knowing it's simulated | A banner, under the "Essai" (Test) bar | The answer to each gesture: "SIMULÉ, rien n'est parti" (simulated, nothing was sent), with the other outcomes |
+| Choosing the outcome | "Choisir le résultat" (Choose the outcome), in the banner | `outcome sending.start > connection lost` |
+| Filling in a form | It fills itself in; the banner offers the other data sets | `fill Expired account` |
+| Waiting | The steps take time, as they would for real | `finish` jumps straight to the end |
+| Going straight to the point | | `run <action> <args>`, without going through the screen |
 
-Sans geste, `piloter.py` donne d'un coup toutes les actions simulées, leurs issues et les jeux de données.
+With no gesture, `drive.py` lists every simulated action at once, with its outcomes and the data sets.
 
-### Des données fictives
+### Made-up data
 
-Le relevé se prend sur des données fictives, et les formulaires se remplissent avec des jeux déclarés au même endroit que les simulations :
+The recording is taken on made-up data, and forms are filled in with data sets declared in the same place as the simulations:
 
 ```json
-"remplir": [
-  {"nom": "Compte normal", "champs": {"username": "camille@exemple.fr", "current-password": "tournesol"}},
-  {"nom": "Compte expiré", "champs": {"username": "ancien@exemple.fr", "current-password": "coquelicot"},
-   "issues": {"compte.connecter": "compte expiré"}}
+"fill": [
+  {"name": "Regular account", "fields": {"username": "camille@example.com", "current-password": "sunflower"}},
+  {"name": "Expired account", "fields": {"username": "former@example.com", "current-password": "poppy"},
+   "outcomes": {"account.signIn": "account expired"}}
 ]
 ```
 
-Un champ se reconnaît à son `autocomplete`, à son `name` ou à son `id`. Le premier jeu remplit seul les champs vides qui apparaissent, une fois : une valeur qu'on tape ou qu'on efface reste comme on l'a laissée. Un jeu peut porter ses `issues` : choisir « Compte expiré » suffit pour voir la connexion refusée.
+A field is recognized by its `autocomplete`, its `name` or its `id`. The first data set fills in, once and by itself, the empty fields that appear: a value you type or clear stays as you left it. A data set can carry its own `outcomes`: choosing "Expired account" is enough to see the sign-in rejected.
 
-L'esprit : qu'on entre dans l'application comme si quelqu'un s'en servait depuis des mois, sans rien avoir à inventer. Ce sont des conseils ; aucun outil ne les impose.
+The spirit: you should walk into the app as if someone had been using it for months, with nothing to make up. These are recommendations; no tool enforces them.
 
-| Conseillé | Déconseillé |
+| Do | Avoid |
 |---|---|
-| Des noms, des titres et des dates plausibles, qui racontent une même vie | « Test 1 », « aaa », du faux latin |
-| Les extrêmes à côté de l'ordinaire : un titre très long, un champ absent, une liste vide, une liste pleine | Que des cas propres et de la même longueur |
-| Des dates placées autour de l'heure figée : hier, aujourd'hui, dans un mois | Des dates loin de cette heure |
-| Un jeu par situation : compte normal, vide, plein, expiré, refusé | Un seul compte, qui réussit toujours |
-| Des adresses en `exemple.fr` ou `example.com`, le numéro de carte d'essai que publie le service de paiement | De vraies données : rien ne les vérifie ici, donc elles n'apportent rien, et elles partent avec le dépôt et avec la page qu'on partage |
+| Plausible names, titles and dates that tell the story of one life | "Test 1", "aaa", lorem ipsum |
+| Extremes next to the ordinary: a very long title, a missing field, an empty list, a full list | Only clean cases, all the same length |
+| Dates around the frozen time: yesterday, today, in a month | Dates far from that time |
+| One data set per situation: normal account, empty, full, expired, rejected | A single account that always succeeds |
+| Addresses at `exemple.fr` or `example.com`, the test card number published by the payment provider | Real data: nothing checks it here, so it adds nothing, and it travels with the repository and with any page you share |
 
-Une personne qui préfère ses vraies données les met : c'est son choix. La session le lui dit une fois, sans bloquer.
+A person who prefers their real data can use it: that is their choice. The session tells them once, without blocking.
 
-### L'essai d'interface
+### The interface test
 
-`methode/interface.py` ouvre la vraie interface dans WebKit, dans chaque lieu du relevé, et clique avec une souris simulée, à la place exacte de chaque élément. Cinq règles, sans aucune connaissance de l'application :
+`methode/interface.py` opens the real interface in WebKit, in every scene of the recording, and clicks with a simulated mouse at the exact position of each element. Five rules, with no knowledge of the app:
 
-| | Règle | Exemple de faute trouvée |
+| | Rule | Example of a fault found |
 |---|---|---|
-| **R1** | Ce qui s'offre au clic s'atteint : ni couvert, ni hors de la fenêtre | Un bandeau posé sur le dernier bouton d'une petite fenêtre |
-| **R2** | Un clic a un effet : une demande au Mac, ou l'écran change | Un bouton qui n'est plus relié à rien |
-| **R3** | Ce qui part au Mac est au contrat, et l'interface ne mène pas ailleurs | Une action renommée d'un seul côté |
-| **R4** | Aucune erreur, aucun lieu vide, aucun texte présent dans la page qui ne se dessine pas, aucun `null`, `undefined` ou `{variable}` à l'écran ni dans les noms lus par l'accessibilité | Une note absente, affichée « null » ; « Tâche confiée à {qui} » ; un titre blanc sur blanc |
-| **R5** | Rien ne se trouve sous les boutons de la fenêtre | Un titre qui passe sous le bouton rouge |
+| **R1** | What can be clicked can be reached: neither covered nor outside the window | A banner sitting on the last button of a small window |
+| **R2** | A click has an effect: a request to the Mac, or the screen changes | A button no longer connected to anything |
+| **R3** | What goes to the Mac is in the contract, and the interface doesn't navigate elsewhere | An action renamed on one side only |
+| **R4** | No error, no empty scene, no text in the page that isn't drawn, no `null`, `undefined` or `{variable}` on screen or in the names read by accessibility | A missing note shown as "null"; "Tâche confiée à {qui}" (task assigned to {who}); a white title on white |
+| **R5** | Nothing sits under the window's buttons | A title running under the red button |
 
-Ces règles demandent quelques distinctions, sans quoi elles accuseraient des interfaces saines.
+These rules need a few distinctions, or they would accuse healthy interfaces.
 
-- **Une ligne sous une barre flottante** n'est pas couverte si un défilement la dégage. L'outil fait défiler avant de juger, mais seulement ce qu'une personne pourrait faire défiler. La barre doit aussi se voir : une bande transparente avale le clic d'un bouton qu'on croit libre, et c'est une faute.
-- **Une modale couvre la fenêtre exprès.** Elle est donc un objet du contrat, vide quand elle est fermée, et la fiche la déclare comme *calque*. L'outil juge ce qu'elle offre, la ferme par le faux Mac, puis juge la fenêtre qu'elle couvrait. Un bouton couvert qui disparaît avec elle lui appartenait : c'est une faute.
-- **Un menu qui n'existe que dans l'interface** n'est pas au contrat. L'interface déclare alors inerte (`inert`) tout ce qu'il couvre. Le clavier et les lecteurs d'écran en ont besoin aussi.
-- **Le survol n'est pas l'effet d'un clic**, ni le focus que ce clic donne à un bouton.
-- **Des accolades montrées exprès** (un modèle de texte qu'on apprend à écrire, par exemple) ne sont pas une variable oubliée : la fiche le dit (`"accoladesVoulues": true`), et R4 ne les relève plus.
-- **Un texte se dessine s'il change l'image.** Dans chaque état au repos, l'outil photographie la place de chaque texte qui devrait se voir, rend son encre transparente, et photographie de nouveau : deux photos identiques, et le texte ne se voyait pas. Un texte pâle se dessine. Un bloc rendu transparent exprès (`opacity: 0`) ne compte pas : c'est une façon courante de cacher. Un texte qui finit par se dessiner, au plus tard une seconde après le calme, l'était en retard : l'outil le dit à part, sans en faire une faute.
-- **Un choix déjà fait n'attend aucun effet** : l'onglet choisi (`aria-selected`), le bouton radio coché, la page où l'on est (`aria-current`). Le cliquer ne fait rien, et c'est normal. Une case à cocher et un bouton qui s'enfonce (`aria-pressed`) changent à chaque clic : eux restent jugés.
-- **Une interface faite de plusieurs pages**, une page hôte et des pages emboîtées (`iframe`), s'essaie entière, telle que la fenêtre la montre. Les boutons de chaque cadre se cherchent dans le cadre, leur place se compte dans la fenêtre, et un calque de la page hôte posé sur un cadre couvre ses boutons. Un seul faux Mac, dans la page hôte : chaque cadre lui parle et reçoit ses propres réponses.
-- **Une fenêtre que le Swift assemble de plusieurs pages**, chacune dans sa vue web, côte à côte ou l'une sur l'autre, n'a aucune page qui contienne les autres. Düppel refait alors la fenêtre : il fabrique la page hôte et y pose chaque page à la place que la vraie fenêtre lui donnait. Ensuite, tout se passe comme pour des pages emboîtées : une page posée par-dessus une autre couvre ses boutons, même transparente, comme une vue de macOS qui reçoit les clics sur toute sa surface (voir « Une fenêtre faite de plusieurs vues web »).
+- **A row under a floating bar** isn't covered if scrolling uncovers it. The tool scrolls before judging, but only what a person could scroll. The bar must also be visible: a transparent strip swallows the click of a button you think is free, and that is a fault.
+- **A modal covers the window on purpose.** So it is an object of the contract, empty when closed, and the manifest declares it as a *layer*. The tool judges what it offers, closes it through the fake Mac, then judges the window it was covering. A covered button that disappears with it belonged to it: that is a fault.
+- **A menu that exists only in the interface** isn't in the contract. The interface then marks everything it covers as `inert`. The keyboard and screen readers need that too.
+- **Hover is not the effect of a click**, and neither is the focus that the click gives a button.
+- **Braces shown on purpose** (a text template you are learning to write, for example) aren't a forgotten variable: the manifest says so (`"intendedBraces": true`), and R4 no longer reports them.
+- **A text is drawn if it changes the image.** In each resting state, the tool photographs the area of every text that should be visible, makes its ink transparent, and photographs it again: two identical photos, and the text wasn't visible. A pale text is drawn. A block made transparent on purpose (`opacity: 0`) doesn't count: it is a common way to hide things. A text that does get drawn, at most one second after things settle, was late: the tool reports it separately, without calling it a fault.
+- **A choice already made expects no effect**: the selected tab (`aria-selected`), the checked radio button, the current page (`aria-current`). Clicking it does nothing, and that is normal. A checkbox and a toggle button (`aria-pressed`) change on every click: they are still judged.
+- **An interface made of several pages**, a host page and nested pages (`iframe`), is tested as a whole, as the window shows it. Each frame's buttons are looked for in that frame, their position is counted in the window, and a layer of the host page placed over a frame covers its buttons. A single fake Mac, in the host page: each frame talks to it and receives its own answers.
+- **A window that the Swift code assembles from several pages**, each in its own web view, side by side or on top of one another, has no page that contains the others. Düppel then rebuilds the window: it creates the host page and places each page where the real window put it. From there, everything works as for nested pages: a page placed over another covers its buttons, even when transparent, like a macOS view that receives clicks over its whole surface (see "A window made of several web views").
 
-La plupart des états d'une application s'atteignent par le contrat, et un seul clic par lieu les explore. Les états propres à l'interface, comme un sous-menu, demandent plusieurs clics de suite. La fiche dit combien, forme par forme et lieu par lieu.
+Most states of an app are reached through the contract, and one click per scene explores them. States that belong to the interface alone, such as a submenu, need several clicks in a row. The manifest says how many, shape by shape and scene by scene.
 
-### Savoir avant de modifier
+### Know before you change
 
-Une remarque sur l'application n'a pas toujours la même conséquence. Une couleur, un mot, une disposition se changent dans l'interface et se voient aussitôt. Une donnée que le cœur ne donne pas, ou une action qu'il ne sait pas faire, demandent de recompiler. La personne qui commente a besoin de le savoir avant, pas en attendant.
+A comment on the app doesn't always have the same consequence. A colour, a word, a layout change in the interface and show at once. Data the core doesn't provide, or an action it can't do, need a rebuild. The person making the comment needs to know this beforehand, not while waiting.
 
-`methode/prevoir.py` classe chaque remarque avant qu'on touche au code. La session dit ce que la remarque demande, des noms du contrat ou des fichiers ; l'outil répond, avec la phrase à dire à la personne.
+`methode/plan.py` sorts each comment before anyone touches the code. The session says what the comment needs, in names from the contract or file names; the tool answers, with the sentence to tell the person.
 
-| Verdict | Quand | Suite |
+| Verdict | When | Next |
 |---|---|---|
-| Immédiat | Le relevé montre que le cœur fait déjà tout ce qu'il faut | La session le fait, sans attendre |
-| Recompilation | Seul le cœur change | Elle ne compile pas sans accord, et regroupe : une compilation pour toutes les remarques, au moment que la personne choisit |
-| Les deux | Un objet, un champ ou une action manquent au contrat, ou les deux côtés changent | L'écran d'abord, devant le faux Mac, en disant ce qui est simulé ; le cœur ensuite |
-| Sans effet | Des essais, de la documentation | |
-| Inconnu | Un nom au contrat que le relevé n'a jamais montré, un fichier que la fiche ne range pas | Lire le code avant d'annoncer |
+| Instant | The recording shows that the core already does everything needed | The session does it, without waiting |
+| Rebuild | Only the core changes | It doesn't build without approval, and groups the changes: one build for all the comments, at the moment the person chooses |
+| Both | An object, a field or an action is missing from the contract, or both sides change | The screen first, in front of the fake Mac, saying what is simulated; the core afterwards |
+| No effect | Tests, documentation | |
+| Unknown | A name in the contract that the recording has never shown, a file the manifest doesn't classify | Read the code before announcing anything |
 
-Être au contrat ne suffit pas : on peut y avoir écrit un champ avant que le cœur ne le donne. C'est le relevé qui fait foi. Et le contrat ne dit que des noms : une valeur nouvelle ou un calcul changé sont du cœur, ce que l'outil rappelle sans pouvoir le voir.
+Being in the contract isn't enough: a field may have been written there before the core provides it. The recording is what counts. And the contract only holds names: a new value or a changed calculation belongs to the core, which the tool points out without being able to see it.
 
-« Immédiat » vaut dans la page d'essai. Dans l'application ouverte, cela dépend de la façon dont elle lit son interface, et la fiche le dit dans `portee` :
+"Instant" holds in the test page. In the running app, it depends on how the app loads its interface, and the manifest says so in `scope`:
 
 ```json
-"portee": {
-  "coeur": ["../Sources", "../Package.swift"],
-  "sansEffet": ["../donnees"],
-  "dansLApp": "relance",
-  "duree": {"secondes": 28, "mesure": "compilation complète, Mac M1, 30 décembre 2026"}
+"scope": {
+  "core": ["../Sources", "../Package.swift"],
+  "noEffect": ["../data"],
+  "inApp": "relaunch",
+  "duration": {"seconds": 28, "measured": "compilation complète, Mac M1, 30 décembre 2026"}
 }
 ```
 
-- `coeur` : les chemins compilés dans l'application ; `sansEffet` : ceux qui n'y entrent pas ; `interface` : les sources de l'interface, si un outil la construit ailleurs que dans son dossier.
-- `dansLApp` : `rechargement` si recharger sa page suffit, `relance` s'il faut la relancer, `recompilation` si elle embarque son interface. Sans lui, l'outil répond « inconnu ».
-- `duree` : seulement une durée mesurée, avec le poste et la date. Sans elle, l'outil dit qu'elle ne l'a jamais été.
+- `core`: the paths compiled into the app; `noEffect`: those that don't go into it; `interface`: the interface's sources, if a tool builds it somewhere other than its folder.
+- `inApp`: `reload` if reloading its page is enough, `relaunch` if it has to be relaunched, `rebuild` if it embeds its interface. Without it, the tool answers "unknown".
+- `duration`: only a measured duration, with the machine and the date. Without it, the tool says it has never been measured.
 
-Avec `--depuis=<commit>`, l'outil classe les fichiers déjà modifiés : une recompilation glissée en cours de route se voit avant d'être lancée.
+With `--since=<commit>`, the tool sorts the files already changed: a rebuild that slipped in along the way shows up before it is started.
 
-#### La liste d'attente
+#### The pending list
 
-Les modifications qui ne sont pas encore dans l'application s'accumulent dans une liste (`methode/attente.py`), que la session tient et que la personne lit dans la barre de la page d'essai : « Mise à jour · 3 ». Une icône de portable marque celles qui passent par le Mac, donc par une recompilation ; les autres n'ont rien. Le menu montre chaque modification en une phrase, « En préparation » si son code n'est pas écrit, et la durée si elle a été mesurée. « Mettre à jour » donne l'accord pour toutes celles qui sont affichées ; une modification inscrite après attend le sien. La conversation n'a pas à les résumer.
+Changes that aren't in the app yet pile up in a list (`methode/pending.py`), which the session keeps and the person reads in the test page's bar: "Mise à jour · 3" (Update · 3). A laptop icon marks those that go through the Mac, and so through a rebuild; the others have none. The menu shows each change in one sentence, "En préparation" (In progress) if its code isn't written yet, and the duration if it has been measured. "Mettre à jour" (Update) gives the go-ahead for every change shown; a change added afterwards waits for its own. The conversation doesn't need to sum them up.
 
-- Page servie sur le poste (`fenetre.py`) : la liste se tient à jour seule, et le go arrive à la session, qui l'attend avec `attente.py --attendre`.
-- Page ouverte par un lien : la liste est celle du moment de l'export, avec son heure, et le bouton copie un message à coller dans la conversation.
+- Page served on the machine (`window.py`): the list stays up to date by itself, and the go-ahead reaches the session, which waits for it with `pending.py --wait`.
+- Page opened from a link: the list is the one at the time of the export, with its time, and the button copies a message to paste into the conversation.
 
-La liste est dans `attente.json`, à côté de la fiche. Elle ne contient que les modifications inscrites par la session : du code du cœur changé sans être inscrit n'y paraît pas (`prevoir --depuis` le trouve). Une session qui pilote la page ne peut pas y donner le go.
+The list is in `pending.json`, next to the manifest (a project set up before keeps its `attente.json`). It holds only the changes the session added: core code changed without being added doesn't appear (`prevoir --since` finds it). A session that drives the page can't give the go-ahead there.
 
-Les sessions l'apprennent par trois chemins : la consigne que le serveur MCP donne à la connexion, sans rien appeler ; le skill `web-ou-recompilation`, que `installer` pose dans le projet ; et le guide.
+Sessions learn this in three ways: the instructions the MCP server gives on connection, without calling anything; the `web-ou-recompilation` skill, which `install` places in the project; and the guide.
 
-### Avant et après une modification
+### Before and after a change
 
-L'essai d'interface dit si l'interface tient debout. Il ne dit pas si la modification qu'on vient de faire a l'effet voulu, ni si elle a touché autre chose. `methode/comparer.py` répond à cela. Celui qui modifie dit d'abord s'il attend un écart ; l'outil compare ensuite les deux versions.
+The interface test says whether the interface holds up. It doesn't say whether the change you just made has the intended effect, or whether it touched something else. `methode/compare.py` answers that. Whoever makes the change first says whether they expect a difference; the tool then compares the two versions.
 
-| Attente | L'outil trouve | Verdict |
+| Expectation | The tool finds | Verdict |
 |---|---|---|
-| Aucun écart (du code réécrit, une dépendance changée) | Rien | Tenue. Personne n'a rien à regarder |
-| | Un écart | Faute, avec l'écart |
-| Un écart | Rien | Faute : la modification ne se voit pas |
-| | Un écart, là où il est voulu | La session le juge, avec les mots et l'image avant et après |
-| | Un écart dans un autre lieu que ceux qu'elle a nommés (`--dans`) | Faute |
+| No difference (rewritten code, a changed dependency) | Nothing | Holds. Nobody has anything to look at |
+| | A difference | Fault, with the difference |
+| A difference | Nothing | Fault: the change doesn't show |
+| | A difference, where it is intended | The session judges it, with the words and the image before and after |
+| | A difference in a scene other than those it named (`--where`) | Fault |
 
-Trois choses se comparent : les mots et les commandes (apparus, partis, renommés, déplacés, inactifs), l'aspect au pixel, et l'effet des clics (les demandes au Mac, puis l'écran obtenu). Un bouton « Annuler » qui demande une autre action a donc un écart, même s'il a gardé son nom et sa couleur.
+Three things are compared: words and controls (appeared, gone, renamed, moved, disabled), the look down to the pixel, and the effect of clicks (the requests to the Mac, then the resulting screen). So a "Cancel" button that asks for a different action has a difference, even if it kept its name and its colour.
 
-Un même changement vu dans cinquante écrans se dit une fois. Un écran qui diffère est repris une seconde fois : s'il ne se ressemble pas à lui-même (une animation, un nombre au hasard), il est dit instable et ne compte pas pour un écart.
+One change seen on fifty screens is reported once. A screen that differs is taken a second time: if it doesn't match itself (an animation, a random number), it is reported as unstable and doesn't count as a difference.
 
-La version d'avant est le dernier commit, une branche ou une autre copie. Ses écrans se gardent dans le dossier temporaire du poste : à la modification suivante, seul l'après se rejoue.
+The version before is the last commit, a branch or another copy. Its screens are kept in the machine's temporary folder: on the next change, only the after is replayed.
 
-### Voir tous les écrans
+### See every screen
 
-Comparer demande de savoir ce qu'on a changé. Pour revoir une interface entière, ou y chercher des défauts, `methode/visiter.py` montre tous ses écrans d'un coup d'œil : chaque lieu du relevé, dans chaque réglage, sur des planches que la session regarde, et dans une page pour une personne.
+Comparing requires knowing what you changed. To review a whole interface, or to look for defects in it, `methode/tour.py` shows all its screens at a glance: every scene of the recording, in every setting, on contact sheets that the session looks at, and in a page for a person.
 
-Les réglages viennent de l'application. Sa fiche en déclare autant qu'elle veut, dans `parametres`, et chacun a ses valeurs ; la première est celle de départ, dans tous les essais. Les tailles restent dans `formes`.
+The settings come from the app. Its manifest declares as many as it wants, in `settings`, each with its values; the first value is the starting one, in every test. Sizes stay in `shapes`.
 
 ```json
-"parametres": {
-  "langue": ["fr-FR", "en-US"],
+"settings": {
+  "language": ["fr-FR", "en-US"],
   "densité": {"aérée": {}, "serrée": {"stockage": {"densite": "serree"}}},
   "compte": {"gratuit": {}, "payant": {"poser": {"compte.payant": true}}}
 }
 ```
 
-| Moyen | Il pose |
+| Means | What it sets |
 |---|---|
-| `langue`, `theme` (`light`, `dark`), `contraste` (`more`) | Le réglage du navigateur, que l'interface lit comme celui du Mac |
-| `adresse`, `stockage` | Un paramètre dans l'adresse de la page, une valeur dans `localStorage` |
-| `poser` | Un champ d'un objet du faux Mac, une fois la page ouverte |
-| `script` | Un fichier joué avant la page, pour tout autre réglage |
+| `language`, `theme` (`light`, `dark`), `contrast` (`more`) | The browser's setting, which the interface reads like the Mac's |
+| `adresse`, `stockage` | A parameter in the page's URL, a value in `localStorage` |
+| `poser` | A field of an object of the fake Mac, once the page is open |
+| `script` | A file run before the page, for any other setting |
 
-Düppel connaît d'office le thème et le contraste : si l'interface contient `prefers-color-scheme` ou `prefers-contrast`, ils s'ajoutent sans rien déclarer. L'application les redéfinit en les déclarant, ou les retire par `"thème": false`. L'outil signale aussi une langue suivie mais non déclarée, et une largeur où la mise en page change sans qu'aucune taille de la fiche ne soit de l'autre côté.
+Düppel knows theme and contrast out of the box: if the interface contains `prefers-color-scheme` or `prefers-contrast`, they are added without declaring anything. The app redefines them by declaring them, or removes them with `"theme": false`. The tool also reports a language the interface follows but the manifest doesn't declare, and a width where the layout changes with no size of the manifest on the other side of it.
 
-Un seul paramètre change à la fois. `--fixer` part d'une autre valeur (l'anglais dans la plus petite fenêtre), `--croiser` joue toutes les combinaisons. Un réglage qui ne change aucun écran se dit : il est mal déclaré, ou l'interface l'ignore.
+Only one setting changes at a time. `--pin` starts from another value (English in the smallest window), `--combine` plays every combination. A setting that changes no screen is reported: it is badly declared, or the interface ignores it.
 
-### Les captures d'écran d'une version
+### Screenshots for each version
 
-Un site montre l'application, et ses images vieillissent à chaque version. `methode/photographier.py` les refait. Un fichier décrit ce qu'on veut voir, une fois ; il se garde avec le code (`exemple/contrat/captures.json`) :
+A website shows the app, and its pictures age with every version. `methode/screenshots.py` retakes them. A file describes what you want to see, once; it is kept with the code (`example/contract/captures.json`):
 
 ```json
 {
-  "fiche": "app.json",
-  "vers": "../captures",
-  "commun": {"taille": "fenêtre", "echelle": 2, "fenetre": {"rayon": 12}},
-  "captures": {
-    "accueil": {"lieu": "liste"},
-    "deplacer": {"lieu": "liste", "gestes": ["clic Autres actions : Changer l'ampoule du couloir", "survol Déplacer vers"]},
-    "supprimer": {"lieu": "confirmation", "autour": "[role=alertdialog]"}
+  "manifest": "app.json",
+  "out": "../captures",
+  "common": {"size": "window", "scale": 2, "window": {"radius": 12}},
+  "screenshots": {
+    "home": {"scene": "list"},
+    "move": {"scene": "list", "gestures": ["click Other actions: Replace the hallway light bulb", "hover Move to"]},
+    "delete": {"scene": "confirmation", "around": "[role=alertdialog]"}
   }
 }
 ```
 
-Chaque capture part d'un lieu du relevé, joue des gestes s'il en faut (ceux de `piloter.py`), et prend une image qui porte son nom. `commun` vaut pour toutes. Les autres champs (réglage, élément seul, vraies images, WebP) sont dans l'en-tête de l'outil.
+Each screenshot starts from a scene of the recording, plays gestures if needed (those of `drive.py`), and takes a picture named after it. `common` applies to all of them. The other fields (setting, a single element, real images, WebP) are described at the top of the tool.
 
-- **À chaque version**, on relance : seules les images qui changent sont réécrites, et l'outil les nomme. Si `vers` est le dossier d'images du site, le site a les siennes à jour. `--verifier` dit seulement lesquelles ne le sont plus.
-- **Une version passée** : `--version=v1.2` photographie l'interface telle qu'elle était, avec les descriptions d'aujourd'hui. Les anciennes images n'ont donc pas à être archivées, tant que l'interface et le relevé sont dans git.
-- **Une description qui ne tient plus** (un bouton renommé, un lieu disparu) rate en disant pourquoi, et l'ancienne image reste. Un clic sans effet se signale.
+- **At each version**, run it again: only the images that change are rewritten, and the tool names them. If `out` is the website's image folder, the site has up-to-date pictures. `--check` only says which ones are out of date.
+- **A past version**: `--version=v1.2` photographs the interface as it was, with today's descriptions. So old images don't need to be archived, as long as the interface and the recording are in git.
+- **A description that no longer holds** (a renamed button, a scene that disappeared) fails and says why, and the old image stays. A click with no effect is reported.
 
-Les images à publier se prennent sur un Mac. Ailleurs, avec `prive/police-apple.woff2`, les lettres sont celles d'Apple, aux largeurs du Mac, mais lissées par le poste ; sans ce fichier, ce sont celles de la remplaçante. L'application n'a pas à être compilée, ni ouverte.
+Images for publication are taken on a Mac. Elsewhere, with `prive/police-apple.woff2`, the letters are Apple's, at the Mac's widths, but smoothed by the machine; without that file, they are the substitute font's. The app doesn't need to be built, or opened.
 
-### Trouver les incohérences
+### Finding inconsistencies
 
-Une interface écrite morceau par morceau finit par dire la même chose de deux façons : « 14:45 » ici, « 2:45 PM » là ; un titre noir sur un écran, gris sur le suivant. Aucun écran n'est faux seul, et aucune règle ne le voit. `methode/incoherences.py` lit tous les lieux ensemble et rapproche.
+An interface written piece by piece ends up saying the same thing in two ways: "14:45" here, "2:45 PM" there; a title black on one screen, grey on the next. No screen is wrong on its own, and no rule sees it. `methode/inconsistencies.py` reads all the scenes together and compares them.
 
-| Genre | Rapprochements |
+| Kind | Comparisons |
 |---|---|
-| Écrit, dans chaque langue de la fiche | Les heures, les dates, les durées, les points de suspension et les apostrophes, les majuscules d'un même libellé |
-| Dessiné | Une commande de même nom qui change d'aspect d'un lieu à l'autre ; des titres semblables à un trait près ; un rayon ou une hauteur de bouton à un pixel de l'usage ; des titres ou des onglets presque alignés |
+| Written, in each language of the manifest | Times, dates, durations, ellipses and apostrophes, the capitalization of the same label |
+| Drawn | A control with the same name that changes look from one scene to another; similar titles that differ by a hair; a corner radius or button height one pixel away from the usual one; titles or tabs that are almost aligned |
 
-Un texte du relevé (un nom, un titre de tâche) appartient aux données : il ne se juge pas. Le reste se montre, chaque façon avec son compte et un morceau d'écran, et la session tranche. Une faute se corrige. Une différence voulue se déclare dans la fiche avec sa raison, et ne revient plus :
+A text from the recording (a name, a task title) belongs to the data: it isn't judged. Everything else is shown, each variant with its count and a crop of the screen, and the session decides. A fault gets fixed. An intended difference is declared in the manifest with its reason, and doesn't come back:
 
 ```json
-"voulues": {"dates (mois quantième)": "abrégée dans une ligne, entière dans un en-tête"}
+"intended": {"dates (mois quantième)": "abrégée dans une ligne, entière dans un en-tête"}
 ```
 
-Le nom à recopier est entre crochets dans la sortie. Quand la différence n'est plus là, l'outil le dit, et la ligne se retire.
+The name to copy is in square brackets in the output. When the difference is gone, the tool says so, and the line is removed.
 
-### Prendre la main
+### Taking the controls
 
-`methode/fenetre.py` montre l'interface seule dans un navigateur, à une personne qui s'en sert elle-même, sans Mac et sans rien compiler. Un fichier qui change se voit en une ou deux secondes, sans recharger et sans perdre l'écran où l'on était. Exportée en fichiers (`--exporter`), elle s'ouvre par un lien ; c'est alors une copie figée.
+`methode/window.py` shows the interface on its own in a browser, to a person who uses it themselves, with no Mac and nothing to build. A file that changes shows up in a second or two, without reloading and without losing the screen you were on. Exported as files (`--export`), it opens from a link; it is then a static copy.
 
-Elle a deux états, les deux que l'interface distingue. **En fenêtre**, elle se redimensionne par ses bords, dans la page, jusqu'à la plus petite taille mesurée sur le vrai Mac. La taille s'affiche près de la poignée, au survol. **En pleine taille**, elle prend toute la place. Rien n'imite un Mac : ce qu'on essaie est l'intérieur de la fenêtre, et la page se donne pour un essai. À la place des trois feux, trois ronds de couleur montrent le vide que l'interface doit leur laisser ; ils ne se cliquent pas. En pleine taille, ils sont dans un volet, qu'un bouton fait descendre ou range ; l'interface se tasse dessous. Que le vrai Mac la tasse ou la couvre n'a pas été vérifié.
+It has two states, the two that the interface tells apart. **In a window**, it resizes by its edges, inside the page, down to the minimum size measured on the real Mac. The size appears next to the handle, on hover. **At full size**, it takes all the room. Nothing imitates a Mac: what you are trying is the inside of the window, and the page presents itself as a test. In place of the three traffic lights, three coloured dots show the space the interface must leave for them; they can't be clicked. At full size, they sit in a panel that a button lowers or puts away; the interface shrinks to fit below it. Whether the real Mac shrinks the interface or covers it has not been checked.
 
-L'app d'exemple a les gestes d'une app de bureau (`exemple/interface/gestes.js`) : élargir les panneaux par leur bord, glisser une tâche vers une liste ou un jour, clic droit, double-clic, clavier. Aucun n'ajoute rien au contrat : chacun finit par une action qui y est déjà.
+The example app has the gestures of a desktop app (`example/interface/gestes.js`): widen panels by their edge, drag a task onto a list or a day, right-click, double-click, keyboard. None of them adds anything to the contract: each ends with an action that is already there.
 
-`methode/piloter.py` donne la même chose à une session : elle clique, écrit, change la taille, et voit l'image après ses gestes. L'interface reste ouverte d'un appel à l'autre, et se recharge quand un de ses fichiers change. Elle se ferme par `fermer`, avec celle qui est reliée à la vraie application, quand l'agent qui s'en sert s'arrête, ou après `VEILLE` minutes sans geste ; l'appel suivant dit pourquoi. Une demande hors du contrat ou une erreur se dit au passage.
+`methode/drive.py` gives a session the same thing: it clicks, types, changes the size, and sees the image after its gestures. The interface stays open from one call to the next, and reloads when one of its files changes. It closes with `close`, together with the one connected to the real app, when the agent using it stops, or after `VEILLE` minutes without a gesture; the next call says why. A request outside the contract, or an error, is reported along the way.
 
-Chacun a la sienne : les gestes de la session ne se voient pas dans la page de la personne. Ses modifications, si.
+Each has their own: the session's gestures don't show in the person's page. Its changes do.
 
-#### Une adresse, une page par branche
+#### One address, one page per branch
 
-La page d'essai a une seule adresse par poste, `http://127.0.0.1:8791`, quel que soit le nombre de travaux et d'applications (`methode/atelier.py`). Lancer `fenetre.py` depuis un deuxième dossier l'ajoute à celle qui est ouverte. Si un autre programme tient ce port, elle en prend un autre et le dit.
+The test page has a single address per machine, `http://127.0.0.1:8791`, however many pieces of work and apps there are (`methode/workshop.py`). Running `window.py` from a second folder adds it to the page that is already open. If another program holds that port, it takes another one and says so.
 
-| Page | Contenu | Mise à jour |
+| Page | Content | Updated |
 |---|---|---|
-| Une branche ouverte dans un dossier de ce poste | Les fichiers tels qu'ils sont, même pas commités | À chaque fichier écrit |
-| Une branche annoncée d'ailleurs (cloud, autre poste) | Son dernier envoi | À chaque envoi |
-| **Ensemble** | La branche principale et tous les travaux annoncés, assemblés | À chaque commit d'ici, à chaque envoi d'ailleurs |
+| A branch open in a folder on this machine | The files as they are, even uncommitted | On every file written |
+| A branch announced from elsewhere (cloud, another machine) | Its last push | On every push |
+| **Ensemble** (Together) | The main branch and every announced piece of work, merged | On every commit here, on every push from elsewhere |
 
-Chaque page porte le nom de son travail, sa branche, son âge et les fichiers touchés. Elle a sa propre adresse : on peut en garder plusieurs dans des onglets du navigateur.
+Each page shows the name of its work, its branch, its age and the files touched. It has its own address: you can keep several in browser tabs.
 
-« Ensemble » ne touche à aucune branche ni à aucun dossier : l'assemblage se fait dans les objets de git (`git merge-tree`, git 2.38 ou plus). Un travail qui change les mêmes lignes qu'un autre en est laissé dehors, et la page nomme les deux. Deux travaux qui changent les mêmes fichiers sans se contredire sont signalés « à vérifier ». Un travail à part n'y entre que si on le coche.
+"Ensemble" touches no branch and no folder: the merge happens in git's objects (`git merge-tree`, git 2.38 or later). A piece of work that changes the same lines as another is left out, and the page names both. Two pieces of work that change the same files without contradicting each other are flagged "à vérifier" (to check). Separate work only goes in if you tick it.
 
-Le serveur vit tant qu'on regarde la page ; sans personne pendant `VEILLE` minutes, il se ferme seul. `fenetre.py --arreter` le ferme tout de suite. Il n'écoute que ce poste. `--port=<n>` ouvre une page seule, comme avant.
+The server lives as long as someone is looking at the page; with nobody for `VEILLE` minutes, it closes by itself. `window.py --stop` closes it right away. It listens only on this machine. `--port=<n>` opens a single page, as before.
 
-### Reliée à la vraie application
+### Connected to the real app
 
-Sur un Mac où l'application est compilée, la même page peut lui parler pour de vrai :
+On a Mac where the app is built, the same page can really talk to it:
 
 ```bash
-python3 methode/fenetre.py exemple/contrat/app-externe.json --vrai
-python3 methode/piloter.py exemple/contrat/app-externe.json --vrai "clic Nouvelle tâche"
+python3 methode/window.py example/contract/app-externe.json --real
+python3 methode/drive.py example/contract/app-externe.json --real "click New Task"
 ```
 
-Une page web ne peut pas atteindre un programme. Le serveur de la page fait donc le passeur (`methode/relier.py`) : il lance l'application cachée, sur ses données fictives, et lui transmet chaque demande. Un WebSocket n'apporterait rien ici : la page et son serveur sont sur le même poste, et des requêtes ordinaires suffisent, sans rien installer.
+A web page can't reach a program. So the page's server acts as the go-between (`methode/connect.py`): it launches the app hidden, on its made-up data, and passes every request on to it. A WebSocket would add nothing here: the page and its server are on the same machine, and ordinary requests are enough, with nothing to install.
 
-**Rien à ajouter à l'application.** Elle est interrogée comme par `cote_mac.py` : `lancer` dans la fiche, puis les ordres `neuf` et `message`. À l'ouverture, une poignée de main lit tous les objets du contrat, et la page s'arrange de la réponse :
+**Nothing to add to the app.** It is queried as `mac_side.py` queries it: `launch` in the manifest, then the `neuf` and `message` bench commands. On opening, a handshake reads every object of the contract, and the page makes do with the answer:
 
-| L'application | La page |
+| The app | The page |
 |---|---|
-| Donne un objet, même écarté du contrat | Le montre tel quel ; le juger revient à `cote_mac.py` |
-| Ne connaît pas un objet ou une action | Le simule, et le dit |
-| Fait une action sans y répondre | La tient pour faite, et relit les objets |
-| Change d'elle-même | Le voit à la relecture suivante (`RELIRE`, `faux-mac.js`) |
-| N'est pas compilée, ou s'arrête | Continue devant le faux Mac, en disant pourquoi ; recharger la page réessaie |
+| Returns an object, even one that departs from the contract | Shows it as is; judging it is `mac_side.py`'s job |
+| Doesn't know an object or an action | Simulates it, and says so |
+| Runs an action without answering | Treats it as done, and reads the objects again |
+| Changes by itself | Sees it at the next read (`RELIRE`, `fake-mac.js`) |
+| Isn't built, or stops | Carries on in front of the fake Mac, saying why; reloading the page tries again |
 
-Une application qui a son propre faux Mac se relie aussi, avec ou sans contrat (« Une application qui a déjà son faux Mac »).
+An app that has its own fake Mac can be connected too, with or without a contract ("An app that already has its own fake Mac").
 
-**`bac`, pour enfermer l'application.** Des données d'essai dans un dossier jetable ne suffisent pas toujours : macOS sert les contacts et l'agenda par des services, quel que soit le dossier. Avec `"bac": true` dans la fiche, l'application cachée tourne sous les interdits de `methode/bac.sb` : du dossier personnel, elle ne lit que son dépôt ; elle n'écrit que dans les dossiers temporaires ; elle n'atteint ni les contacts, l'agenda, le presse-papiers et le trousseau, ni le réseau. À mettre dès que l'application sait lire de vraies données. Elle ne peut alors plus rien faire « pour de vrai ».
+**`sandbox`, to lock the app in a sandbox.** Test data in a throwaway folder isn't always enough: macOS serves contacts and the calendar through services, whatever the folder. With `"sandbox": true` in the manifest, the hidden app runs under the restrictions of `methode/sandbox.sb`: in the home folder, it can read only its own repository; it writes only to temporary folders; it can reach neither contacts, calendar, clipboard and keychain, nor the network. Turn it on as soon as the app can read real data. The app can then no longer do anything "for real".
 
-`lancer` peut nommer un petit programme qui lance l'application et lui traduit les ordres, si son banc parle un autre langage. À la fin, tout ce qu'il a lancé s'arrête avec lui.
+`launch` can name a small program that launches the app and translates the bench commands for it, if the app's bench speaks another language. At the end, everything it launched stops with it.
 
-Une action qui agit au-dehors (`mac` au contrat) ne le fait que si on le demande : « pour de vrai », dans « Choisir le résultat » ou par `issue <action> > pour de vrai`. C'est vrai au sens plein : le courriel part, le micro s'ouvre.
+An action that acts outside the app (`outside` in the contract) only does so if you ask: "for real", in "Choose Outcome" or with `outcome <action> > for real`. It is real in the full sense: the email goes out, the microphone turns on.
 
-La liaison reste sur le poste. Une page exportée, ouverte par un lien, reste devant le faux Mac : le navigateur lui interdit de joindre un autre serveur. Une session du cloud laisse cette part à une session qui tourne sur le Mac. Une seule application par serveur : deux pages ouvertes sur la même adresse la partagent.
+The connection stays on the machine. An exported page, opened from a link, stays in front of the fake Mac: the browser forbids it from reaching another server. A cloud session leaves that part to a session running on the Mac. One app per server: two pages open at the same address share it.
 
-### Une fenêtre faite de plusieurs vues web
+### A window made of several web views
 
-Quand l'assemblage est dans le Swift, l'écrire aussi en page web pour l'essai le ferait vivre en deux exemplaires, qui divergeraient. La fiche nomme donc les pages, au lieu d'une entrée :
+When the window is assembled in Swift, writing that assembly again as a web page for testing would make it live in two copies, which would drift apart. So the manifest names the pages, instead of one entry point:
 
 ```json
-"fenetreFaite": {
-  "titre": "Tâches",
+"composedWindow": {
+  "title": "Tâches",
   "pages": {"listes": "cadre-cote.html", "barre": "page-barre.html", "centre": "page-centre.html", "detail": "page-detail.html", "calques": "page-calques.html"},
-  "selon": ["ouverte?", "modale?", "confirmation?"]
+  "dependsOn": ["ouverte?", "modale?", "confirmation?"]
 }
 ```
 
-La place de chaque page vient du relevé (`places`), pris sur le Mac par le banc, dans chaque lieu et chaque forme de la fenêtre : la page, son sujet si une même page se montre plusieurs fois, son cadre en points depuis le coin haut gauche du contenu, son rang d'empilement, et si elle se voit. Une page absente d'un lieu n'a pas de place : son cadre disparaît, et revient neuf quand elle revient, comme une vue que SwiftUI recrée.
+Where each page goes comes from the recording (`placements`), taken on the Mac by the bench, in every scene and every window shape: the page, its subject if the same page appears several times, its frame in points from the top-left corner of the content, its stacking rank, and whether it is visible. A page absent from a scene has no placement: its frame disappears, and comes back fresh when the page comes back, like a view that SwiftUI recreates.
 
 ```json
-{"lieu": "detail", "taille": [620, 440], "pleinEcran": false, "pages": [
+{"scene": "detail", "size": [620, 440], "fullScreen": false, "pages": [
   {"page": "listes", "cadre": [0, 0, 72, 440], "z": 0, "visible": true},
   {"page": "centre", "cadre": [72, 52, 548, 388], "z": 0, "visible": false},
   {"page": "detail", "cadre": [72, 52, 548, 388], "z": 1, "visible": true}]}
 ```
 
-Après une action, la fenêtre se refait aussitôt, d'après l'état et non d'après le lieu de départ : les places sont celles d'un lieu relevé où les objets de `selon` valent ce qu'ils valent maintenant (`objet?` : seulement qu'il soit là ou vide). Entre deux tailles relevées, ou dans un état qu'aucun lieu ne montre, la place n'est pas connue : l'essai prend la plus proche, par l'état, puis par la taille, puis par le nom du lieu (l'ordre où le relevé range ses lieux ne compte pas), et le dit (« place des pages non vérifiée »), sans en faire une faute ni une preuve.
+After an action, the window is rebuilt at once, from the state and not from the starting scene: the placements are those of a recorded scene where the objects in `dependsOn` have their current values (`objet?`: only whether it is present or empty). Between two recorded sizes, or in a state no scene shows, the placement isn't known: the test takes the nearest one, by state, then by size, then by scene name (the order in which the recording lists its scenes doesn't matter), and says so ("place des pages non vérifiée", page placement not checked), without calling it either a fault or a proof.
 
-Le relevé des places entre dans M3 comme le reste : une vraie fenêtre qui place ses pages autrement qu'au jour du relevé le rend périmé, et l'essai le refuse (l'épreuve de `cote_mac.py` le vérifie par une casse « M3 places », une page décalée de 10 points).
+The placement recording is part of M3 like everything else: a real window that places its pages differently from the day of the recording makes the recording stale, and the test rejects it (the mutation run of `mac_side.py` checks this with an "M3 places" break, a page shifted by 10 points).
 
-Côté Mac, l'application ouvre ses autres pages par `Fenetre.page(_:transparente:)` du pont, qui les relie au même cœur, et les place dans sa propre vue de contenu (SwiftUI ou AppKit). `cote_mac.py --relever` va dans chaque lieu, puis donne au banc l'ordre `places <largeur> <hauteur> <plein écran>` pour chaque forme de la fiche : le banc met la fenêtre cachée à cette taille, laisse la mise en page se poser (deux relevés de suite identiques), puis rend chaque vue web, dans l'ordre où elles se recouvrent. Le nom d'une page vient de son adresse, rapportée aux fichiers de `fenetreFaite` ; son rang `z` vaut 0 si elle ne recouvre aucune page, sinon un de plus que la plus haute de celles qu'elle recouvre. `cote_mac.py --photos=<dossier>` photographie en plus la fenêtre cachée à chaque lieu et chaque forme. Limites :
+On the Mac side, the app opens its other pages with the bridge's `Fenetre.page(_:transparente:)`, which connects them to the same core, and places them in its own content view (SwiftUI or AppKit). `mac_side.py --record` goes to each scene, then gives the bench the command `places <width> <height> <full screen>` for each shape in the manifest: the bench sets the hidden window to that size, lets the layout settle (two identical readings in a row), then returns each web view, in the order in which they overlap. A page's name comes from its URL, matched against the files of `composedWindow`; its rank `z` is 0 if it overlaps no page, otherwise one more than the highest of those it overlaps. `mac_side.py --photos=<folder>` also photographs the hidden window in each scene and each shape. Limits:
 
-- le plein écran n'est pas celui de macOS : le banc dit à l'application qu'elle y est (comme `windowDidEnterFullScreen`), sans que la fenêtre y passe, ce qui la montrerait ;
-- une page se voit si ni elle ni une vue qui la contient n'est cachée ou d'opacité nulle (`isHidden`, `alphaValue`, l'opacité du calque) ; une page que SwiftUI éteint autrement compte comme visible ;
-- la photo est faite des pages rendues par WebKit, posées à leur place : la barre de titre et ses feux n'y sont pas. Chaque page n'est photographiée qu'une fois son document chargé et ses polices prêtes.
+- full screen isn't macOS full screen: the bench tells the app it is in full screen (like `windowDidEnterFullScreen`), without the window actually going there, which would show it;
+- a page is visible if neither it nor a view containing it is hidden or has zero opacity (`isHidden`, `alphaValue`, the layer's opacity); a page that SwiftUI turns off some other way counts as visible;
+- the photo is made of the pages rendered by WebKit, placed where they belong: the title bar and its traffic lights aren't in it. Each page is photographed only once its document has loaded and its fonts are ready.
 
-`methode/confronter.py <app.json> <dossier des photos>`, sans Mac, pose chaque photo à côté de la fenêtre refaite par Düppel, même lieu, même taille, et mesure deux écarts par page : la place (le cadre où Düppel l'a posée contre celui du relevé, en points ; une page en trop, en moins ou visible d'un côté seulement) et le rendu (la part de ses points qui diffèrent d'une teinte à plus de `TEINTE`). Une place qui diffère, ou une page d'une seule teinte sur sa photo (pas encore dessinée), est une faute ; le rendu se montre sans se juger, puisque la photo vient de la vraie app et la fenêtre refaite du navigateur d'essai. Sur la variante de l'exemple : 55 places sur 55 au point près ; le rendu diffère au plus de 6 % des points d'une page, surtout par les dates dites en jours (« hier » devant le faux Mac, « 13 mai » dans la vraie app, qui n'a pas la même date) et par l'anneau de focus.
+`methode/likeness.py <app.json> <photo folder>`, without a Mac, places each photo next to the window rebuilt by Düppel, same scene, same size, and measures two differences per page: placement (the frame where Düppel put it against the one in the recording, in points; a page too many, too few, or visible on one side only) and rendering (the share of its points whose colour differs by more than `TEINTE`). A placement that differs, or a page of a single colour in its photo (not drawn yet), is a fault; rendering is shown without being judged, since the photo comes from the real app and the rebuilt window from the test browser. On the example's variant: 55 placements out of 55, exact to the point; rendering differs on at most 6% of a page's points, mostly because of dates written as days ("hier", yesterday, in front of the fake Mac, "13 mai" in the real app, which doesn't have the same date) and because of the focus ring.
 
-La variante de l'exemple (`Taches --fenetre-faite`, `exemple/Sources/Taches/FenetreFaite.swift`) place ses cinq pages par SwiftUI. Une vue SwiftUI posée comme vue de contenu donne à la fenêtre sa propre taille la plus petite (0×0) : elle est donc posée dans une vue AppKit.
+The example's variant (`Taches --composed-window`, `example/Sources/Taches/FenetreFaite.swift`) places its five pages with SwiftUI. A SwiftUI view set as the content view gives the window its own minimum size (0×0): so it is placed inside an AppKit view.
 
-`exemple/contrat/app-fenetre.json` essaie ainsi la même interface faite de cinq pages : les listes à gauche, la barre en haut, le centre, le détail à côté du centre ou par-dessus quand la fenêtre est étroite, et les calques par-dessus toute la fenêtre, à fond transparent, tant qu'une modale est ouverte.
+`example/contract/app-fenetre.json` tests this way the same interface made of five pages: the lists on the left, the bar at the top, the centre, the details next to the centre or over it when the window is narrow, and the layers over the whole window, with a transparent background, while a modal is open.
 
-### Une app à plusieurs fenêtres
+### An app with several windows
 
-Une application peut ouvrir un de ses objets dans une fenêtre de plus : une note, un enregistrement, une tâche. Pour Düppel, c'est un lieu comme les autres, qui a sa page et sa taille. La fiche le dit :
+An app can open one of its objects in an extra window: a note, a recording, a task. For Düppel, it is a scene like any other, with its own page and size. The manifest says so:
 
 ```json
-"aPart": {
-  "tâche à part": {
-    "entree": "tache.html?id=$id",
-    "objet": "aPart",
-    "fermer": {"action": "tache.fermerAPart", "args": {"id": "$id"}}
+"extraWindows": {
+  "detached task": {
+    "entry": "tache.html?id=$id",
+    "object": "detached",
+    "close": {"action": "task.closeDetached", "args": {"id": "$id"}}
   }
 }
 ```
 
-- La clé est le lieu des essais où la fenêtre est ouverte. `entree` est sa page.
-- `objet` est la liste du contrat qui dit quelles fenêtres sont ouvertes, et `$id` prend le champ `id` de celle qu'on montre.
-- Un faux Mac qui range ses objets par page écrit `page/objet` (`cadre/fenetresAPart`) : la liste se cherche sous ce nom, puis sous la page, puis à plat, comme le relevé l'a lue ; seul le dernier morceau est au contrat.
-- `fermer` est l'action qui la ferme.
-- `depuis` évite d'écrire un lieu de plus : celui-ci reprend l'état d'un autre lieu du relevé, montré dans l'autre fenêtre.
-- `taille`, `tailleMin` et `feux` viennent du relevé, mesurés sur la vraie fenêtre. Une app qui a son propre faux Mac les écrit ici.
+- The key is the scene of the checks where the window is open. `entry` is its page.
+- `object` is the list in the contract that says which windows are open, and `$id` takes the `id` field of the one shown.
+- A fake Mac that stores its objects by page writes `page/objet` (`cadre/fenetresAPart`): the list is looked up under that name, then under the page, then at the top level, as the recording read it; only the last part is in the contract.
+- `close` is the action that closes it.
+- `from` saves writing one more scene: this one takes the state of another scene of the recording, shown in the other window.
+- `size`, `minSize` and `trafficLights` come from the recording, measured on the real window. An app that has its own fake Mac writes them here.
 
-**Le cœur dit quelles fenêtres sont ouvertes, et l'application le suit.** Supprimer une tâche la retire de la liste, donc sa fenêtre se ferme. La règle se vérifie alors par le contrat, comme les autres, sans toucher une fenêtre. Côté Swift, chaque fenêtre est une `Fenetre` sur le même `Pont`, qui répond à toutes (`exemple/Sources/Taches/FenetresAPart.swift`).
+**The core says which windows are open, and the app follows.** Deleting a task removes it from the list, so its window closes. The rule is then checked through the contract, like the others, without touching a window. On the Swift side, each window is a `Fenetre` on the same `Pont`, which answers all of them (`example/Sources/Taches/FenetresAPart.swift`).
 
-Trois outils s'en servent :
+Three tools use it:
 
-- **L'essai d'interface** ouvre la page de ce lieu, seule, et y clique partout. Ses formes sont celles de la fiche, à deux près : la première est la taille où cette fenêtre s'ouvre, et « la plus petite » est la sienne. Les captures, la comparaison et les planches font de même.
-- **`cote_mac.py`** vérifie que l'app a autant de fenêtres à part que le cœur en dit, après chaque lieu et chaque essai, et que la page de chacune parle au cœur (M4).
-- **La page d'essai** montre ces fenêtres par-dessus la principale, devant le même faux Mac : ce qu'on fait dans l'une se voit dans l'autre. Une barre au-dessus de chacune la déplace et la ferme. Il faut pour cela que la fiche donne `objet`.
+- **The interface test** opens that scene's page on its own and clicks everywhere in it. Its shapes are those of the manifest, with two exceptions: the first is the size at which this window opens, and "la plus petite" (the smallest) is its own. Screenshots, comparison and contact sheets do the same.
+- **`mac_side.py`** checks that the app has as many separate windows as the core says, after each scene and each check, and that each one's page talks to the core (M4).
+- **The test page** shows these windows over the main one, in front of the same fake Mac: what you do in one shows in the other. A bar above each one moves it and closes it. For this, the manifest must give `object`.
 
-La place des fenêtres à l'écran, et celle qui passe devant, ne s'essaient pas : c'est l'affaire de macOS.
+Where the windows sit on screen, and which one comes to the front, isn't tested: that is macOS's business.
 
-### Une app sans fenêtre principale
+### An app without a main window
 
-Pour `cote_mac.py`, l'interface principale est la première fenêtre que l'app ouvre. Une app de barre des menus ouvre souvent d'abord une page de travail cachée, sans texte (des sons, des notifications), et ne montre son interface, des préférences par exemple, qu'à la demande. Jugée sur la page de travail, elle serait en faute M4 sans raison. La fiche dit alors où est son interface :
+For `mac_side.py`, the main interface is the first window the app opens. A menu bar app often opens a hidden working page first, with no text (sounds, notifications), and only shows its interface, preferences for example, on request. Judged on the working page, it would fail M4 for no reason. The manifest then says where its interface is:
 
 ```json
-"principale": {"ouvrir": {"action": "preferences.ouvrir", "args": {}}}
+"main": {"open": {"action": "preferences.ouvrir", "args": {}}}
 ```
 
-- **`principale`** fait chercher la page d'entrée (`entree`) parmi toutes les fenêtres ouvertes, la première comme les autres. `{}` suffit quand elle est déjà ouverte au lancement.
-- **`ouvrir`** est l'action du contrat qui l'ouvre, jouée à la fin du passage, après le retour à neuf. M4 se juge alors sur cette page, et la taille la plus petite et les feux du relevé sont les siens.
-- **`"principale": false`** : l'app n'a pas d'interface principale. M4 ne juge que ses fenêtres à part, et le relevé ne mesure aucune fenêtre principale.
-- Avec `principale`, seules les fenêtres qui montrent une page d'`aPart` comptent comme fenêtres à part : la page de travail n'en est pas une.
+- **`main`** makes the tool look for the entry page (`entry`) among all open windows, the first one as well as the others. `{}` is enough when it is already open at launch.
+- **`open`** is the contract action that opens it, run at the end of the pass, after the reset. M4 is then judged on that page, and the minimum size and traffic lights of the recording are its own.
+- **`"main": false`**: the app has no main interface. M4 judges only its separate windows, and the recording measures no main window.
+- With `main`, only windows that show a page from `extraWindows` count as separate windows: the working page isn't one.
 
-Sans `principale`, rien ne change. Une première fenêtre muette le dit dans sa faute M4, avec le mot de la fiche à écrire. Les ponts Electron et Tauri suivent la même règle : pour Tauri, la première fenêtre est celle qui s'appelle `main`, sinon la première par son nom.
+Without `main`, nothing changes. A silent first window says so in its M4 fault, with the manifest key to write. The Electron and Tauri bridges follow the same rule: for Tauri, the first window is the one called `main`, otherwise the first by name.
 
-### Les formes de la fenêtre
+### Window shapes
 
-Une application Mac diffère d'une page web par sa fenêtre. On la rétrécit, on l'agrandit, on la passe en plein écran. L'interface se voit donc essayée dans plusieurs formes, que l'application choisit, dont la plus petite permise.
+What sets a Mac app apart from a web page is its window. You shrink it, enlarge it, switch it to full screen. So the interface is tried in several shapes, which the app chooses, including the minimum size allowed.
 
-Le plein écran n'est pas une grande taille : les trois boutons de couleur en haut à gauche, les *feux*, y disparaissent. En fenêtre, l'interface leur laisse la place ; en plein écran, elle la reprend. La règle R5 ne vaut donc qu'en fenêtre, et l'interface apprend par un objet du contrat dans quel cas elle est.
+Full screen isn't just a large size: the three coloured buttons at the top left, the *traffic lights*, disappear. In a window, the interface leaves room for them; in full screen, it takes that room back. So rule R5 only applies in a window, and the interface learns from an object of the contract which case it is in.
 
-### L'épreuve
+### The mutation run
 
-Un essai qui ne trouve rien peut vouloir dire que tout va bien, ou que l'essai est aveugle. Chaque outil a donc une option `--epreuve`, qui pose une casse exprès par règle (un voile sur toute la page, des clics avalés, un message inventé…) et vérifie que chacune se voit. Contre le faux Mac, l'épreuve retire la règle d'une action et vérifie que l'essai de cette action échoue. À relancer quand on touche aux outils.
+A test that finds nothing may mean that all is well, or that the test is blind. So each tool has a `--mutate` option, which deliberately plants one break per rule (a veil over the whole page, swallowed clicks, a made-up message…) and checks that each one is caught. Against the fake Mac, the mutation run removes an action's rule and checks that the check for that action fails. Run it again whenever you change the tools.
 
-### L'attente d'un effet, jamais un délai
+### Wait for an effect, never a delay
 
-« Cliquer, attendre une demi-seconde, regarder » marche sur une machine au repos et échoue sur une machine chargée. L'échec dit alors que l'application est cassée, alors que l'ordinateur était occupé. On perd confiance dans l'essai, puis on cesse de l'écouter.
+"Click, wait half a second, look" works on an idle machine and fails on a busy one. The failure then says the app is broken, when the computer was just busy. You lose trust in the test, then stop listening to it.
 
-Les outils d'ici attendent l'effet lui-même. Sur le Mac, l'application accuse réception de chaque ordre une fois qu'il est fini. Dans le navigateur, la page se surveille elle-même : on regarde jusqu'à ce que l'écran change, puis jusqu'à ce qu'il ne bouge plus. Une limite existe, pour ne pas attendre sans fin ce qui n'arrivera pas ; seul un clic mort l'atteint.
+The tools here wait for the effect itself. On the Mac, the app acknowledges each command once it is done. In the browser, the page watches itself: it looks until the screen changes, then until it stops moving. There is a limit, so as not to wait forever for something that won't happen; only a dead click reaches it.
 
-## Le côté Mac, sans prendre l'écran
+## The Mac side, without taking over the screen
 
-L'application a un mode d'essai, le *banc*. Elle y démarre sans icône dans le Dock et sans pouvoir devenir l'application active. Elle crée sa vraie fenêtre, avec la vraie interface dedans, sans jamais l'afficher. Elle obéit ensuite à des ordres écrits, une ligne chacun (`methode/pont/Sources/Pont/Banc.swift`).
+The app has a test mode, the *bench*. In it, the app starts with no icon in the Dock and can't become the active app. It creates its real window, with the real interface inside, without ever showing it. It then obeys written commands, one line each (`methode/pont/Sources/Pont/Banc.swift`).
 
-Un ordre `message` entre par la même fonction que les messages de la page. L'essai passe donc par le chemin réel, sans page ni souris. Cinq règles :
+A `message` command comes in through the same function as the page's messages. So the test goes through the real path, with no page and no mouse. Five rules:
 
-- **M1** chaque objet rend ce que le contrat déclare ;
-- **M2** chaque essai change exactement les objets annoncés ;
-- **M3** le relevé est à jour : si l'application répond autrement qu'au jour du relevé, le faux Mac imite une application qui n'existe plus ;
-- **M4** la vraie interface, dans la vraie fenêtre cachée, rejoint bien le cœur, et chacune de ses pages emboîtées montre ce qu'il lui répond ;
-- **M5** aucune fenêtre visible, aucun focus pris, à aucun moment de l'essai : la faute nomme la fenêtre, et l'ordre après lequel elle est apparue.
+- **M1** each object returns what the contract declares;
+- **M2** each check changes exactly the objects it announced;
+- **M3** the recording is up to date: if the app answers differently from the day of the recording, the fake Mac is imitating an app that no longer exists;
+- **M4** the real interface, in the real hidden window, does reach the core, and each of its nested pages shows what the core answers it;
+- **M5** no visible window, no focus taken, at any moment of the test: the fault names the window, and the command after which it appeared.
 
-macOS peut lui-même amener la fenêtre cachée à l'écran : dès qu'un texte y est sélectionné, WebKit accroche à cette fenêtre la pastille des Outils d'écriture, ce qui l'affiche. Le banc refuse cette pastille, et elle seule (`sansPastille`, `Banc.swift`). Un banc qui n'utilise pas `methode/pont` doit s'en garder lui-même.
+macOS itself can bring the hidden window onto the screen: as soon as some text is selected in it, WebKit attaches the Writing Tools button to that window, which shows it. The bench refuses that button, and only that one (`sansPastille`, `Banc.swift`). A bench that doesn't use `methode/pont` must guard against it itself.
 
-Certains postes n'affichent aucune page : une session enfermée dans un bac à sable, par exemple. Une interface vide n'y accuse pas l'application. Une page témoin, sans rien de l'application, le distingue : si elle reste vide elle aussi, la sortie le dit (« poste ») et indique par où passer. De même, `installer` essaie tout ce qu'il doit écrire avant de copier quoi que ce soit.
+Some machines show no page at all: a session locked in a sandbox, for example. An empty interface there doesn't put the blame on the app. A control page, with nothing from the app, tells the two apart: if it stays empty too, the output says so ("poste", the machine) and says where to go instead. In the same way, `installer` tries everything it has to write before copying anything.
 
-## S'en servir
+## Using it
 
-Sur un Mac, avec Xcode ou ses outils en ligne de commande :
+On a Mac, with Xcode or its command line tools:
 
 ```bash
-swift build --package-path exemple
-python3 methode/cote_mac.py exemple/contrat/app.json
+swift build --package-path example
+python3 methode/mac_side.py example/contract/app.json
 ```
 
-Après un changement voulu du cœur ou du contrat, `--relever` réécrit le relevé et les effets attendus. Ils se relisent avant d'être gardés : ils deviennent la référence.
+After an intended change to the core or the contract, `--record` rewrites the recording and the expected effects. Read them over before keeping them: they become the reference.
 
-Partout, Linux compris :
+Everywhere, Linux included:
 
 ```bash
-python3 methode/faux_mac.py exemple/contrat/app.json
-python3 methode/interface.py exemple/contrat/app.json
+python3 methode/fake_mac.py example/contract/app.json
+python3 methode/interface.py example/contract/app.json
 ```
 
-`exemple/contrat/app-cadres.json` essaie la même interface faite de trois pages : la barre du haut et les calques dans `cadres.html`, les listes et le centre chacun dans son cadre.
+`example/contract/app-cadres.json` tests the same interface made of three pages: the top bar and the layers in `cadres.html`, the lists and the centre each in its own frame.
 
-`exemple/contrat/app-fenetre.json` essaie la même interface faite de cinq pages que le Swift assemble, sans page hôte (« Une fenêtre faite de plusieurs vues web »).
+`example/contract/app-fenetre.json` tests the same interface made of five pages that the Swift code assembles, with no host page ("A window made of several web views").
 
-Sous Linux, WebKit s'installe seul la première fois. L'environnement du cloud doit donc pouvoir le télécharger, d'une de ces deux sources :
+On Linux, WebKit installs itself the first time. So the cloud environment must be able to download it, from one of these two sources:
 
-- le site de Playwright, l'outil qui pilote le navigateur : `cdn.playwright.dev` ou `playwright.download.prss.microsoft.com` ;
-- à défaut, son image Docker officielle, sur `mcr.microsoft.com`. L'outil y passe de lui-même et n'a pas besoin de Docker, mais le téléchargement est plus lourd (866 Mo, taille lue sur le registre pour la version 1.66.1).
+- the site of Playwright, the tool that drives the browser: `cdn.playwright.dev` or `playwright.download.prss.microsoft.com`;
+- failing that, its official Docker image, on `mcr.microsoft.com`. The tool switches to it by itself and doesn't need Docker, but the download is heavier (866 MB, the size read from the registry for version 1.66.1).
 
-PyPI et les dépôts de paquets de la distribution doivent être ouverts aussi. Si tout est refusé, l'essai s'arrête en le disant. Chromium ne remplace pas WebKit : c'est un autre moteur.
+PyPI and the distribution's package repositories must be reachable too. If everything is refused, the test stops and says so. Chromium doesn't replace WebKit: it is a different engine.
 
-Avant une modification, sa conséquence :
+Before a change, its consequence:
 
 ```bash
-python3 methode/prevoir.py exemple/contrat/app.json "Dates en gris => exemple/interface/taches.css" "Épingler une tâche => taches.epinglee, tache.epingler"
+python3 methode/plan.py example/contract/app.json "Grey dates => example/interface/taches.css" "Pin a task => tasks.pinned, task.pin"
 ```
 
-Les modifications en attente, à inscrire puis à lire dans la barre de la page d'essai :
+Pending changes, to add and then read in the test page's bar:
 
 ```bash
-python3 methode/attente.py exemple/contrat/app.json --ajouter "Épingler une tâche en haut de sa liste"
+python3 methode/pending.py example/contract/app.json --add "Pin a task at the top of its list"
 ```
 
-À chaque modification, l'écart avec le dernier commit ; `--vite` s'en tient aux écrans, et des noms de lieux à ces lieux :
+At each change, the difference from the last commit; `--quick` sticks to the screens, and scene names to those scenes:
 
 ```bash
-python3 methode/comparer.py exemple/contrat/app.json --attendu=aucun
-python3 methode/comparer.py exemple/contrat/app.json --attendu=ecart --dans=calendrier --vite
+python3 methode/compare.py example/contract/app.json --expect=none
+python3 methode/compare.py example/contract/app.json --expect=change --where=calendar --quick
 ```
 
-Tous les écrans, dans tous les réglages :
+Every screen, in every setting:
 
 ```bash
-python3 methode/visiter.py exemple/contrat/app.json
+python3 methode/tour.py example/contract/app.json
 ```
 
-Les captures d'écran du site, à chaque version :
+The website's screenshots, at each version:
 
 ```bash
-python3 methode/photographier.py exemple/contrat/captures.json
+python3 methode/screenshots.py example/contract/captures.json
 ```
 
-Les incohérences, une même chose écrite ou dessinée de deux façons :
+Inconsistencies, the same thing written or drawn in two ways:
 
 ```bash
-python3 methode/incoherences.py exemple/contrat/app.json
+python3 methode/inconsistencies.py example/contract/app.json
 ```
 
-Pour prendre la main, une session d'abord, une personne ensuite :
+To take the controls, a session first, then a person:
 
 ```bash
-python3 methode/piloter.py exemple/contrat/app.json "clic Nouvelle tâche" "clic Titre" "taper Arroser les plantes" "touche Entrée"
-python3 methode/fenetre.py exemple/contrat/app.json
+python3 methode/drive.py example/contract/app.json "click New Task" "click Title" "type Water the plants" "key Enter"
+python3 methode/window.py example/contract/app.json
 ```
 
-`interface.py --servir` ouvre la même interface, sans ces deux états dans un navigateur ordinaire, devant le faux Mac, pour la regarder et s'en servir.
+`interface.py --serve` opens the same interface, without those two states, in an ordinary browser, in front of the fake Mac, to look at it and use it.
 
-### Travailler à plusieurs
+### Working together
 
-Plusieurs agents peuvent changer la même application en même temps, les uns dans le cloud, les autres sur un poste. Par défaut ils travaillent **ensemble** : chacun sait ce que font les autres, prend leur travail au fur et à mesure et donne le sien. Les conflits se règlent un par un, pendant que ceux qui les ont causés sont là, et non tous à la fin.
+Several agents can change the same app at the same time, some in the cloud, others on a machine. By default they work **together**: each knows what the others are doing, pulls their work as it goes and pushes its own. Conflicts are settled one by one, while those who caused them are still around, and not all at the end.
 
 ```bash
-python3 methode/ensemble.py exemple/contrat/app.json --annoncer "Refaire le calendrier"
-python3 methode/ensemble.py exemple/contrat/app.json --prendre
-python3 methode/ensemble.py exemple/contrat/app.json --envoyer
+python3 methode/together.py example/contract/app.json --announce "Redo the calendar"
+python3 methode/together.py example/contract/app.json --pull
+python3 methode/together.py example/contract/app.json --push
 ```
 
-| Moment | Geste | Effet |
+| When | Op | Effect |
 |---|---|---|
-| En arrivant | `annoncer` | Les autres savent qui fait quoi |
-| Avant chaque petit pas, puis une fois ce pas commité | `prendre` | Le travail des autres est fusionné ici. Pris avant d'écrire, il évite le conflit |
-| L'application tient encore (`comparer`, `interface`) | `envoyer` | Les autres peuvent le prendre |
-| Terminé | `fini` | Il reste à prendre jusqu'à ce que la branche principale l'ait |
-| Abandonné | `retirer` | Personne ne le prendra plus ; les commits restent sur la branche |
-| À tout moment | sans geste | Qui travaille, sur quels fichiers, ce qu'il reste à prendre, ce qui se croise |
+| On arrival | `announce` | The others know who is doing what |
+| Before each small step, then once that step is committed | `pull` | The others' work is merged here. Pulled before writing, it avoids the conflict |
+| The app still holds up (`comparer`, `interface`) | `push` | The others can pull it |
+| Finished | `done` | It stays to be pulled until the main branch has it |
+| Abandoned | `drop` | Nobody will pull it any more; the commits stay on the branch |
+| At any time | no op | Who is working, on which files, what is left to pull, what overlaps |
 
-**Ce sont les branches de git, et rien d'autre.** Chaque agent garde la sienne, parce qu'une session du cloud n'a souvent le droit d'envoyer que celle-là ; elles se prennent entre elles et finissent par porter le même travail. Une annonce est un petit fichier du dossier `travaux/`, à côté de la fiche. Une branche sans annonce n'est jamais prise : les vieilles branches du dépôt ne reviennent pas.
+**It is git branches, and nothing else.** Each agent keeps its own, because a cloud session is often allowed to push only that one; they pull from one another and end up carrying the same work. An announcement is a small file in the `work/` folder, next to the manifest (or in `travaux/`, where a project set up before already has it). A branch with no announcement is never pulled: the repository's old branches don't come back.
 
-**Ce qui s'écrit et ce qui part.** Chaque geste commite dans la branche courante et l'envoie au dépôt distant ; `prendre` y fusionne aussi le travail des autres. La phrase annoncée devient un fichier de `travaux/` et un message de commit : dans un dépôt public, tout le monde la lit. Chaque appel à `ensemble`, geste ou non, reçoit les branches du dépôt distant, rangées à part (`refs/duppel/*`) ; `prendre`, comme la page d'essai qui les relit toutes les `RELEVER` secondes tant qu'on la regarde, complète aussi une copie écourtée, sans quoi rien ne se fusionne. Les autres outils ne joignent pas le réseau et n'écrivent rien dans le dépôt : les nouvelles qu'ils donnent datent du dernier appel à `ensemble`.
+**What gets written and what goes out.** Each op commits on the current branch and pushes it to the remote repository; `pull` also merges the others' work into it. The announced sentence becomes a file in `work/` and a commit message: in a public repository, everyone can read it. Every call to `ensemble`, with or without an op, fetches the branches of the remote repository and stores them separately (`refs/duppel/*`); `pull`, like the test page that reads them again every `RELEVER` seconds while someone is looking at it, also completes a shallow clone, without which nothing can be merged. The other tools don't use the network and write nothing to the repository: the news they give dates from the last call to `ensemble`.
 
-**Jamais sur la branche principale sans demande.** Les gestes y refusent, sans rien commiter ni envoyer : l'agent prend une branche à lui (`git switch -c <nom>`). `--principale` les y autorise, seulement si la personne a demandé d'y travailler.
+**Never on the main branch without being asked.** The ops refuse there, without committing or pushing anything: the agent takes a branch of its own (`git switch -c <name>`). `--main` allows them there, only if the person asked to work on it.
 
-**À part, seulement sur demande.** `--annoncer "Nouvelle navigation" --a-part="<raison>"` : personne ne prend ce travail, et il ne prend que la branche principale. Les autres le voient, avec sa raison. `--rejoindre` le ramène. Un agent qui trouverait plus sûr de s'isoler le propose, il ne le décide pas.
+**Separate, only on request.** `--announce "New navigation" --separate="<reason>"`: nobody pulls this work, and it pulls only the main branch. The others see it, with its reason. `--rejoin` brings it back. An agent that would find it safer to isolate itself suggests it; it doesn't decide it.
 
-**Pour voir** tous les travaux, un par un ou assemblés : la page d'essai, « Une adresse, une page par branche ».
+**To see** every piece of work, one by one or merged: the test page, "One address, one page per branch".
 
-**En conflit**, l'outil laisse la fusion ouverte et dit ce que chacun voulait faire. L'agent garde les deux intentions, commite, et relance `--prendre`. La liste d'attente se réunit toute seule ; deux modifications qui portaient le même repère en reçoivent deux, et c'est dit.
+**In a conflict**, the tool leaves the merge open and says what each side meant to do. The agent keeps both intentions, commits, and runs `--pull` again. The pending list merges by itself; two changes that had the same ref get two, and this is reported.
 
-Par MCP, les nouvelles viennent sans être demandées : la réponse de chaque outil dit à la suite ce qu'il y a à prendre et ce qui se croise.
+Over MCP, the news comes without being asked for: each tool's answer ends with what there is to pull and what overlaps.
 
-À savoir :
+Worth knowing:
 
-- entre deux machines, le travail arrive à chaque envoi, pas à chaque frappe ; et un agent l'apprend quand il se sert de Düppel ;
-- git voit deux mains sur les mêmes lignes, pas deux idées qui se contredisent dans deux fichiers : d'où la vérification entre `prendre` et `envoyer` ;
-- livrer une branche livre aussi le travail pris aux autres, même pas fini. `fini` le rappelle, avec les noms ;
-- deux agents dans un même dossier partagent les mêmes fichiers : commiter souvent, avec des chemins explicites.
+- between two machines, work arrives with each push, not with each keystroke; and an agent finds out when it uses Düppel;
+- git sees two hands on the same lines, not two ideas that contradict each other in two files: hence the check between `pull` and `push`;
+- delivering a branch also delivers the work pulled from others, even unfinished. `done` reminds you of this, with the names;
+- two agents in the same folder share the same files: commit often, with explicit paths.
 
-### Qui lance quoi, quand une IA développe
+### Who runs what, when an AI builds the app
 
-| Ce qui change | Où l'IA travaille | Ce qu'elle lance |
+| What changes | Where the AI works | What it runs |
 |---|---|---|
-| L'interface | Dans le cloud, sans Mac | `piloter.py` pendant, `comparer.py` après chaque modification, `faux_mac.py` et `interface.py` avant de livrer |
-| Le cœur, sans changer ses réponses | Sur le Mac | `cote_mac.py` |
-| Le contrat | Sur le Mac d'abord, puis dans le cloud | `cote_mac.py --relever`, une règle du faux Mac, puis les deux autres |
+| The interface | In the cloud, with no Mac | `drive.py` during, `compare.py` after each change, `fake_mac.py` and `interface.py` before delivering |
+| The core, without changing its answers | On the Mac | `mac_side.py` |
+| The contract | On the Mac first, then in the cloud | `mac_side.py --record`, a fake Mac rule, then the other two |
 
-Le relevé est gardé avec le code. C'est lui qui voyage du Mac au cloud : une IA qui ouvre le dépôt sous Linux a de quoi essayer l'interface, sans rien demander à personne.
+The recording is kept with the code. It is what travels from the Mac to the cloud: an AI that opens the repository on Linux has what it needs to try the interface, without asking anyone for anything.
 
-### Depuis un autre projet, par MCP
+### From another project, over MCP
 
-Un projet n'a pas à connaître ce dossier : il demande. Sur un poste, une fois pour tous les projets :
+A project doesn't need to know about this folder: it asks. On a machine, once for every project:
 
 ```bash
-claude mcp add --scope user duppel -- python3 <chemin de ce dépôt>/methode/serveur_mcp.py
+claude mcp add --scope user duppel -- python3 <path to this repository>/methode/mcp_server.py
 ```
 
-On dit ensuite à une session, dans n'importe quel projet : « Utilise Düppel pour tester cette app. »
+Then tell a session, in any project: "Use Düppel to test this app."
 
-| Outil | Rôle |
+| Tool | Role |
 |---|---|
-| `guide` | Par où commencer, si l'application s'y prête, et chaque section de ce texte |
-| `prevoir` | Avant de modifier : web tout de suite, ou recompilation |
-| `ensemble` | Travailler à plusieurs agents : qui fait quoi, prendre le travail des autres, envoyer le sien |
-| `attente` | Les modifications pas encore dans l'app, web ou recompilation, et le go de la personne |
-| `installer` | Copier Düppel dans le projet, y poser son skill et le déclarer dans son `.mcp.json`. Une session du cloud, qui n'a que ce projet, l'a alors aussi |
-| `comparer` | L'avant et l'après d'une modification, avec les images des écarts |
-| `photographier` | Refaire les captures d'écran du site, décrites une fois |
-| `piloter` | Prendre la main sur l'application, au pointeur et au clavier |
-| `fenetre` | Ouvrir la page d'essai sur le poste de la personne, toutes les branches à la même adresse ; ou écrire l'interface en fichiers, pour un lien |
-| `symboles` | Sur un Mac, dessiner les icônes du système que l'interface demande, et les garder avec l'application |
-| `faux_mac`, `interface`, `cote_mac` | Lancer l'essai et rendre sa sortie, ou son épreuve |
+| `guide` | Where to start, whether the app is a good fit, and each section of this text |
+| `plan` | Before a change: instant in the web, or a rebuild |
+| `together` | Several agents working together: who does what, pull the others' work, push your own |
+| `pending` | Changes not yet in the app, web or rebuild, and the person's go-ahead |
+| `install` | Copy Düppel into the project, place its skill there and declare it in its `.mcp.json`. A cloud session, which only has that project, then has it too |
+| `compare` | Before and after a change, with images of the differences |
+| `screenshots` | Retake the website's screenshots, described once |
+| `drive` | Take the controls of the app, with pointer and keyboard |
+| `window` | Open the test page on the person's machine, every branch at the same address; or write the interface out as files, for a link |
+| `symbols` | On a Mac, draw the system icons the interface asks for, and keep them with the app |
+| `fake_mac`, `interface`, `mac_side` | Run the test and return its output, or its mutation run |
+| `tour`, `inconsistencies`, `configure` | See every screen; bring together what is said or drawn in two ways; say what an app is still missing |
 
-Relancer `installer` met la copie à jour, sans écraser un fichier retouché dans le projet.
+Each tool runs the program of `methode/` that bears its name (`drive`, `drive.py`). The tools and the programs had French names until 31 December 2026 (`prevoir`, `piloter.py`…): the former tools are still listed and still answer, with the same arguments under their former names too (`methode/former-names.json`), and each former program is still there, as a file that runs the new one.
 
-`guide` et `installer` disent d'abord la version servie : le commit du clone d'où part le serveur et, si son dépôt se joint, son retard sur `main`, avec la commande qui le rattrape. Le clone est lu, jamais mis à jour par le serveur. Hors réseau, ou depuis la copie d'un projet, ils disent que ce n'est pas vérifié. La vérification part au démarrage, à côté : le serveur répond aussitôt, et l'attend au plus `ATTENTE` secondes (`methode/serveur_mcp.py`).
+Running `install` again updates the copy, without overwriting a file changed in the project.
 
-### Proposer une amélioration
+`guide` and `install` first state the version served: the commit of the clone the server runs from and, if its repository can be reached, how far behind `main` it is, with the command that catches up. The clone is read, never updated, by the server. Offline, or from a project's copy, they say this is unchecked. The check starts at launch, on the side: the server answers at once, and waits for it at most `ATTENTE` seconds (`methode/mcp_server.py`).
 
-Une faute de Düppel, un cas qu'il ne couvre pas ou une étape trop longue se corrige dans son dépôt, `gildasfremont/duppel`, et non dans la copie d'un projet : la prochaine mise à jour ne reprendrait pas la correction. Ouvrir une *issue* sur ce dépôt, avec :
+### Suggesting an improvement
 
-- la commande lancée et sa sortie ;
-- le résultat attendu ;
-- la version, que donnent l'outil `guide` et le fichier `COPIE.json` d'un projet.
+A fault in Düppel, a case it doesn't cover or a step that takes too long is fixed in its repository, `gildasfremont/duppel`, not in a project's copy: the next update wouldn't carry the fix. Open an *issue* on that repository, with:
 
-Décrire le cas sur l'application d'exemple ou sur un objet inventé : l'*issue* est publique, et ni nom, ni écran, ni donnée d'un projet n'y ont leur place. Un agent demande à la personne avant de l'ouvrir en son nom.
+- the command you ran and its output;
+- the result you expected;
+- the version, which the `guide` tool and a project's `COPIE.json` file give.
 
-## La reprendre pour une autre application
+Describe the case on the example app or on a made-up object: the *issue* is public, and no name, screen or data from a project belongs there. An agent asks the person before opening one on their behalf.
 
-`methode/` ne change pas. L'application fournit le reste :
+## Using it for another app
 
-| À fournir | Exemple |
+`methode/` doesn't change. The app provides the rest:
+
+| To provide | Example |
 |---|---|
-| Une fiche : comment lancer l'app cachée, où sont ses fichiers, ses calques, les formes de sa fenêtre, les fichiers qui se compilent (`portee`) | `exemple/contrat/app.json` |
-| Le contrat, les essais | `contrat.json`, `essais.json` |
-| L'effet de chaque action, en abrégé | `regles.js` |
-| Des données fictives | `exemple/donnees/taches.json` |
-| Au besoin, les simulations et les jeux pour remplir | `exemple/contrat/externe.json`, `externe-regles.js` |
-| Un cœur qui répond à trois fonctions : lire, faire, repartir à neuf | `exemple/Sources/Coeur/Taches.swift` |
-| Une interface qui passe par un seul fichier pour parler au cœur | `exemple/interface/pont.js`, à copier |
+| A manifest: how to launch the hidden app, where its files are, its layers, its window shapes, the files that get compiled (`scope`) | `example/contract/app.json` |
+| The contract, the checks | `contrat.json`, `essais.json` |
+| The effect of each action, in short | `regles.js` |
+| Made-up data | `example/data/taches.json` |
+| If needed, the simulations and the data sets for filling in forms | `example/contract/externe.json`, `externe-regles.js` |
+| A core that answers three functions: read, run, start fresh | `example/Sources/Coeur/Taches.swift` |
+| An interface that goes through a single file to talk to the core | `example/interface/pont.js`, to copy |
 
-### Configurer, la première fois comme après une mise à jour
-
-```bash
-python3 methode/configurer.py exemple/contrat/app.json
-```
-
-L'outil lit la fiche telle qu'elle est, même absente, et dit réglage par réglage ce qui est en place (✓), ce qui reste à faire (→) et ce qui se choisit (·), avec la section à lire. On règle, on relance, jusqu'à ce qu'il ne reste rien à faire.
-
-Il ne sait ni ce qui a été fait avant, ni depuis quelle version. Une application branchée depuis longtemps reçoit donc la même liste qu'une nouvelle venue, moins ce qu'elle a déjà. Pour la mettre à jour, il suffit de demander à une session de son projet : « mets-toi à jour de Düppel ». Elle prend la dernière version (`guide` dit le retard, `installer` renouvelle la copie du projet), puis appelle `configurer`.
-
-**Un changement de Düppel qui demande quelque chose aux applications s'ajoute à `methode/configurer.py`**, en un réglage de plus, dans le même commit. Jamais une consigne écrite pour une seule application : la suivante ne la verrait pas.
-
-L'outil lit, il n'essaie rien : que la vraie application réponde se prouve ensuite, par `cote_mac`, `interface` et `piloter`.
-
-### Le cœur et son passage
-
-Pour un cœur en Swift, le paquet `methode/pont` donne le passage, la fenêtre et le banc. Pour un cœur écrit autrement, il doit parler le même langage sur son entrée et sa sortie, décrit en tête de `Banc.swift`.
-
-### Un cœur fait avec Tauri
-
-Une application Tauri 2 s'essaie des deux côtés : `cote_mac` interroge son vrai cœur, cachée, et `interface.py` essaie ses pages devant le faux Mac, sans traduction du lien écrite à la main.
-
-Le même essai passe aussi sous Linux, avec WebKitGTK, pour vérifier le cœur sans Mac : dans le cloud, `xvfb-run -a python3 methode/cote_mac.py <app.json>`, une fois l'app compilée (`libwebkit2gtk-4.1-dev`, par apt). Une fenêtre GTK n'a pas de feux et sa plus petite taille ne se relit pas : ces mesures sont reprises du relevé, et la sortie le dit ; seul un Mac les juge. Un premier relevé pris sous Linux les laisse vides ; d'ici au passage sur un Mac, la fiche les donne (`"fenetre": {"feux": […], "tailleMin": […]}`), et l'essai d'interface dit lequel manque. L'application n'en devient pas une app Linux : elle ne fait que s'y compiler.
-
-L'application lancée par `cote_mac` doit porter ses pages en elle. Une app dont `tauri.conf.json` a une adresse de développement (`devUrl`) va la chercher quand elle est compilée par `cargo build` : la compiler avec `--features tauri/custom-protocol`, comme le fait `tauri build`.
-
-L'application ajoute l'extension `methode/pont-tauri`, comme dans `exemple/tauri/` :
-
-- `.plugin(duppel::banc(…))`, qui reçoit de quoi revenir aux données de départ ;
-- `duppel::noter(…)` autour de `generate_handler![…]`, pour savoir ce que ses pages demandent ;
-- `.visible(!duppel::essai())` et `.focused(!duppel::essai())` sur chaque fenêtre qu'elle crée. Lancée sans `--banc`, l'application n'en voit aucun effet.
-
-Une page qui montre elle-même sa fenêtre (`getCurrentWindow().show()`) ou prend le focus le demande en vain pendant l'essai : le banc refuse ces demandes-là aux pages (`core:window:deny-show`, `deny-set-focus`), leur promesse est rejetée et la fenêtre reste cachée. Le cœur n'est pas retenu : une commande qui montre une fenêtre depuis Rust la montre, et c'est une faute M5.
-
-L'extension suit la version de Tauri de l'application, de 2.11 à 2.13 (essayé) : l'ajouter ne la fait pas changer de version.
-
-Un cœur qui finit une action après l'avoir rendue (il la passe à un fil à part, une minuterie) est lu trop tôt : l'essai le voit d'un passage à l'autre, par une faute M3 qui revient sans changement de l'app. Les données de départ peuvent l'éviter (une minuterie à l'arrêt) ; sinon, la commande doit répondre une fois l'effet fait.
-
-Sa fiche porte `"tauri": true`. Chaque objet et chaque action du contrat est alors une commande du même nom, à la façon de Rust : `tache.ouvrirAPart` est `tache_ouvrir_a_part`. Quand un nom ne suit pas cette règle, la fiche le dit : `"tauri": {"taches": "lister_les_taches"}`. Une commande refuse en rendant le code du refus comme erreur (`Err("introuvable")`).
-
-Dans l'essai d'interface, la page n'a pas Tauri : la méthode pose à sa place ce que Tauri y pose (`methode/lien-tauri.js`), que la bibliothèque `@tauri-apps/api` appelle, comme une page qui s'en passe. Une commande d'objet le lit, une autre fait l'action, et un refus rejette la promesse avec son code. Écouter l'événement qui porte le nom de la commande d'un objet (`listen("taches", …)`), c'est le suivre : l'événement arrive à chaque changement, comme le cœur l'émet (`app.emit("taches", …)`). Une commande que le contrat ne connaît pas part sous son nom, et c'est une faute R3. Les extensions de Tauri (`plugin:log|log`, `plugin:window|is_maximized`…) ne sont pas le cœur de l'application mais le système : la page leur répond elle-même, comme une fenêtre cachée qui ne bouge pas (« non » à une question, rien à une demande, sa seule fenêtre quand elle cherche les autres). La page d'entrée se sert à sa place dans l'interface, comme Tauri la sert : ce qu'elle charge à côté d'elle s'y trouve.
-
-La demande entre par la fonction de Tauri qui reçoit celles des pages (`on_message`) : mêmes commandes, mêmes arguments, mêmes droits. `places` (une fenêtre que l'application assemble de plusieurs pages) n'est pas faite pour Tauri.
-
-### Un cœur fait avec Electron
-
-Le côté Mac marche aussi avec une application Electron : `cote_mac` interroge son vrai cœur, cachée. Le même essai passe sous Linux, pour vérifier le cœur sans Mac : `xvfb-run -a python3 methode/cote_mac.py <app.json>`, une fois Electron installé (`npm install` dans le dossier de l'app). Electron ne dit pas où sont les feux d'une fenêtre : sur un Mac, le banc les mesure sur la vraie fenêtre (`feux.m`, compilé au premier essai avec les outils d'Apple) ; sous Linux, ou sans ces outils, ils sont repris du relevé, et la sortie le dit.
-
-L'application ajoute le module `methode/pont-electron`, comme dans `exemple/electron/` :
-
-- `duppel.banc({neuf})`, avant son premier `ipcMain.handle`, avec de quoi revenir aux données de départ ; le banc retient ainsi chaque gestionnaire, et note au passage ce que les pages demandent ;
-- `show: !duppel.essai()` sur chaque fenêtre qu'elle crée, et `if (!duppel.essai())` devant chaque `show()` qu'elle fait elle-même (une fenêtre créée cachée, montrée à `ready-to-show`). Lancée sans `--banc`, l'application n'en voit aucun effet.
-
-Pendant l'essai, le banc retient ce qui viendrait à l'écran : une fenêtre que le cœur montre ou met devant (`show()`, `focus()`…), un dialogue du système (`dialog`), une adresse ou un fichier ouvert dans une autre app (`shell`). Rien de cela n'agit, et c'est une faute M5, avec ce qui l'a demandé. Un dialogue retenu ne répond jamais : l'action qui l'attendait ne va pas plus loin. Une app en modules (`import`) prend le banc de même : `import duppel from "…/pont-electron/index.js"`, et l'appel à `banc` avant tout `ipcMain`.
-
-Sa fiche porte `"electron": true`. Chaque objet et chaque action du contrat est alors un canal du même nom (`ipcMain.handle("tache.ouvrirAPart", …)`), qui reçoit les arguments du contrat en un seul objet. Quand un canal porte un autre nom, la fiche le dit : `"electron": {"taches": "lister-taches"}`. Un canal qui prend ses arguments un par un les nomme, dans leur ordre : `"electron": {"reglage.changer": {"canal": "save-setting", "args": ["cle", "valeur"]}}`. Un canal refuse en levant une erreur dont le message est le code du refus (`throw new Error("introuvable")`). Un canal sans réponse (`ipcMain.on`, que la page appelle par `ipcRenderer.send`) est une action comme une autre.
-
-Les canaux qu'une bibliothèque pose entre la page et l'app, et non le cœur (le journal d'`electron-log`, `__ELECTRON_LOG__`), se nomment dans `"horsCoeur"` : ni l'essai du cœur ni celui de l'interface ne les jugent, et, dans l'interface, rien ne leur répond.
-
-La demande entre par le gestionnaire que l'application a donné à `ipcMain.handle`, avec la page principale pour envoyeur : même canal, mêmes arguments, mêmes vérifications. `places` n'est pas faite pour Electron.
-
-L'interface s'essaie dans Chromium, le moteur d'Electron, sans traduction écrite à la main : la même fiche suffit.
+### Setting up, the first time and after an update
 
 ```bash
-python3 methode/interface.py exemple/electron/app.json
+python3 methode/configure.py example/contract/app.json
 ```
 
-Le preload de l'application (`preload.js`, à côté de la fiche ; sinon `"preload": "<chemin>"`, un `.mjs` par exemple) se joue tel quel en tête de chaque page, avant elle, comme dans Electron. Ce qu'il prend se joue avec lui, en modules (`import`, `export`) comme en CommonJS (`require`) : ses fichiers voisins et les paquets de son `node_modules`, trouvés comme Node les trouve (`methode/preload.py`). Ce qu'il demande à `electron` parle au faux Mac (`methode/lien-electron.js`) :
+The tool reads the manifest as it is, even if missing, and says setting by setting what is in place (✓), what remains to do (→) and what is a choice (·), with the section to read. You adjust, run it again, until nothing is left to do.
 
-- `contextBridge.exposeInMainWorld` pose son objet sur la page, gelé, comme Electron ;
-- `ipcRenderer.invoke(canal, args)` devient une lecture si le canal est un objet du contrat, une action sinon, sous le nom que donne la fiche. Un refus rejette la promesse d'une erreur au message d'Electron : `Error invoking remote method 'tache.supprimer': Error: introuvable` ;
-- `ipcRenderer.on(canal, f)` suit l'objet du même nom : `f(événement, valeur)` à chaque changement, jamais à l'inscription.
+It knows neither what was done before, nor from which version. So an app connected long ago gets the same list as a newcomer, minus what it already has. To update it, ask a session in its project: "update yourself to the latest Düppel". It takes the latest version (`guide` says how far behind it is, `installer` renews the project's copy), then calls `configurer`.
 
-Un canal qui n'est pas au contrat part sous son nom, et se juge en faute R3. La page n'a pas Node : un module de Node (`fs`, `path`, `node:…`) se charge, et la première chose que le preload en sert lève une faute qui la nomme, `duppel : le preload se sert de fs.readFileSync, de Node, que la page n'a pas` ; le reste du preload se joue. Un `require` au nom calculé, ou un fichier introuvable, lève aussi sa faute. Les autres apps restent dans WebKit, le moteur de leurs vues web.
+**A change to Düppel that asks something of apps is added to `methode/configure.py`**, as one more setting, in the same commit. Never an instruction written for a single app: the next one wouldn't see it.
 
-La règle de sécurité que la page déclare (`Content-Security-Policy`) ne s'applique pas dans l'essai : elle refuserait ce que l'essai pose dans la page (la police, les matières). Une page qui la heurte elle-même ne se voit donc pas ici.
+The tool reads, it tries nothing: that the real app answers is proved afterwards, by `cote_mac`, `interface` and `piloter`.
 
-Ce lien imité a été comparé au vrai Electron, sur deux preloads : celui de l'app d'exemple, et un preload en modules qui prend un fichier voisin et trois paquets npm, en CommonJS et en modules. Une même page y voit la même chose, refus et changements compris.
+### The core and its single passage
 
-### Une application qui a déjà son lien
+For a core in Swift, the `methode/pont` package provides the passage, the window and the bench. For a core written some other way, it must speak the same language on its input and output, described at the top of `Banc.swift`.
 
-Une application existante a souvent son propre passage vers le cœur, sous un autre nom que `mac` et avec des messages d'une autre forme. Elle le garde : sa fiche le déclare, et l'essai d'interface s'en accommode sans rien changer à la page.
+### A core built with Tauri
 
-- **`lien.nom`** : le nom du lien dans `webkit.messageHandlers`.
-- **`lien.traduction`** : un petit fichier qui fait passer les messages de l'application à la forme de la méthode, et les réponses en sens inverse (`window.LIEN`, décrit en tête de `methode/faux-mac.js`). Il ne sert qu'à l'essai. Ce qui part au Mac se juge après traduction : un message que la traduction ne sait pas lire est une faute R3.
-- **`servis`** : les chemins que l'application sert elle-même à son interface, comme les images qu'elle fabrique (`/vignettes/`). L'essai y répond par une image neutre, un carré gris, sauf pour les symboles du système (« Les symboles du système »). Un fichier absent hors de ces chemins reste une faute R4, dite par son chemin, une fois par lieu ; l'épreuve en pose un exprès.
+A Tauri 2 app is tested on both sides: `cote_mac` queries its real core, hidden, and `interface.py` tests its pages in front of the fake Mac, with no hand-written link adapter.
 
-L'exemple en a une version ainsi faite, `exemple/autre-lien/` : la même interface, un pont d'une autre forme, une image servie par l'application. Elle passe l'essai par sa seule fiche :
+The same test also runs on Linux, with WebKitGTK, to check the core without a Mac: in the cloud, `xvfb-run -a python3 methode/mac_side.py <app.json>`, once the app is built (`libwebkit2gtk-4.1-dev`, through apt). A GTK window has no traffic lights and its minimum size can't be read back: these measurements are taken from the recording, and the output says so; only a Mac judges them. A first recording taken on Linux leaves them empty; until the pass on a Mac, the manifest provides them (`"window": {"trafficLights": […], "minSize": […]}`), and the interface test says which one is missing. This doesn't make the app a Linux app: it only gets compiled there.
+
+The app launched by `cote_mac` must carry its pages inside it. An app whose `tauri.conf.json` has a development URL (`devUrl`) goes and fetches it when built with `cargo build`: build it with `--features tauri/custom-protocol`, as `tauri build` does.
+
+The app adds the `methode/pont-tauri` plugin, as in `example/tauri/`:
+
+- `.plugin(duppel::banc(…))`, which receives what it needs to go back to the starting data;
+- `duppel::noter(…)` around `generate_handler![…]`, to know what its pages ask for;
+- `.visible(!duppel::essai())` and `.focused(!duppel::essai())` on every window it creates. Launched without `--banc`, the app sees no effect from any of this.
+
+A page that shows its own window (`getCurrentWindow().show()`) or takes focus asks in vain during the test: the bench refuses those requests from pages (`core:window:deny-show`, `deny-set-focus`), their promise is rejected and the window stays hidden. The core isn't held back: a command that shows a window from Rust shows it, and that is an M5 fault.
+
+The plugin follows the app's Tauri version, from 2.11 to 2.13 (tried): adding it doesn't change the version.
+
+A core that finishes an action after returning it (it hands it to a separate thread, a timer) is read too early: the test sees it from one pass to the next, as an M3 fault that keeps coming back without any change to the app. The starting data can avoid this (a stopped timer); otherwise, the command must answer once the effect is done.
+
+Its manifest has `"tauri": true`. Each object and each action of the contract is then a command of the same name, in Rust style: `task.openDetached` is `task_open_detached`. When a name doesn't follow this rule, the manifest says so: `"tauri": {"tasks": "list_tasks"}`. A command rejects by returning the error code as its error (`Err("not-found")`).
+
+In the interface test, the page has no Tauri: the method puts in its place what Tauri puts there (`methode/link-tauri.js`), which the `@tauri-apps/api` library calls, as does a page that does without it. An object's command reads it, any other runs the action, and a rejection rejects the promise with its code. Listening to the event named after an object's command (`listen("tasks", …)`) means watching it: the event arrives on every change, as the core emits it (`app.emit("tasks", …)`). A command the contract doesn't know goes out under its name, and that is an R3 fault. Tauri's plugins (`plugin:log|log`, `plugin:window|is_maximized`…) aren't the app's core but the system: the page answers them itself, like a hidden window that doesn't move ("no" to a question, nothing to a request, its single window when it looks for the others). The entry page is served in its place in the interface, as Tauri serves it: what it loads next to itself is found there.
+
+The request comes in through the Tauri function that receives the pages' requests (`on_message`): same commands, same arguments, same permissions. `places` (a window that the app assembles from several pages) isn't available for Tauri.
+
+### A core built with Electron
+
+The Mac side also works with an Electron app: `cote_mac` queries its real core, hidden. The same test runs on Linux, to check the core without a Mac: `xvfb-run -a python3 methode/mac_side.py <app.json>`, once Electron is installed (`npm install` in the app's folder). Electron doesn't say where a window's traffic lights are: on a Mac, the bench measures them on the real window (`feux.m`, compiled on the first test with Apple's tools); on Linux, or without those tools, they are taken from the recording, and the output says so.
+
+The app adds the `methode/pont-electron` module, as in `example/electron/`:
+
+- `duppel.banc({neuf})`, before its first `ipcMain.handle`, with what it needs to go back to the starting data; the bench thus keeps hold of each handler, and notes along the way what the pages ask for;
+- `show: !duppel.essai()` on every window it creates, and `if (!duppel.essai())` in front of every `show()` it calls itself (a window created hidden, shown on `ready-to-show`). Launched without `--banc`, the app sees no effect from any of this.
+
+During the test, the bench holds back whatever would come onto the screen: a window the core shows or brings to the front (`show()`, `focus()`…), a system dialog (`dialog`), a URL or a file opened in another app (`shell`). None of it takes effect, and it is an M5 fault, with what asked for it. A dialog held back never answers: the action waiting for it goes no further. An app written as ES modules (`import`) takes the bench the same way: `import duppel from "…/pont-electron/index.js"`, and the call to `banc` before any `ipcMain`.
+
+Its manifest has `"electron": true`. Each object and each action of the contract is then a channel of the same name (`ipcMain.handle("task.openDetached", …)`), which receives the contract's arguments as a single object. When a channel has another name, the manifest says so: `"electron": {"tasks": "list-tasks"}`. A channel that takes its arguments one by one names them, in order: `"electron": {"reglage.changer": {"channel": "save-setting", "args": ["cle", "valeur"]}}`. A channel rejects by throwing an error whose message is the error code (`throw new Error("not-found")`). A channel with no answer (`ipcMain.on`, which the page calls with `ipcRenderer.send`) is an action like any other.
+
+Channels that a library puts between the page and the app, rather than the core (the `electron-log` log, `__ELECTRON_LOG__`), are named in `"horsCoeur"`: neither the core test nor the interface test judges them, and, in the interface, nothing answers them.
+
+The request comes in through the handler the app gave to `ipcMain.handle`, with the main page as sender: same channel, same arguments, same checks. `places` isn't available for Electron.
+
+The interface is tested in Chromium, Electron's engine, with no hand-written link adapter: the same manifest is enough.
 
 ```bash
-python3 methode/interface.py exemple/autre-lien/app.json
+python3 methode/interface.py example/electron/app.json
 ```
 
-Le côté Mac ne lit pas cette traduction : le banc de l'application reçoit et rapporte les messages sous la forme de la méthode (`Banc.swift`).
+The app's preload (`preload.js`, next to the manifest; otherwise `"preload": "<path>"`, a `.mjs` for example) runs as is at the top of each page, before it, as in Electron. What it imports runs with it, as ES modules (`import`, `export`) or as CommonJS (`require`): its neighbouring files and the packages in its `node_modules`, found the way Node finds them (`methode/preload.py`). What it asks of `electron` talks to the fake Mac (`methode/link-electron.js`):
 
-### Les symboles du système
+- `contextBridge.exposeInMainWorld` puts its object on the page, frozen, as Electron does;
+- `ipcRenderer.invoke(channel, args)` becomes a read if the channel is an object of the contract, an action otherwise, under the name the manifest gives. A rejection rejects the promise with an error carrying Electron's message: `Error invoking remote method 'task.delete': Error: not-found`;
+- `ipcRenderer.on(channel, f)` watches the object of the same name: `f(event, value)` on every change, never on subscription.
 
-macOS fournit aux applications une bibliothèque d'icônes, les SF Symbols. Une page web n'y a pas accès : elle les demande à l'application, qui les dessine et les lui sert. Sans application, la page d'essai n'en montrait qu'un carré gris. La fiche les déclare :
+A channel that isn't in the contract goes out under its name, and is judged an R3 fault. The page has no Node: a Node module (`fs`, `path`, `node:…`) loads, and the first thing the preload uses from it throws a fault that names it, `duppel : le preload se sert de fs.readFileSync, de Node, que la page n'a pas`; the rest of the preload runs. A `require` with a computed name, or a file that can't be found, also throws its fault. Other apps stay in WebKit, the engine of their web views.
+
+The security rule the page declares (`Content-Security-Policy`) doesn't apply in the test: it would refuse what the test puts into the page (the font, the materials). So a page that runs into it by itself doesn't show it here.
+
+This imitated link has been compared with real Electron, on two preloads: the example app's, and a preload written as ES modules that imports a neighbouring file and three npm packages, as CommonJS and as modules. The same page sees the same thing in both, rejections and changes included.
+
+### An app that already has its own link
+
+An existing app often has its own passage to the core, under a name other than `mac` and with messages of a different shape. It keeps it: its manifest declares it, and the interface test adapts to it without changing anything in the page.
+
+- **`lien.nom`**: the link's name in `webkit.messageHandlers`.
+- **`lien.traduction`**: a small file that converts the app's messages into the method's shape, and the answers the other way (`window.LIEN`, described at the top of `methode/fake-mac.js`). It is used only by the test. What goes to the Mac is judged after conversion: a message the adapter can't read is an R3 fault.
+- **`served`**: the paths the app serves to its interface itself, such as images it generates (`/thumbnails/`). The test answers them with a neutral image, a grey square, except for system symbols ("System symbols"). A missing file outside these paths is still an R4 fault, reported by its path, once per scene; the mutation run plants one on purpose.
+
+The example has a version built this way, `example/other-link/`: the same interface, a bridge of a different shape, an image served by the app. It passes the test through its manifest alone:
+
+```bash
+python3 methode/interface.py example/other-link/app.json
+```
+
+The Mac side doesn't read this adapter: the app's bench receives and reports messages in the method's shape (`Banc.swift`).
+
+### System symbols
+
+macOS gives apps a library of icons, SF Symbols. A web page has no access to it: it asks the app, which draws them and serves them to it. Without an app, the test page used to show only a grey square for them. The manifest declares them:
 
 ```json
-"symboles": {"chemin": "/img/sf-", "dossier": "symboles", "taille": 26, "graisse": "regular"}
+"symbols": {"path": "/img/sf-", "folder": "symboles", "size": 26, "weight": "regular"}
 ```
 
-- **`chemin`** : le début de leur adresse. Le nom du symbole suit : `/img/sf-mic`, ou `/img/sf-mic.png`.
-- **`dossier`** : où ils sont gardés, à commiter avec l'application.
-- **`taille`, `graisse`** : celles que l'application demande au système. Sans elles, 26 points et `regular`.
+- **`path`**: the start of their URL. The symbol's name follows: `/img/sf-mic`, or `/img/sf-mic.png`.
+- **`folder`**: where they are kept, to commit with the app.
+- **`size`, `weight`**: the size and weight the app asks the system for. Without them, 26 points and `regular`.
 
-Puis, sur un Mac :
+Then, on a Mac:
 
 ```bash
-python3 methode/symboles.py <app.json>
+python3 methode/symbols.py <app.json>
 ```
 
-macOS dessine lui-même tous les symboles que nomment l'interface, le cœur et le faux Mac, sans rien compiler ni montrer. Un mot ordinaire qui se trouve être un nom de symbole est dessiné aussi : c'est sans conséquence. Une fois le dossier commité, la page d'essai montre les vrais symboles partout, y compris dans le cloud et dans l'export de `fenetre.py`.
+macOS itself draws every symbol named by the interface, the core and the fake Mac, without building or showing anything. An ordinary word that happens to be a symbol name gets drawn too: it does no harm. Once the folder is committed, the test page shows the real symbols everywhere, including in the cloud and in the export from `window.py`.
 
-Un symbole ajouté ensuite :
+A symbol added later:
 
-- **sur un Mac**, est dessiné dès que la page le demande, et rejoint le dossier. Si macOS ne connaît pas ce nom, c'est une faute R4 ;
-- **sous Linux**, se montre par un cadre vide en pointillé, et `interface` le nomme à la fin de l'essai. Il reste à relancer `symboles` sur un Mac.
+- **on a Mac**, is drawn as soon as the page asks for it, and joins the folder. If macOS doesn't know the name, it is an R4 fault;
+- **on Linux**, shows as an empty dotted frame, and `interface` names it at the end of the test. You then need to run `symboles` again on a Mac.
 
-Ces dessins appartiennent à Apple, qui en réserve l'usage aux interfaces d'applications pour ses systèmes : les garder avec l'application, ne pas s'en servir ailleurs. Les autres images que l'application fabrique (logos, vignettes, photos) restent des carrés gris.
+These drawings belong to Apple, which restricts their use to the interfaces of apps for its systems: keep them with the app, don't use them elsewhere. Other images the app generates (logos, thumbnails, photos) stay grey squares.
 
-### Les matières du Mac
+### Mac materials
 
-Une interface peut avoir des surfaces translucides : du verre dépoli, ou Liquid Glass. Düppel les montre comme l'application les montre dans sa fenêtre, dans la page d'essai et dans toutes ses images. Deux cas, selon l'application.
+An interface can have translucent surfaces: frosted glass, or Liquid Glass. Düppel shows them as the app shows them in its window, in the test page and in all its images. There are two cases, depending on the app.
 
-**Elle demande la matière à macOS**, en CSS : `-apple-visual-effect: -apple-system-blur-material`. Il faut pour cela qu'elle active, en Swift, un réglage privé d'Apple (`_setUseSystemAppearance:` sur sa `WKWebView`) ; d'après ceux qui l'ont documenté, l'App Store le refuse. La fiche le dit :
+**It asks macOS for the material**, in CSS: `-apple-visual-effect: -apple-system-blur-material`. For this, it has to turn on, in Swift, a private Apple setting (`_setUseSystemAppearance:` on its `WKWebView`); according to those who have documented it, the App Store rejects it. The manifest says so:
 
 ```json
-"matieres": "macos"
+"materials": "macos"
 ```
 
-Düppel met alors la recette de chaque matière, mesurée sur le vrai : cinq verres dépolis (`-apple-system-blur-material`, et `-ultra-thin`, `-thin`, `-thick`, `-chrome`) et quatre Liquid Glass (`-apple-system-glass-material`, et `-clear`, `-subdued`, `-media-controls`), en clair et en sombre. Sans cette ligne, il ne montre rien à leur place : macOS ne montrerait rien non plus.
+Düppel then applies each material's recipe, measured on the real thing: five frosted glasses (`-apple-system-blur-material`, and `-ultra-thin`, `-thin`, `-thick`, `-chrome`) and four Liquid Glass (`-apple-system-glass-material`, and `-clear`, `-subdued`, `-media-controls`), in light and dark. Without that line, it shows nothing in their place: macOS wouldn't show anything either.
 
-**Elle écrit son flou elle-même**, avec `backdrop-filter`. Rien à déclarer : Düppel montre ce que WebKit en fait, même dans Chrome. Les deux navigateurs diffèrent sur deux points, qu'il corrige : un `backdrop-filter` qui contient `url()` ne dessine rien dans WebKit, et l'ancienne écriture `-webkit-backdrop-filter` y marche encore.
+**It writes its own blur**, with `backdrop-filter`. Nothing to declare: Düppel shows what WebKit makes of it, even in Chrome. The two browsers differ on two points, which it corrects: a `backdrop-filter` that contains `url()` draws nothing in WebKit, and the old `-webkit-backdrop-filter` spelling still works there.
 
-À savoir pour l'application : dans WebKit, Liquid Glass remplit toute la couche de l'élément, jusqu'au bout de son ombre, de son contour et des enfants qui dépassent. Une boîte en verre avec une `box-shadow` a donc un second cadre de verre autour d'elle. Düppel le montre ; un verre dépoli n'a pas ce défaut.
+Worth knowing for the app: in WebKit, Liquid Glass fills the element's whole layer, out to the end of its shadow, its outline and any children that stick out. So a glass box with a `box-shadow` has a second glass frame around it. Düppel shows it; frosted glass doesn't have this defect.
 
-**Sur un Mac, les images prennent les matières à macOS lui-même.** `photographier.py`, `piloter.py` et `confronter.py` font dessiner chaque matière par une vraie `WKWebView`, avec le réglage d'Apple, dans une fenêtre posée sous le fond d'écran : rien ne se voit, ni l'écran ni le clavier ne sont pris. Elle reçoit ce qu'il y a derrière la matière et, pour Liquid Glass, ce qui l'entoure. Ailleurs, ou si macOS ne peut pas (écran en veille ou verrouillé, enregistrement de l'écran refusé, réglage disparu, pas de réponse en 30 s), toute l'image suit les recettes, et l'outil dit pourquoi. `comparer.py` garde les recettes, exprès : une image à comparer à une autre ne doit dépendre ni du poste, ni de son écran.
+**On a Mac, images take their materials from macOS itself.** `screenshots.py`, `drive.py` and `likeness.py` have each material drawn by a real `WKWebView`, with Apple's setting, in a window placed beneath the desktop picture: nothing shows, and neither the screen nor the keyboard is taken. It receives what lies behind the material and, for Liquid Glass, what surrounds it. Elsewhere, or if macOS can't (screen asleep or locked, screen recording refused, setting gone, no answer within 30 s), the whole image follows the recipes, and the tool says why. `compare.py` keeps to the recipes, on purpose: an image to be compared with another must depend neither on the machine nor on its screen.
 
-Limites :
+Limits:
 
-- dans une page d'essai ouverte dans Safari, Liquid Glass n'a pas sa déformation au bord ni son adaptation au fond, car Safari ne sait pas les refaire. Chrome les montre, et les images de Düppel aussi ;
-- en sombre, les recettes de Liquid Glass s'écartent davantage du vrai qu'en clair ; dessiné par macOS, il est aussi près du vrai dans les deux thèmes. Sur une grande boîte en verre de l'app d'exemple, il n'est pas encore plus près que la recette (Preuves) ;
-- dessinée par macOS, une matière coûte une demi-seconde environ par image et par matière, sur un Mac chargé ;
-- une page qui ne dit pas son `color-scheme` reste claire dans une vraie `WKWebView` sans le réglage d'Apple, mais s'assombrit dans le WebKit des essais quand le thème est sombre ;
-- la matière qu'une vue native pose derrière la page, et qui laisse voir le bureau, ne se voit pas. Photographiée seule, la fenêtre n'a là qu'une teinte fixe : l'application peut la donner comme fond à sa page hors du Mac ;
-- la couleur que macOS donne au texte posé sur une matière (`-apple-system-vibrancy-…`) ne se reproduit pas : la console du navigateur le dit ;
-- dans une fenêtre faite de plusieurs vues web, Düppel montre à travers une matière les vues posées dessous, comme macOS (vérifié) ;
-- le nom de la matière doit se lire dans les fichiers de l'interface : `-apple-visual-effect`, tel quel.
+- in a test page opened in Safari, Liquid Glass has neither its distortion at the edge nor its adaptation to the background, because Safari can't reproduce them. Chrome shows them, and so do Düppel's images;
+- in dark mode, the Liquid Glass recipes stray further from the real thing than in light mode; drawn by macOS, it is as close to the real thing in both themes. On a large glass box in the example app, it isn't yet closer than the recipe ("Evidence");
+- drawn by macOS, a material costs about half a second per image and per material, on a busy Mac;
+- a page that doesn't state its `color-scheme` stays light in a real `WKWebView` without Apple's setting, but turns dark in the test WebKit when the theme is dark;
+- the material that a native view places behind the page, letting the desktop show through, isn't visible. Photographed on its own, the window has only a fixed tint there: the app can give it as its page's background outside the Mac;
+- the colour macOS gives to text placed on a material (`-apple-system-vibrancy-…`) isn't reproduced: the browser console says so;
+- in a window made of several web views, Düppel shows the views placed beneath through a material, as macOS does (checked);
+- the material's name must be readable in the interface's files: `-apple-visual-effect`, as is.
 
-### La police du système
+### The system font
 
-`system-ui` et `-apple-system` donnent San Francisco sur un Mac, et une autre police ailleurs. Celle des postes Linux est de 5 à 25 % plus large, selon la taille et la graisse (mesuré avec DejaVu Sans) : un texte qui tient dans l'application débordait dans l'essai, et l'inverse.
+`system-ui` and `-apple-system` give San Francisco on a Mac, and another font elsewhere. The one on Linux machines is 5 to 25% wider, depending on size and weight (measured with DejaVu Sans): a text that fitted in the app overflowed in the test, and the other way round.
 
-Rien à déclarer :
+Nothing to declare:
 
-- **sur un Mac**, la page d'essai montre la vraie. Elle a les mêmes largeurs que dans l'application ; Chrome, qui ne connaît pas `-apple-system`, reçoit `system-ui` à la place ;
-- **ailleurs**, Düppel prend la police d'Apple dans `prive/police-apple.woff2`, si elle y est. macOS serre ou desserre son texte selon la taille ; elle a reçu ce réglage, que rien ne ferait hors d'un Mac ;
-- **sans ce fichier, et dans une page exportée**, une remplaçante, `methode/police.woff2` : les dessins d'Inter, police libre très proche, aux mêmes largeurs, serrage compris.
+- **on a Mac**, the test page shows the real one. It has the same widths as in the app; Chrome, which doesn't know `-apple-system`, gets `system-ui` instead;
+- **elsewhere**, Düppel takes Apple's font from `prive/police-apple.woff2`, if it is there. macOS tightens or loosens its text depending on the size; the font has been given that adjustment, which nothing would apply outside a Mac;
+- **without that file, and in an exported page**, a substitute, `methode/font.woff2`: the glyphs of Inter, a very close free font, at the same widths, tracking included.
 
-`ui-monospace`, la version à chasse fixe (SF Mono), a sa remplaçante hors d'un Mac, exports compris : `methode/police-chasse-fixe.woff2`, les dessins de JetBrains Mono, police libre (sa licence est à côté, `methode/police-chasse-fixe-licence.txt`), à la largeur de SF Mono, graisse par graisse. Dans une chasse fixe, tous les signes ont la même largeur, proportionnelle à la taille : chaque signe se centre dans celle de SF Mono, sans changer de dessin.
+`ui-monospace`, the monospaced version (SF Mono), has its substitute outside a Mac, exports included: `methode/font-mono.woff2`, the glyphs of JetBrains Mono, a free font (its licence is next to it, `methode/font-mono-licence.txt`), at the width of SF Mono, weight by weight. In a monospaced font, every character has the same width, proportional to the size: each character is centred within SF Mono's width, without changing its design.
 
-La licence d'Apple permet San Francisco pour maquetter une application destinée à ses systèmes, et interdit de la redistribuer : elle n'est pas fournie ici. La licence de la remplaçante, celle d'Inter, est à côté : `methode/police-licence.txt`.
+Fields, buttons and menus that the app doesn't style take, outside a Mac, the size of the Mac's: the system font at 11 points, buttons with no top or bottom padding, single-line fields with 2 points above and below. These rules have no weight and are placed at the top of the page: the app's slightest rule on a control wins, and a control it styles doesn't change. Against real macOS, they remove 76% of the size difference in Linux WebKit and 43% in Chrome (measured on 31 December 2026). They are still drawn by the browser, flat, without the Mac's relief; a menu is still taller than the real one in Linux WebKit (25 points instead of 18).
 
-Limites :
+Apple's licence allows San Francisco for mocking up an app meant for its systems, and forbids redistributing it: it isn't provided here. The licence of the substitute, Inter's, is next to it: `methode/font-licence.txt`.
 
-- les deux ont les lettres latines, accents compris, et la ponctuation. Le reste (cyrillique, grec, arabe, chinois…) garde la police du poste ;
-- l'italique est la même, penchée ;
-- `ui-rounded` et `ui-serif` ne sont pas remplacées ;
-- Chrome ne connaît pas `ui-monospace`, `ui-rounded` ni `ui-serif`, même sur un Mac.
+Limits:
 
-### Une application qui a déjà son faux Mac
+- both have Latin letters, accents included, and punctuation. The rest (Cyrillic, Greek, Arabic, Chinese…) keeps the machine's font;
+- the italic is the same font, slanted;
+- `ui-rounded` and `ui-serif` aren't replaced;
+- Chrome knows neither `ui-monospace`, `ui-rounded` nor `ui-serif`, even on a Mac.
 
-Elle le garde aussi. Sa fiche le nomme, et `methode/faux-mac.js` ne sert pas :
+### An app that already has its own fake Mac
 
-- **`fauxMac`** : ses fichiers, dans l'ordre. Le dernier, le raccord, donne à `window.FAUX_MAC` ce que les outils lui demandent : `recus` (les demandes reçues, sous la forme de la méthode), `poser(objet, champ, valeur)`, et s'il y a des calques `ouverts()` et `fermer()`. Une page emboîtée charge les mêmes fichiers : sans `FAUX_MAC` à elle, le raccord n'y fait rien. Pour `piloter.py`, `monde` (ou, s'il est rangé autrement, `lire`) et `faire` servent aussi.
-- **`fenetre`** : `feux` et `tailleMin`, si le relevé ne les porte pas.
-- **`contrat`, `essais`, `regles`, `lancer`** deviennent facultatifs. Sans eux, `faux_mac.py` et `cote_mac.py` ne s'appliquent pas, et les demandes au Mac ne sont pas jugées (R3) : l'application a ses propres essais pour cela. L'outil le dit.
+It keeps it as well. Its manifest names it, and `methode/fake-mac.js` isn't used:
 
-Pour la relier à la vraie application (`--vrai`), la fiche ajoute `lancer`, et la méthode greffe la liaison sur ce faux Mac, qui reste en place. Si ses objets et ses actions ne portent pas les noms du contrat, ou s'il n'y a pas de contrat, le raccord ajoute :
+- **`fakeMac`**: its files, in order. The last one, the adapter, gives `window.FAUX_MAC` what the tools ask of it: `recus` (the requests received, in the method's shape), `poser(objet, champ, valeur)`, and if there are layers, `ouverts()` and `fermer()`. A nested page loads the same files: without a `FAUX_MAC` of its own, the adapter does nothing there. For `drive.py`, `monde` (or, if it is stored differently, `lire`) and `faire` are used as well.
+- **`window`**: `trafficLights` and `minSize`, if the recording doesn't have them.
+- **`contract`, `checks`, `rules`, `launch`** become optional. Without them, `fake_mac.py` and `mac_side.py` don't apply, and requests to the Mac aren't judged (R3): the app has its own tests for that. The tool says so.
 
-- **`objets()`** : les noms des objets à lire, tels que l'application les comprend. Sans contrat, il est nécessaire ;
-- **`accorder(vrai)`** : range dans le faux Mac les valeurs reçues, `{nom: valeur}`, puis rafraîchit la page ;
-- **`simuler(action, args)`** : joue l'action devant le faux Mac, quand l'application ne la connaît pas ou ne répond plus ;
-- dans la réception des messages, une action passe par `demander(action, args)`, et un objet qui se lit par une clé par `lireAuVrai(objet, params)`, tant que `vrai` n'est pas nul.
+To connect it to the real app (`--real`), the manifest adds `launch`, and the method grafts the connection onto this fake Mac, which stays in place. If its objects and actions don't have the contract's names, or if there is no contract, the adapter adds:
 
-Un faux Mac d'une forme courante se passe de ce raccord : la fiche décrit sa forme, et la méthode écrit le raccord elle-même. C'est le cas d'un monde **rangé par page**, `{page: {objet: valeur}}`. La fiche ajoute **`pages`**, et le faux Mac n'a qu'à avoir :
+- **`objets()`**: the names of the objects to read, as the app understands them. Without a contract, it is required;
+- **`accorder(vrai)`**: stores the values received in the fake Mac, `{name: value}`, then refreshes the page;
+- **`simuler(action, args)`**: plays the action in front of the fake Mac, when the app doesn't know it or no longer answers;
+- in message handling, an action goes through `demander(action, args)`, and an object read with a key through `lireAuVrai(objet, params)`, as long as `vrai` isn't null.
 
-- `monde`, rangé ainsi, et `page`, la page qui se montre, s'il la garde à part ;
-- `faire(action, args)`, qui rend `{valeur}` ou `{erreur: {code}}` ;
-- `recevoir(m)`, qui passe par `faire` pour chaque action, quelle que soit la forme de ses messages (`{action, num, …}` par exemple).
+A fake Mac of a common shape does without this adapter: the manifest describes its shape, and the method writes the adapter itself. This is the case of a world **stored by page**, `{page: {object: value}}`. The manifest adds **`pages`**, and the fake Mac only needs:
 
-`pages.noms` dit sous quel nom la vraie application sert un objet : `page/objet` (par défaut) ou `objet`. `pages.montree` nomme l'objet de la vraie application qui dit la page, ou son champ (`ecran.vue`). Sans lui, le faux Mac croirait la page de départ encore montrée : une fois l'application arrêtée, le premier clic qui y ramène ne changerait rien. La méthode le signale quand le faux Mac a une `page`. Une action part d'abord à la vraie application, puis le message est rejoué devant le faux Mac, dont `faire` rend ce qu'elle a répondu : la réponse, et la page qu'elle redit, gardent la forme de l'application. Un objet qui se lit par une clé reste celui du relevé. `exemple/par-page/` en est un, sans une ligne de raccord.
+- `monde`, stored that way, and `page`, the page being shown, if it keeps it separately;
+- `faire(action, args)`, which returns `{valeur}` or `{erreur: {code}}`;
+- `recevoir(m)`, which goes through `faire` for each action, whatever the shape of its messages (`{action, num, …}` for example).
 
-Une application qui ne sert un objet que sur certains écrans refuse les autres par le code `ailleurs` : l'objet n'est alors ni montré, ni dit simulé.
+`pages.names` says under which name the real app serves an object: `page/object` (the default) or `object`. `pages.shown` names the real app's object that says which page is shown, or its field (`screen.view`). Without it, the fake Mac would believe the starting page was still shown: once the app has stopped, the first click that leads back to it would change nothing. The method reports this when the fake Mac has a `page`. An action goes to the real app first, then the message is replayed in front of the fake Mac, whose `faire` returns what the app answered: the answer, and the page it reports, keep the app's shape. An object read with a key stays the recording's. `example/per-page/` is one of these, without a single line of adapter.
 
-Un relevé fait sans `cote_mac.py` n'a souvent pas de `chemins`. Pour mener quand même la vraie application à un lieu, la fiche les donne, dans les noms d'actions de l'application : `"chemins": {"calendrier": [{"action": "ecran.aller", "args": {"vue": "calendrier"}}]}`, ou le nom du fichier qui les porte. À chaque départ, la liaison repart à neuf puis joue le chemin du lieu ; celui du relevé, s'il y en a un, passe avant. Un lieu sans chemin, ni au relevé ni dans la fiche, part de l'état de départ de l'application, et `piloter.py` le dit.
+An app that serves an object only on some screens rejects it on the others with the code `ailleurs`: the object is then neither shown nor reported as simulated.
 
-**Sans contrat, les actions qui agissent au-dehors se disent dans la fiche**, `auDehors` : `{action: ce qu'elle fait pour de vrai}`. Elles restent alors simulées, comme celles que `mac` marque au contrat, sauf demande « pour de vrai », et la page le dit. Sans `auDehors` ni `bac`, toutes les actions partent à la vraie application, courriel et micro compris : `fenetre.py` et `piloter.py` l'avertissent, sans bloquer. Avec un contrat, `auDehors` n'a pas cours : c'est `mac` qui marque.
+A recording made without `mac_side.py` often has no `paths`. To bring the real app to a scene all the same, the manifest provides them, in the app's action names: `"paths": {"calendar": [{"action": "screen.go", "args": {"view": "calendar"}}]}`, or the name of the file that holds them. At each start, the connection resets, then plays the scene's path; the recording's path, if there is one, comes first. A scene with no path, neither in the recording nor in the manifest, starts from the app's starting state, and `drive.py` says so.
 
-`visiter`, `comparer`, `interface`, `piloter` et `fenetre` marchent alors sur elle. `exemple/contrat/app-son-faux-mac.json` en est la plus courte version ; `app-son-faux-mac-reliee.json` y ajoute `lancer` et une action au-dehors, l'aide ; `exemple/par-page/app.json` est une app au faux Mac rangé par page, aux messages d'une autre forme.
+**Without a contract, actions that act outside the app are stated in the manifest**, `outside`: `{action: what it does for real}`. They then stay simulated, like those `outside` marks in the contract, unless asked "for real", and the page says so. With neither `outside` nor `sandbox`, every action goes to the real app, email and microphone included: `window.py` and `drive.py` warn about it, without blocking. With a contract, `outside` doesn't apply: `outside` is what marks them.
 
-Un ordre qui évite de tout construire avant de rien voir : un objet et une action, d'abord ; le contrat, le côté Mac, le relevé ; puis la règle du faux Mac et l'essai d'interface ; puis les autres objets.
+`visiter`, `comparer`, `interface`, `piloter` and `fenetre` then work on it. `example/contract/app-son-faux-mac.json` is the shortest version; `app-son-faux-mac-reliee.json` adds `launch` and an action outside the app, the help; `example/per-page/app.json` is an app whose fake Mac is stored by page, with messages of a different shape.
 
-## Limites
+An order that avoids building everything before seeing anything: one object and one action first; the contract, the Mac side, the recording; then the fake Mac rule and the interface test; then the other objects.
 
-**Ce qui reste au Mac, et que ces outils ne vérifient pas :**
+## Limits
 
-- la fenêtre elle-même : la déplacer, la redimensionner à la souris, l'entrée réelle en plein écran ;
-- les menus du système, le Dock, les notifications, les raccourcis de la barre des menus ;
-- les autorisations que macOS demande (localisation, fichiers, accessibilité) ;
-- toute action qui prend l'écran, comme ouvrir le navigateur. Le contrat la marque `mac`, avec la raison, et elle est comptée comme sans essai.
+**What stays with the Mac, and these tools don't check:**
 
-**Ce que l'essai d'interface ne sait pas dire :**
+- the window itself: moving it, resizing it with the mouse, actually entering full screen;
+- the system menus, the Dock, notifications, menu bar shortcuts;
+- the permissions macOS asks for (location, files, accessibility);
+- any action that takes over the screen, such as opening the browser. The contract marks it `outside`, with the reason, and it is counted as untested.
 
-- si l'interface est belle, claire, ou bien écrite ; il dit qu'elle tient ;
-- si un clic fait *la bonne chose* : il vérifie qu'il fait quelque chose, et que la demande est au contrat ;
-- le clavier, le glisser-déposer, le double-clic, le clic droit : `piloter.py` les joue, sous l'œil d'une session ;
-- la liste qu'ouvre un `<select>`, dessinée par le système ;
-- une page emboîtée venue d'une autre origine : le navigateur ne laisse pas lire dedans, elle n'est pas essayée ;
-- dans une fenêtre que le Swift assemble, la place des pages entre deux tailles relevées, ou après une action qui mène dans un état qu'aucun lieu ne montre : elle est prise au plus proche et dite non vérifiée ; une vue de la fenêtre qui n'est pas une vue web (une barre d'outils native) n'est pas refaite ;
-- les différences entre le WebKit de Linux et celui du Mac. La police du système a une remplaçante aux mêmes largeurs, à environ 1 % près (« La police du système ») ; un texte ajusté au pixel peut encore tenir d'un côté et déborder de l'autre.
+**What the interface test can't tell:**
 
-**Ce que la comparaison ne sait pas dire :**
+- whether the interface is beautiful, clear, or well written; it says that it holds up;
+- whether a click does *the right thing*: it checks that it does something, and that the request is in the contract;
+- keyboard, drag and drop, double-click, right-click: `drive.py` plays them, with a session watching;
+- the list a `<select>` opens, drawn by the system;
+- a nested page from another origin: the browser won't let anyone read inside it, so it isn't tested;
+- in a window that the Swift code assembles, page placement between two recorded sizes, or after an action that leads to a state no scene shows: the nearest one is used and reported as unchecked; a view in the window that isn't a web view (a native toolbar) isn't rebuilt;
+- the differences between WebKit on Linux and on the Mac. The system font has a substitute with the same widths, to within about 1% ("The system font"); a text fitted to the pixel can still fit on one side and overflow on the other.
 
-- si un écart est le bon : c'est à la session d'en juger, puis à la personne ;
-- un changement qui demande plusieurs clics de suite, ou un clic dans une autre forme de fenêtre que la première : la comparaison joue un clic à la fois, deux commandes par genre, et une même commande dans deux lieux au plus. Aller plus loin se fait avec `piloter.py` ;
-- le côté Mac : une modification du cœur ne se voit ici que par un nouveau relevé.
+**What the comparison can't tell:**
 
-**Hors de vue de la recherche d'incohérences :**
+- whether a difference is the right one: that is for the session to judge, then the person;
+- a change that needs several clicks in a row, or a click in a window shape other than the first: the comparison plays one click at a time, two controls per kind, and the same control in two scenes at most. Going further is done with `drive.py`;
+- the Mac side: a change to the core only shows here through a new recording.
 
-- un écran seul mal dessiné, ou une incohérence dans un endroit qu'aucun lieu du relevé ne montre ;
-- une phrase de l'interface que le cœur fournit : elle passe pour une donnée ;
-- deux mots différents pour la même chose (« Supprimer », « Effacer ») ;
-- l'espace entre deux blocs, et l'aspect dans une autre forme ou un autre thème que les premiers.
+**Out of sight of the inconsistency search:**
 
-**Hors de vue de la visite :**
+- a single badly drawn screen, or an inconsistency in a place no scene of the recording shows;
+- a sentence of the interface that the core provides: it passes for data;
+- two different words for the same thing ("Supprimer", "Effacer": Delete, Erase);
+- the space between two blocks, and the look in a shape or theme other than the first ones.
 
-- un écran qui n'est pas un lieu du relevé : un onglet, un menu ou une feuille qu'il faut ouvrir par un clic ;
-- une phrase que le cœur a écrite dans la langue du relevé : changer la langue ne change que les mots de l'interface.
+**Out of sight of the tour:**
 
-**Hors de portée des captures :**
+- a screen that isn't a scene of the recording: a tab, a menu or a sheet that has to be opened with a click;
+- a sentence the core wrote in the recording's language: changing the language only changes the interface's words.
 
-- la matière que macOS dessine hors de la page : la transparence d'une barre de côté native sur le bureau, l'ombre de la fenêtre, un menu du système ;
-- un champ de date vide (`<input type="date">`) : le navigateur y montre le vrai jour, et l'image change chaque jour ;
-- les images que l'application sert elle-même : des carrés gris, sauf les symboles du système et celles que `servis` donne ;
-- `autour` ne cherche pas dans une page emboîtée.
+**Out of reach of the screenshots:**
 
-**Ce qui peut tromper :**
+- the material macOS draws outside the page: the transparency of a native sidebar over the desktop, the window's shadow, a system menu;
+- an empty date field (`<input type="date">`): the browser shows today's date there, and the image changes every day;
+- images the app serves itself: grey squares, except system symbols and those `served` provides;
+- `around` doesn't look inside a nested page.
 
-- le faux Mac n'est vérifié que pour les actions qui ont un essai, et pour les suites d'actions qui mènent à un lieu. Une autre suite peut s'écarter du vrai sans que rien ne le dise ;
-- une simulation réagit comme on l'a écrite, pas comme le vrai service ; le jour où le cœur existe, ses vrais refus corrigent les issues ;
-- un objet qui se lit avec une clé garde la valeur du relevé, même si une action aurait dû la changer ;
-- deux boutons d'un même genre sont essayés, pas tous, et la profondeur des clics est limitée par la fiche.
+**What can mislead:**
 
-## Preuves
+- the fake Mac is checked only for actions that have a check, and for the sequences of actions that lead to a scene. Another sequence can stray from the real thing without anything saying so;
+- a simulation reacts as it was written, not as the real service would; the day the core exists, its real rejections correct the outcomes;
+- an object read with a key keeps the recording's value, even if an action should have changed it;
+- two buttons of the same kind are tried, not all of them, and the depth of clicks is limited by the manifest.
 
-Mesuré sur l'application de tâches, dans une machine Linux du cloud (4 cœurs), le 31 décembre 2026, sur la version publiée ce jour-là ; la colonne Mac est plus ancienne, du 30 et du 31 décembre, sur un seul Mac (M1, 8 Go), quand l'exemple était plus petit (46 essais, 11 lieux) :
+## Evidence
 
-| Essai | Linux, version du 31 décembre | Mac, version précédente |
+Measured on the to-do app, on a Linux cloud machine (4 cores), on 31 December 2026, on the version published that day; the Mac column is older, from 30 and 31 December, on a single Mac (M1, 8 GB), when the example was smaller (46 checks, 11 scenes):
+
+| Test | Linux, version of 31 December | Mac, previous version |
 |---|---|---|
-| Le vrai cœur, application cachée | | 46 essais sans faute, 20 actions sur 21 (la dernière ouvre le navigateur) |
-| Le faux Mac | 53 essais sur 53, les 12 lieux rejoués à l'identique, en 1 seconde | Les 46 mêmes essais, les 11 lieux rejoués à l'identique |
-| L'interface devant le faux Mac | 662 clics sans faute, 12 lieux, 5 formes de fenêtre, en 181 secondes | 585 clics sans faute, en 259 secondes |
-| Les casses posées exprès (`--epreuve`) | Les 9 vues | Toutes vues |
+| The real core, app hidden | | 46 checks without a fault, 20 actions out of 21 (the last one opens the browser) |
+| The fake Mac | 53 checks out of 53, the 12 scenes replayed identically, in 1 second | The same 46 checks, the 11 scenes replayed identically |
+| The interface in front of the fake Mac | 662 clicks without a fault, 12 scenes, 5 window shapes, in 181 seconds | 585 clicks without a fault, in 259 seconds |
+| The breaks planted on purpose (`--mutate`) | All 9 caught | All caught |
 
-Une seule application réelle a été reliée à la page d'essai. Ni une interface en React, ni la page d'essai dans Safari sur un Mac n'ont été essayées.
+Only one real app has been connected to the test page. Neither an interface written in React nor the test page in Safari on a Mac has been tried.
 
-Les matières du Mac ont été comparées à une vraie `WKWebView` photographiée. L'écart moyen (ΔE2000 : 0, identique) va de 1,0 à 2,3 pour le verre dépoli ; pour Liquid Glass, il est d'environ 2 en clair et 3,8 en sombre, et monte jusqu'à 11 au bord.
+Mac materials have been compared with a real, photographed `WKWebView`. The mean difference (ΔE2000: 0, identical) ranges from 1.0 to 2.3 for frosted glass; for Liquid Glass, it is about 2 in light mode and 3.8 in dark mode, and goes up to 11 at the edge.

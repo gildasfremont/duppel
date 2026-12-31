@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lists</title>
+<link rel="stylesheet" href="taches.css">
+<!-- The lists frame, inside cadres.html. Its width is the column's: when narrow, it keeps only the initials. -->
+<style>
+html #app { display: block; }
+html #side { height: 100%; }
+@media (min-width: 120px) {
+  html #side button { justify-content: space-between; }
+  html #side button span { display: inline; }
+  html #side button::before { content: none; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav id="side" aria-label="Lists"></nav>
+</div>
+<script src="pont.js"></script>
+<script src="taches.js"></script>
+</body>
+</html>

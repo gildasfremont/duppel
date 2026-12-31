@@ -1,0 +1,25 @@
+{
+  "launch": ["../.build/debug/Taches", "--banc", "--data", "../data/taches.json", "--time", "2030-05-14T09:00:00Z", "--interface", "../interface"],
+  "interface": "../interface",
+  "entry": "externe.html",
+  "contract": "contrat.json",
+  "checks": "essais.json",
+  "extraWindows": {
+    "detached task": {"entry": "tache.html?id=$id", "object": "detached", "close": {"action": "task.closeDetached", "args": {"id": "$id"}}}
+  },
+  "recording": "releve.json",
+  "rules": "regles.js",
+  "simulations": "externe.json",
+  "scope": {
+    "core": ["../Sources", "../Package.swift", "../../methode/pont"],
+    "noEffect": ["../data"],
+    "inApp": "relaunch"
+  },
+  "layers": ["sending", "confirmation", "modal"],
+  "fullScreen": {"object": "window", "field": "fullScreen"},
+  "shapes": {
+    "window": {"size": [1080, 700], "clicks": {"list": 3, "*": 1}},
+    "smallest": {"size": "min", "clicks": 1},
+    "full screen": {"size": [1512, 945], "fullScreen": true, "clicks": 1}
+  }
+}

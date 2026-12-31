@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bar</title>
+<link rel="stylesheet" href="taches.css">
+<!-- A page of the window that the Swift app composes (app-fenetre.json): the top bar, alone in its web view. -->
+<style>
+html #app { display: block; }
+html #top { height: 100%; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <button id="back" aria-label="Back">‹</button>
+    <button id="forward" aria-label="Forward">›</button>
+    <h1 id="title"></h1>
+    <input id="search" type="search" placeholder="Search" aria-label="Search">
+  </header>
+</div>
+<script src="pont.js"></script>
+<script src="taches.js"></script>
+</body>
+</html>

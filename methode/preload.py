@@ -1,18 +1,18 @@
-"""Le preload d'une app Electron, et tout ce qu'il prend (les fichiers voisins, les paquets de node_modules, en modules ou en
-CommonJS), rassemblé en un seul script que la page joue en tête, comme Electron le joue avant elle. Rien n'est traduit à la main :
-les `import` et `export` deviennent des appels à un petit chargeur, les fichiers se trouvent comme Node les trouve (extension,
-`type` du package.json voisin, `exports` et ses conditions, `main`). Ce qui se joue :
+"""An Electron app's preload, and everything it takes in (the neighbouring files, the node_modules packages, as modules or
+as CommonJS), bundled into a single script the page runs first, as Electron runs it before the page. Nothing is translated by
+hand: `import` and `export` become calls to a small loader, files are found as Node finds them (extension, `type` of the
+neighbouring package.json, `exports` and its conditions, `main`). What runs:
 
-- `electron` : ce que lien-electron.js en imite (contextBridge, ipcRenderer) ;
-- un module de Node (fs, path, node:…) : il se charge, et la première chose qu'on en sert lève une faute qui le nomme
-  (« duppel : le preload se sert de fs.readFileSync, de Node… »), puisque la page n'a pas Node ;
-- un fichier introuvable : une faute à son nom, au moment où le preload le demande, comme dans Node.
+- `electron`: what link-electron.js imitates of it (contextBridge, ipcRenderer);
+- a Node module (fs, path, node:…): it loads, and the first thing used from it raises a fault that names it
+  ("duppel: the preload uses fs.readFileSync, from Node…"), since the page doesn't have Node;
+- a file not found: a fault with its name, at the moment the preload asks for it, as in Node.
 
-    assembler(chemin) -> bytes     le script, qui attend window.LIEN_ELECTRON (lien-electron.js) devant lui
+    assembler(chemin) -> bytes     the script, which expects window.LIEN_ELECTRON (link-electron.js) before it
 """
 import json, os, re
 
-# Les modules de Node : la page ne les a pas.
+# Node's modules: the page doesn't have them.
 NODE = set("""assert assert/strict async_hooks buffer child_process cluster console constants crypto dgram diagnostics_channel dns
 dns/promises domain events fs fs/promises http http2 https inspector module net os path path/posix path/win32 perf_hooks process
 punycode querystring readline readline/promises repl stream stream/consumers stream/promises stream/web string_decoder sys
@@ -24,8 +24,8 @@ REGEX_MOTS = {"return", "typeof", "case", "do", "else", "in", "of", "new", "dele
 
 
 def masquer(s):
-    """Le texte, commentaires et contenus de chaînes, de gabarits et d'expressions régulières remplacés par des blancs (les sauts
-    de ligne restent) : ce qui y ressemble à un import n'en est pas un."""
+    """The text, with comments and the contents of strings, templates and regular expressions replaced by blanks (line breaks
+    stay): what looks like an import in them isn't one."""
     m, n = list(s), len(s)
 
     def blanc(a, b):
@@ -96,20 +96,20 @@ def masquer(s):
 
 
 def chaine(s, m, i):
-    """La chaîne qui commence à i (son guillemet), et l'indice qui la suit."""
+    """The string that starts at i (its quote), and the index after it."""
     j = m.index(s[i], i + 1)
     return json.loads('"' + s[i + 1:j].replace('"', '\\"') + '"') if s[i] == "'" else json.loads(s[i:j + 1]), j + 1
 
 
 def liaisons_motif(t):
-    """Les noms qu'un motif de déstructuration lie : {a, b: c, d = 1, ...e} → a, c, d, e."""
+    """The names a destructuring pattern binds: {a, b: c, d = 1, ...e} → a, c, d, e."""
     t = re.sub(r"=[^,}\]]*", "", t)
     t = re.sub(r"[\w$]+\s*:", "", t)
     return re.findall(r"[A-Za-z_$][\w$]*", t)
 
 
 def noms_declares(m, i):
-    """Les noms d'une déclaration const/let/var qui commence à i, juste après le mot."""
+    """The names of a const/let/var declaration that starts at i, right after the keyword."""
     noms, prof, debut, n = [], 0, True, len(m)
     while i < n:
         c = m[i]
@@ -142,14 +142,14 @@ def noms_declares(m, i):
 
 
 def fin_de_ligne(m, i):
-    """Un saut de ligne qui finit l'instruction : ni la ligne ni la suivante ne la continuent."""
+    """A line break that ends the statement: neither the line nor the next one continues it."""
     a = m[:i].rstrip()[-1:]
     b = m[i:].lstrip()[:1]
     return a not in tuple(",=+-*/%&|^!?:(<>[{.") and b not in tuple(".,?:+-*/%&|^=)]}`") + ("",)
 
 
 def clause_import(t):
-    """`a`, `{ b, c as d }`, `* as e`, ensemble : [(nom importé ou "*", nom local)]."""
+    """`a`, `{ b, c as d }`, `* as e`, together: [(imported name or "*", local name)]."""
     l, t = [], t.strip()
     defaut = re.match(r"([A-Za-z_$][\w$]*)\s*(,|$)", t)
     if defaut:
@@ -168,8 +168,8 @@ def clause_import(t):
 
 
 def vers_commonjs(s):
-    """Un module (import, export) récrit pour le chargeur : ses imports remontent en tête, comme Node les évalue d'abord ; ses
-    exports deviennent des accesseurs sur `exports`, qui suivent la valeur. Rend (code, [modules demandés])."""
+    """A module (import, export) rewritten for the loader: its imports move to the top, as Node evaluates them first; its
+    exports become accessors on `exports`, which follow the value. Returns (code, [modules asked for])."""
     m = masquer(s)
     edits, tete, exportes, demandes = [], [], [], []
     k = [0]
@@ -247,7 +247,7 @@ def vers_commonjs(s):
 
 
 def requis(s):
-    """Les `require("…")` à chaîne écrite d'un fichier CommonJS."""
+    """The `require("…")` calls with a literal string in a CommonJS file."""
     m = masquer(s)
     l = []
     for x in re.finditer(r"(?<![\w$.])require\s*\(\s*(?=[\"'])", m):
@@ -266,7 +266,7 @@ def paquet(d):
 
 
 def est_module(chemin):
-    """Comme Node : .mjs, .cjs, ou le `type` du package.json le plus proche."""
+    """As Node does: .mjs, .cjs, or the `type` of the nearest package.json."""
     if chemin.endswith(".mjs"):
         return True
     if chemin.endswith((".cjs", ".json")):
@@ -312,7 +312,7 @@ def condition(v, conds):
 
 
 def par_exports(exp, sous, conds):
-    """Le fichier qu'une table `exports` donne pour un sous-chemin (".", "./x")."""
+    """The file an `exports` table gives for a subpath (".", "./x")."""
     if not isinstance(exp, dict) or not any(k.startswith(".") for k in exp):
         exp = {".": exp}
     if sous in exp:
@@ -327,7 +327,7 @@ def par_exports(exp, sous, conds):
 
 
 def trouver(spec, depuis, module):
-    """Le fichier qu'un import ou un require trouve, comme Node, ou None."""
+    """The file an import or a require finds, as Node does, or None."""
     if spec.startswith(("./", "../", "/")) or spec in (".", ".."):
         return fichier(os.path.normpath(os.path.join(os.path.dirname(depuis), spec)))
     morceaux = spec.split("/")
@@ -350,11 +350,11 @@ def trouver(spec, depuis, module):
 
 CHARGEUR = r"""(() => {
   const E = window.LIEN_ELECTRON, cache = {};
-  // Ce qu'un module de Node rendrait : rien, et la première chose qu'on en sert le dit.
+  // What a Node module would give: nothing, and the first thing used from it says so.
   const node = (chemin, racine) => new Proxy(function () {}, {
     get: (_, k) => k === "__esModule" ? racine : k === "default" && racine ? node(chemin) : typeof k === "symbol" || k === "then" ? undefined : node(`${chemin}.${k}`),
-    apply() { throw new Error(`duppel : le preload se sert de ${chemin}, de Node, que la page n'a pas : Electron ne le lui donne qu'avec sandbox: false, et l'essai d'interface ne joue que la page`); },
-    construct() { throw new Error(`duppel : le preload se sert de new ${chemin}(), de Node, que la page n'a pas`); },
+    apply() { throw new Error(`duppel: the preload uses ${chemin}, from Node, which the page doesn't have: Electron only gives it with sandbox: false, and the interface test only runs the page`); },
+    construct() { throw new Error(`duppel: the preload uses new ${chemin}(), from Node, which the page doesn't have`); },
   });
   const __ns = (m) => m && m.__esModule ? m : Object.assign(Object.create(null), m && (typeof m === "object" || typeof m === "function") ? m : {}, { default: m });
   const __exporter = (x, a) => { for (const k in a) Object.defineProperty(x, k, { get: a[k], enumerable: true }); };
@@ -370,8 +370,8 @@ CHARGEUR = r"""(() => {
       if (t === "electron") return E.require("electron");
       if (t === "process") return E.process;
       if (t && t[0] === "node") return node(t[1], true);
-      if (t === undefined) throw new Error(`duppel : ${chemin} demande require(« ${spec} »), un nom calculé que l'essai ne suit pas ; l'écrire en toutes lettres`);
-      throw new Error(`duppel : ${chemin} demande « ${spec} », introuvable (Cannot find module '${spec}')`);
+      if (t === undefined) throw new Error(`duppel: ${chemin} asks for require("${spec}"), a computed name the test doesn't follow; write it out in full`);
+      throw new Error(`duppel: ${chemin} asks for "${spec}", not found (Cannot find module '${spec}')`);
     };
     const dossier = chemin.slice(0, chemin.lastIndexOf("/"));
     const meta = { url: "file://" + chemin, filename: chemin, dirname: dossier, resolve: (s) => s };
@@ -382,7 +382,7 @@ CHARGEUR = r"""(() => {
 
 
 def assembler(entree):
-    """Le preload et ce qu'il prend, en un script."""
+    """The preload and what it takes in, as one script."""
     ids, modules, file = {}, [], [os.path.abspath(entree)]
     ids[file[0]] = 0
     while file:

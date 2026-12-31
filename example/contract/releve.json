@@ -1,0 +1,4594 @@
+{
+ "aPart": {
+  "detached task": {
+   "feux": [
+    9,
+    6,
+    63,
+    22
+   ],
+   "taille": [
+    400,
+    440
+   ],
+   "tailleMin": [
+    300,
+    300
+   ]
+  }
+ },
+ "apres": [
+  {
+   "history": {
+    "back": true,
+    "forward": false
+   },
+   "screen": {
+    "list": null,
+    "month": "2030-05",
+    "view": "calendar"
+   }
+  },
+  {
+   "history": {
+    "back": true,
+    "forward": false
+   },
+   "open": null,
+   "screen": {
+    "list": "l3",
+    "month": "2030-05",
+    "view": "list"
+   }
+  },
+  {
+   "history": {
+    "back": true,
+    "forward": false
+   },
+   "screen": {
+    "list": "l3",
+    "month": "2030-05",
+    "view": "list"
+   },
+   "search": {
+    "text": ""
+   }
+  },
+  {},
+  {
+   "history": {
+    "back": true,
+    "forward": false
+   },
+   "screen": {
+    "list": "l3",
+    "month": "2030-05",
+    "view": "list"
+   }
+  },
+  {},
+  {},
+  {
+   "screen": {
+    "list": null,
+    "month": "2030-06",
+    "view": "calendar"
+   }
+  },
+  {},
+  {
+   "history": {
+    "back": false,
+    "forward": true
+   },
+   "screen": {
+    "list": "l1",
+    "month": "2030-05",
+    "view": "list"
+   }
+  },
+  {
+   "history": {
+    "back": false,
+    "forward": true
+   },
+   "screen": {
+    "list": "l1",
+    "month": "2030-05",
+    "view": "list"
+   }
+  },
+  {},
+  {
+   "history": {
+    "back": true,
+    "forward": false
+   },
+   "screen": {
+    "list": null,
+    "month": "2030-05",
+    "view": "calendar"
+   }
+  },
+  {},
+  {
+   "search": {
+    "text": "garage"
+   }
+  },
+  {
+   "search": {
+    "text": ""
+   }
+  },
+  {
+   "open": {
+    "id": "t5"
+   }
+  },
+  {},
+  {
+   "open": null
+  },
+  {
+   "detached": [
+    {
+     "id": "t1"
+    }
+   ]
+  },
+  {
+   "detached": [
+    {
+     "id": "t1"
+    },
+    {
+     "id": "t2"
+    }
+   ]
+  },
+  {},
+  {},
+  {
+   "detached": []
+  },
+  {},
+  {
+   "deleted": {
+    "title": "Replace the hallway light bulb"
+   },
+   "detached": [],
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ]
+  },
+  {
+   "tasks": [
+    {
+     "doneAt": "2030-05-14T09:00:00Z",
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ]
+  },
+  {
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ]
+  },
+  {},
+  {
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l2",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ]
+  },
+  {},
+  {
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "low",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ]
+  },
+  {},
+  {
+   "modal": {
+    "id": null,
+    "kind": "task"
+   }
+  },
+  {
+   "modal": {
+    "id": "t1",
+    "kind": "task"
+   }
+  },
+  {
+   "modal": {
+    "id": null,
+    "kind": "list"
+   }
+  },
+  {},
+  {
+   "modal": null
+  },
+  {
+   "modal": null,
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-16",
+     "id": "n1",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Buy a light bulb"
+    }
+   ]
+  },
+  {},
+  {
+   "modal": null,
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t2",
+     "list": "l3",
+     "note": "With the drill bits.",
+     "priority": "normal",
+     "title": "Return the drill"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ]
+  },
+  {},
+  {
+   "history": {
+    "back": true,
+    "forward": false
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    },
+    {
+     "id": "n1",
+     "name": "Gifts"
+    }
+   ],
+   "modal": null,
+   "screen": {
+    "list": "n1",
+    "month": "2030-05",
+    "view": "list"
+   }
+  },
+  {},
+  {
+   "confirmation": {
+    "id": "t1"
+   }
+  },
+  {},
+  {
+   "confirmation": null
+  },
+  {
+   "confirmation": null,
+   "deleted": {
+    "title": "Return the drill to the neighbours"
+   },
+   "modal": null,
+   "open": null,
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ]
+  },
+  {
+   "deleted": {
+    "title": "Sort the pile of mail"
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ]
+  },
+  {},
+  {
+   "deleted": null,
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ]
+  },
+  {},
+  {
+   "deleted": null
+  }
+ ],
+ "chemins": {
+  "back": [
+   {
+    "action": "screen.go",
+    "args": {
+     "list": "l2",
+     "view": "list"
+    }
+   },
+   {
+    "action": "screen.go",
+    "args": {
+     "view": "calendar"
+    }
+   },
+   {
+    "action": "history.back",
+    "args": {}
+   }
+  ],
+  "calendar": [
+   {
+    "action": "screen.go",
+    "args": {
+     "view": "calendar"
+    }
+   }
+  ],
+  "confirmation": [
+   {
+    "action": "task.open",
+    "args": {
+     "id": "t2"
+    }
+   },
+   {
+    "action": "modal.open",
+    "args": {
+     "id": "t2",
+     "kind": "task"
+    }
+   },
+   {
+    "action": "confirmation.open",
+    "args": {
+     "id": "t2"
+    }
+   }
+  ],
+  "creating": [
+   {
+    "action": "modal.open",
+    "args": {
+     "kind": "task"
+    }
+   }
+  ],
+  "deleted": [
+   {
+    "action": "task.delete",
+    "args": {
+     "id": "t3"
+    }
+   }
+  ],
+  "detached task": [
+   {
+    "action": "task.openDetached",
+    "args": {
+     "id": "t1"
+    }
+   }
+  ],
+  "detail": [
+   {
+    "action": "task.open",
+    "args": {
+     "id": "t1"
+    }
+   }
+  ],
+  "editing": [
+   {
+    "action": "modal.open",
+    "args": {
+     "id": "t1",
+     "kind": "task"
+    }
+   }
+  ],
+  "empty": [
+   {
+    "action": "screen.go",
+    "args": {
+     "list": "l4",
+     "view": "list"
+    }
+   }
+  ],
+  "list": [],
+  "new list": [
+   {
+    "action": "modal.open",
+    "args": {
+     "kind": "list"
+    }
+   }
+  ],
+  "search": [
+   {
+    "action": "search.set",
+    "args": {
+     "text": "the"
+    }
+   }
+  ]
+ },
+ "depart": "list",
+ "fenetre": {
+  "feux": [
+   9,
+   6,
+   63,
+   22
+  ],
+  "tailleMin": [
+   620,
+   440
+  ]
+ },
+ "heure": "2030-05-14T09:00:00Z",
+ "lectures": {
+  "holidays": [
+   {
+    "params": {
+     "year": 2029
+    },
+    "valeur": {
+     "days": [
+      {
+       "date": "2029-01-01",
+       "name": "New Year's Day"
+      },
+      {
+       "date": "2029-05-01",
+       "name": "May Day"
+      },
+      {
+       "date": "2029-12-25",
+       "name": "Christmas Day"
+      }
+     ],
+     "year": 2029
+    }
+   },
+   {
+    "params": {
+     "year": 2030
+    },
+    "valeur": {
+     "days": [
+      {
+       "date": "2030-01-01",
+       "name": "New Year's Day"
+      },
+      {
+       "date": "2030-05-01",
+       "name": "May Day"
+      },
+      {
+       "date": "2030-12-25",
+       "name": "Christmas Day"
+      }
+     ],
+     "year": 2030
+    }
+   },
+   {
+    "params": {
+     "year": 2031
+    },
+    "valeur": {
+     "days": [
+      {
+       "date": "2031-01-01",
+       "name": "New Year's Day"
+      },
+      {
+       "date": "2031-05-01",
+       "name": "May Day"
+      },
+      {
+       "date": "2031-12-25",
+       "name": "Christmas Day"
+      }
+     ],
+     "year": 2031
+    }
+   }
+  ]
+ },
+ "lieux": {
+  "back": {
+   "confirmation": null,
+   "deleted": null,
+   "detached": [],
+   "history": {
+    "back": true,
+    "forward": true
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    }
+   ],
+   "modal": null,
+   "open": null,
+   "screen": {
+    "list": "l2",
+    "month": "2030-05",
+    "view": "list"
+   },
+   "search": {
+    "text": ""
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ],
+   "week": {
+    "firstDay": 2
+   },
+   "window": {
+    "fullScreen": false
+   }
+  },
+  "calendar": {
+   "confirmation": null,
+   "deleted": null,
+   "detached": [],
+   "history": {
+    "back": true,
+    "forward": false
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    }
+   ],
+   "modal": null,
+   "open": null,
+   "screen": {
+    "list": null,
+    "month": "2030-05",
+    "view": "calendar"
+   },
+   "search": {
+    "text": ""
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ],
+   "week": {
+    "firstDay": 2
+   },
+   "window": {
+    "fullScreen": false
+   }
+  },
+  "confirmation": {
+   "confirmation": {
+    "id": "t2"
+   },
+   "deleted": null,
+   "detached": [],
+   "history": {
+    "back": false,
+    "forward": false
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    }
+   ],
+   "modal": {
+    "id": "t2",
+    "kind": "task"
+   },
+   "open": {
+    "id": "t2"
+   },
+   "screen": {
+    "list": "l1",
+    "month": "2030-05",
+    "view": "list"
+   },
+   "search": {
+    "text": ""
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ],
+   "week": {
+    "firstDay": 2
+   },
+   "window": {
+    "fullScreen": false
+   }
+  },
+  "creating": {
+   "confirmation": null,
+   "deleted": null,
+   "detached": [],
+   "history": {
+    "back": false,
+    "forward": false
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    }
+   ],
+   "modal": {
+    "id": null,
+    "kind": "task"
+   },
+   "open": null,
+   "screen": {
+    "list": "l1",
+    "month": "2030-05",
+    "view": "list"
+   },
+   "search": {
+    "text": ""
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ],
+   "week": {
+    "firstDay": 2
+   },
+   "window": {
+    "fullScreen": false
+   }
+  },
+  "deleted": {
+   "confirmation": null,
+   "deleted": {
+    "title": "Bleed the radiators"
+   },
+   "detached": [],
+   "history": {
+    "back": false,
+    "forward": false
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    }
+   ],
+   "modal": null,
+   "open": null,
+   "screen": {
+    "list": "l1",
+    "month": "2030-05",
+    "view": "list"
+   },
+   "search": {
+    "text": ""
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ],
+   "week": {
+    "firstDay": 2
+   },
+   "window": {
+    "fullScreen": false
+   }
+  },
+  "detached task": {
+   "confirmation": null,
+   "deleted": null,
+   "detached": [
+    {
+     "id": "t1"
+    }
+   ],
+   "history": {
+    "back": false,
+    "forward": false
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    }
+   ],
+   "modal": null,
+   "open": null,
+   "screen": {
+    "list": "l1",
+    "month": "2030-05",
+    "view": "list"
+   },
+   "search": {
+    "text": ""
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ],
+   "week": {
+    "firstDay": 2
+   },
+   "window": {
+    "fullScreen": false
+   }
+  },
+  "detail": {
+   "confirmation": null,
+   "deleted": null,
+   "detached": [],
+   "history": {
+    "back": false,
+    "forward": false
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    }
+   ],
+   "modal": null,
+   "open": {
+    "id": "t1"
+   },
+   "screen": {
+    "list": "l1",
+    "month": "2030-05",
+    "view": "list"
+   },
+   "search": {
+    "text": ""
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ],
+   "week": {
+    "firstDay": 2
+   },
+   "window": {
+    "fullScreen": false
+   }
+  },
+  "editing": {
+   "confirmation": null,
+   "deleted": null,
+   "detached": [],
+   "history": {
+    "back": false,
+    "forward": false
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    }
+   ],
+   "modal": {
+    "id": "t1",
+    "kind": "task"
+   },
+   "open": null,
+   "screen": {
+    "list": "l1",
+    "month": "2030-05",
+    "view": "list"
+   },
+   "search": {
+    "text": ""
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ],
+   "week": {
+    "firstDay": 2
+   },
+   "window": {
+    "fullScreen": false
+   }
+  },
+  "empty": {
+   "confirmation": null,
+   "deleted": null,
+   "detached": [],
+   "history": {
+    "back": true,
+    "forward": false
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    }
+   ],
+   "modal": null,
+   "open": null,
+   "screen": {
+    "list": "l4",
+    "month": "2030-05",
+    "view": "list"
+   },
+   "search": {
+    "text": ""
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ],
+   "week": {
+    "firstDay": 2
+   },
+   "window": {
+    "fullScreen": false
+   }
+  },
+  "list": {
+   "confirmation": null,
+   "deleted": null,
+   "detached": [],
+   "history": {
+    "back": false,
+    "forward": false
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    }
+   ],
+   "modal": null,
+   "open": null,
+   "screen": {
+    "list": "l1",
+    "month": "2030-05",
+    "view": "list"
+   },
+   "search": {
+    "text": ""
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ],
+   "week": {
+    "firstDay": 2
+   },
+   "window": {
+    "fullScreen": false
+   }
+  },
+  "new list": {
+   "confirmation": null,
+   "deleted": null,
+   "detached": [],
+   "history": {
+    "back": false,
+    "forward": false
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    }
+   ],
+   "modal": {
+    "id": null,
+    "kind": "list"
+   },
+   "open": null,
+   "screen": {
+    "list": "l1",
+    "month": "2030-05",
+    "view": "list"
+   },
+   "search": {
+    "text": ""
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ],
+   "week": {
+    "firstDay": 2
+   },
+   "window": {
+    "fullScreen": false
+   }
+  },
+  "search": {
+   "confirmation": null,
+   "deleted": null,
+   "detached": [],
+   "history": {
+    "back": false,
+    "forward": false
+   },
+   "lists": [
+    {
+     "id": "l1",
+     "name": "Home"
+    },
+    {
+     "id": "l2",
+     "name": "Groceries"
+    },
+    {
+     "id": "l3",
+     "name": "Holiday"
+    },
+    {
+     "id": "l4",
+     "name": "Someday"
+    }
+   ],
+   "modal": null,
+   "open": null,
+   "screen": {
+    "list": "l1",
+    "month": "2030-05",
+    "view": "list"
+   },
+   "search": {
+    "text": "the"
+   },
+   "tasks": [
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t1",
+     "list": "l1",
+     "note": "Screw base, the large one.",
+     "priority": "high",
+     "title": "Replace the hallway light bulb"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-13",
+     "id": "t2",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Return the drill to the neighbours"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-20",
+     "id": "t3",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Bleed the radiators"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t4",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sort the pile of mail"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-15",
+     "id": "t5",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Fix the cellar door handle"
+    },
+    {
+     "doneAt": "2030-05-12T10:00:00Z",
+     "due": null,
+     "id": "t6",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Wash the curtains"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-17",
+     "id": "t7",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Take the boxes down to the bin room, then ask the caretaker when the collection comes"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t8",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Descale the kettle"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-28",
+     "id": "t9",
+     "list": "l1",
+     "note": "",
+     "priority": "high",
+     "title": "Replace the sink seal"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-01",
+     "id": "t10",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Test the smoke alarm"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t11",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Sew the button back on the coat"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t12",
+     "list": "l1",
+     "note": "",
+     "priority": "low",
+     "title": "Oil the garage door"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-25",
+     "id": "t13",
+     "list": "l1",
+     "note": "",
+     "priority": "normal",
+     "title": "Put up the hall shelf"
+    },
+    {
+     "doneAt": null,
+     "due": null,
+     "id": "t14",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Flour"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t15",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "AA batteries"
+    },
+    {
+     "doneAt": "2030-05-13T17:40:00Z",
+     "due": null,
+     "id": "t16",
+     "list": "l2",
+     "note": "",
+     "priority": "normal",
+     "title": "Soap"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-05-14",
+     "id": "t17",
+     "list": "l3",
+     "note": "",
+     "priority": "high",
+     "title": "Book the train"
+    },
+    {
+     "doneAt": null,
+     "due": "2030-06-08",
+     "id": "t18",
+     "list": "l3",
+     "note": "",
+     "priority": "normal",
+     "title": "Choose the trail for day two"
+    }
+   ],
+   "week": {
+    "firstDay": 2
+   },
+   "window": {
+    "fullScreen": false
+   }
+  }
+ }
+}

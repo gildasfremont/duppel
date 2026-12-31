@@ -1,6 +1,0 @@
-#haut button { flex: none; white-space: nowrap; }
-#dicter[aria-pressed=true] { background: var(--rouge); color: #fff; font-variant-numeric: tabular-nums; }
-#externe progress { width: 100%; }
-#externe p { overflow-wrap: anywhere; }
-#alerte { position: absolute; right: 14px; top: 60px; padding: 8px 12px; border-radius: 9px; background: #fbe4e2; color: var(--rouge); display: flex; gap: 10px; align-items: center; }
-@media (max-width: 800px) { #haut input { width: 90px; } }

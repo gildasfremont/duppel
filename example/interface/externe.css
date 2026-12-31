@@ -1,0 +1,6 @@
+#top button { flex: none; white-space: nowrap; }
+#dictate[aria-pressed=true] { background: var(--red); color: #fff; font-variant-numeric: tabular-nums; }
+#outside progress { width: 100%; }
+#outside p { overflow-wrap: anywhere; }
+#alert { position: absolute; right: 14px; top: 60px; padding: 8px 12px; border-radius: 9px; background: #fbe4e2; color: var(--red); display: flex; gap: 10px; align-items: center; }
+@media (max-width: 800px) { #top input { width: 90px; } }

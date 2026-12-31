@@ -1,7 +1,0 @@
-{
-  "productName": "Tâches",
-  "identifier": "exemple.taches.tauri",
-  "build": {"frontendDist": "dist"},
-  "app": {"windows": [], "security": {"csp": null}},
-  "bundle": {"active": false}
-}

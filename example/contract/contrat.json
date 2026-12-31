@@ -1,0 +1,42 @@
+{
+  "objects": {
+    "screen": {"fields": {"view": "string", "list": "string?", "month": "string"}, "_": "where you are: the 'list' view (and which list) or the 'calendar'; month, the calendar's month, 2030-05"},
+    "history": {"fields": {"back": "boolean", "forward": "boolean"}, "_": "whether you can go back, or forward"},
+    "lists": {"list": true, "fields": {"id": "string", "name": "string"}},
+    "tasks": {"list": true, "fields": {"id": "string", "title": "string", "list": "string", "note": "string", "priority": "string", "due": "string?", "doneAt": "string?"}, "_": "every task, from every list"},
+    "open": {"nullable": true, "fields": {"id": "string"}, "_": "the task shown in the detail panel"},
+    "detached": {"list": true, "fields": {"id": "string"}, "_": "the tasks opened in a window of their own"},
+    "search": {"fields": {"text": "string"}},
+    "modal": {"nullable": true, "fields": {"kind": "string", "id": "string?"}, "_": "kind 'task' (with no id, a new one) or 'list'"},
+    "confirmation": {"nullable": true, "fields": {"id": "string"}, "_": "the task about to be deleted"},
+    "deleted": {"nullable": true, "fields": {"title": "string"}, "_": "the last deleted task, for as long as it can be brought back"},
+    "window": {"fields": {"fullScreen": "boolean"}},
+    "week": {"fields": {"firstDay": "number"}, "_": "a macOS setting: 1 for Sunday, 2 for Monday"},
+    "holidays": {"params": {"year": "number"}, "fields": {"year": "number", "days": "list"}}
+  },
+  "actions": {
+    "screen.go": {"args": {"view": "string", "list": "string?"}, "changes": ["screen", "history", "search", "open"], "errors": ["invalid", "not-found"]},
+    "screen.setMonth": {"args": {"month": "string"}, "changes": ["screen"], "errors": ["invalid"]},
+    "history.back": {"args": {}, "changes": ["screen", "history", "search", "open"], "errors": ["nothing"]},
+    "history.forward": {"args": {}, "changes": ["screen", "history", "search", "open"], "errors": ["nothing"]},
+    "search.set": {"args": {"text": "string"}, "changes": ["search"]},
+    "task.open": {"args": {"id": "string"}, "changes": ["open"], "errors": ["not-found"]},
+    "task.close": {"args": {}, "changes": ["open"]},
+    "task.openDetached": {"args": {"id": "string"}, "changes": ["detached"], "errors": ["not-found"]},
+    "task.closeDetached": {"args": {"id": "string"}, "changes": ["detached"], "errors": ["not-found"]},
+    "task.toggleDone": {"args": {"id": "string"}, "changes": ["tasks"], "errors": ["not-found"]},
+    "task.move": {"args": {"id": "string", "list": "string"}, "changes": ["tasks"], "errors": ["not-found"]},
+    "task.setPriority": {"args": {"id": "string", "priority": "string"}, "changes": ["tasks"], "errors": ["not-found", "invalid"]},
+    "modal.open": {"args": {"kind": "string", "id": "string?"}, "changes": ["modal"], "errors": ["not-found", "invalid"]},
+    "modal.close": {"args": {}, "changes": ["modal"]},
+    "task.create": {"args": {"title": "string", "list": "string", "due": "string?"}, "changes": ["tasks", "modal"], "errors": ["not-found", "invalid"]},
+    "task.edit": {"args": {"id": "string", "title": "string", "list": "string", "note": "string?", "due": "string?"}, "changes": ["tasks", "modal"], "errors": ["not-found", "invalid"]},
+    "list.create": {"args": {"name": "string"}, "changes": ["lists", "modal", "screen", "history", "search", "open"], "errors": ["invalid"]},
+    "confirmation.open": {"args": {"id": "string"}, "changes": ["confirmation"], "errors": ["not-found"]},
+    "confirmation.close": {"args": {}, "changes": ["confirmation"]},
+    "task.delete": {"args": {"id": "string"}, "changes": ["tasks", "open", "detached", "modal", "confirmation", "deleted"], "errors": ["not-found"]},
+    "deletion.undo": {"args": {}, "changes": ["tasks", "deleted"], "errors": ["nothing"]},
+    "deletion.dismiss": {"args": {}, "changes": ["deleted"]},
+    "help.open": {"args": {}, "changes": [], "outside": "opens the browser, which would take over the screen"}
+  }
+}

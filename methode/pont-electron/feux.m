@@ -1,8 +1,8 @@
-// Les feux d'une fenêtre d'Electron, mesurés sur la vraie fenêtre de macOS : Electron ne dit pas où ils sont. Un module de Node,
-// compilé une fois par poste par `index.js` ; il ne connaît de Node que les quelques fonctions de N-API qu'il appelle, résolues à son
-// chargement par Electron.
+// The traffic lights of an Electron window, measured on the real macOS window: Electron doesn't say where they are. A Node module,
+// compiled once per computer by `index.js`; all it knows of Node is the few N-API functions it calls, resolved when Electron
+// loads it.
 //
-//     feux(w.getNativeWindowHandle())   [gauche, haut, droite, bas] depuis le coin haut gauche de l'interface, ou null
+//     feux(w.getNativeWindowHandle())   [left, top, right, bottom] from the interface's top-left corner, or null
 #import <AppKit/AppKit.h>
 
 typedef struct napi_env__ *napi_env;
@@ -25,7 +25,7 @@ static napi_value feux(napi_env env, napi_callback_info info) {
   size_t l = 0;
   napi_get_null(env, &r);
   if (napi_get_cb_info(env, info, &n, a, NULL, NULL) || n < 1 || napi_get_buffer_info(env, a[0], &d, &l) || l < sizeof(void *)) return r;
-  // Ce que donne Electron sur macOS : la vue de la fenêtre.
+  // What Electron gives on macOS: the window's view.
   NSWindow *w = ((__bridge NSView *)*(void **)d).window;
   if (!w) return r;
   CGFloat t = w.contentView.bounds.size.height, g = CGFLOAT_MAX, b = CGFLOAT_MAX, dr = -CGFLOAT_MAX, h = -CGFLOAT_MAX;

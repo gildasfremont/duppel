@@ -1,0 +1,7 @@
+{
+  "productName": "Tasks",
+  "identifier": "example.tasks.tauri",
+  "build": {"frontendDist": "dist"},
+  "app": {"windows": [], "security": {"csp": null}},
+  "bundle": {"active": false}
+}

@@ -1,34 +1,34 @@
 import Foundation
 
-/// Un refus prévu par le contrat : son code, et rien de plus. L'interface en fait une phrase.
+/// An error the contract provides for: its code, and nothing more. The interface turns it into a sentence.
 public struct Refus: Error {
     public let code: String
     public init(_ code: String) { self.code = code }
 }
 
-/// Le cœur d'une application, vu de son interface : des objets à lire, des actions à faire. Aucun écran, aucun bouton.
+/// An app's core, as its interface sees it: objects to read, actions to run. No screen, no button.
 @MainActor public protocol Coeur: AnyObject, Sendable {
-    /// La valeur d'un objet, en JSON (`NSNull` pour « rien »). `Refus("inconnu")` si le contrat ne le connaît pas.
+    /// An object's value, as JSON (`NSNull` for “nothing”). `Refus("inconnu")` if the contract doesn't know it.
     func lire(_ objet: String, _ params: [String: Any]) throws -> Any
     func faire(_ action: String, _ args: [String: Any]) throws
-    /// Revenir à l'état de départ, sur les données fictives : chaque essai commence là.
+    /// Go back to the starting state, on the made-up data: each check starts there.
     func remettreANeuf()
 }
 
-/// Le seul passage entre le cœur et l'interface. Les messages de la page et ceux du banc entrent par la même fonction : ce que
-/// l'essai prouve sans page vaut pour la page.
+/// The single passage between the core and the interface. Messages from the page and from the bench come in through the same
+/// function: what the test proves without a page holds for the page.
 @MainActor public final class Pont {
-    /// Un suivi est à une page, de quelque fenêtre qu'elle soit, puis à son numéro : chaque page compte ses messages.
+    /// A watch belongs to a page, whatever window it is in, then to its number: each page numbers its own messages.
     private struct Cle: Hashable { let page: AnyHashable?; let num: Int }
     private let coeur: Coeur
     private var suivis: [Cle: (objet: String, params: [String: Any], dit: Data, rendre: ([String: Any]) -> Void)] = [:]
-    /// Après chaque changement redit : une fenêtre dont le Swift place les pages d'après l'état s'y refait.
+    /// After each change reported: a window whose pages Swift places according to the state rebuilds itself there.
     public var change: () -> Void = {}
 
     public init(_ coeur: Coeur) { self.coeur = coeur }
 
-    /// `page` : qui a écrit, sous un nom que seule sa fenêtre connaît. `rendre` : par où lui répondre, maintenant et à chaque
-    /// changement de ce qu'elle suit. Chaque fenêtre donne le sien : ouvertes ensemble, toutes apprennent un changement.
+    /// `page`: who wrote, under a name only its window knows. `rendre`: how to reply to it, now and on each change of what
+    /// it watches. Each window gives its own: open together, all of them learn of a change.
     public func recevoir(_ m: [String: Any], de page: AnyHashable? = nil, rendre: @escaping ([String: Any]) -> Void) {
         guard let geste = m["geste"] as? String, let num = m["num"] as? Int else { return }
         switch geste {
@@ -52,7 +52,7 @@ public struct Refus: Error {
         }
     }
 
-    /// Redire ce qui a changé à qui le suit. À appeler aussi quand le Mac change sans action de l'interface.
+    /// Report what changed to whoever watches it. Call it too when the Mac changes without an action from the interface.
     public func rafraichir() {
         for (cle, s) in suivis {
             let r = lu(s.objet, s.params), d = Self.json(r)
@@ -63,7 +63,7 @@ public struct Refus: Error {
         change()
     }
 
-    /// Une page partie (un cadre retiré, ou qui a changé de page) ne suit plus rien : la suivante recommence ses numéros.
+    /// A page that has gone (a frame removed, or one that changed page) watches nothing any more: the next one starts its numbers again.
     public func oublier(page: AnyHashable?) {
         suivis = suivis.filter { $0.key.page != page }
     }

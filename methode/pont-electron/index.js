@@ -1,24 +1,24 @@
-// Le banc : l'application Electron se laisse interroger ligne par ligne, sans rien montrer, comme `Banc.swift` pour un cœur en Swift
-// et `pont-tauri` pour une app Tauri. Lancée avec `--banc`, elle n'a ni icône dans le Dock, ni focus ; à elle de créer ses fenêtres
-// cachées (`show: !essai()`). Sans `--banc`, rien d'ici n'agit.
+// The bench: the Electron app lets itself be queried line by line, without showing anything, like `Banc.swift` for a Swift core
+// and `pont-tauri` for a Tauri app. Launched with `--banc`, it has no Dock icon and no focus; it is up to the app to create its
+// windows hidden (`show: !essai()`). Without `--banc`, nothing here does anything.
 //
-//     message <json>   {commande, args, num} : comme si l'interface l'avait demandée ; la réponse sort par « reponse <json> »
-//     neuf             revenir aux données fictives de départ
-//     fenetre          la taille, la plus petite taille, les feux sur macOS, et ce qui se voit à l'écran, ou s'y est vu (rien, attendu)
-//     interface        la première fenêtre ouverte : l'adresse de sa page, ce qu'elle a demandé depuis son ouverture, son texte
-//     apart            les autres fenêtres, cachées elles aussi : l'adresse de leur page, leurs mesures, leur texte, leurs demandes
-//     temoin           le texte d'une page témoin, sans rien de l'application : vide, c'est le poste qui n'affiche aucune page
+//     message <json>   {commande, args, num}: as if the interface had asked; the reply comes out as "reponse <json>"
+//     neuf             go back to the starting made-up data
+//     fenetre          the size, the minimum size, the traffic lights on macOS, and what is visible on screen, or was (nothing, expected)
+//     interface        the first window opened: its page's URL, what it has asked since it opened, its text
+//     apart            the other windows, hidden too: their page's URL, their measurements, their text, their requests
+//     temoin           the text of a control page, with nothing of the app: empty means this computer shows no page at all
 //
-// Chaque ordre fini se dit par « ok <n> » : l'essai attend cet accusé, jamais un délai.
+// Each finished command is acknowledged with "ok <n>": the test waits for this acknowledgement, never for a delay.
 //
-// À appeler une fois, avant le premier `ipcMain.handle` : `banc({neuf})`. Une demande du banc entre par le gestionnaire que l'app a
-// donné à `ipcMain.handle`, avec pour envoyeur la page principale : même canal, mêmes arguments, mêmes vérifications. Un canal sans
-// réponse (`ipcMain.on`, que la page appelle par `ipcRenderer.send`) reçoit la demande de même, et le banc rend null. Des `args` en
-// liste sont les arguments un par un, pour un canal qui en prend plusieurs. Une demande d'une page se note au passage, côté app.
+// Call once, before the first `ipcMain.handle`: `banc({neuf})`. A request from the bench comes in through the handler the app gave
+// to `ipcMain.handle`, with the main page as sender: same channel, same arguments, same checks. A channel without a reply
+// (`ipcMain.on`, which the page calls with `ipcRenderer.send`) receives the request likewise, and the bench returns null. `args`
+// given as a list are the arguments one by one, for a channel that takes several. A page's request is noted on the way, on the app side.
 //
-// Pendant l'essai, ce qui viendrait à l'écran est retenu, et dit comme vu (M5) : une fenêtre que le cœur montre (`show()`,
-// `focus()`…), un dialogue du système, une page ou un fichier ouvert dans une autre app (`shell`). Rien de cela n'agit : l'écran de la
-// personne reste à elle. Un dialogue retenu ne répond jamais.
+// During the test, whatever would come on screen is held back, and reported as seen (M5): a window the core shows (`show()`,
+// `focus()`…), a system dialog, a page or file opened in another app (`shell`). None of it takes effect: the person's screen stays
+// theirs. A held-back dialog never answers.
 const { app, BrowserWindow, ipcMain, dialog, shell } = require("electron");
 const { execFileSync } = require("child_process");
 const crypto = require("crypto");
@@ -27,33 +27,33 @@ const os = require("os");
 const path = require("path");
 const readline = require("readline");
 
-const TEMOIN = "témoin";
-/// Une page qui ne répond pas ne bloque pas l'essai : elle passe pour vide, et l'essai redemande.
+const TEMOIN = "control";
+/// A page that doesn't respond doesn't block the test: it counts as empty, and the test asks again.
 const PAGE_MUETTE = 2000;
 
-/// L'app est-elle lancée par un essai ? Ses fenêtres se créent alors cachées, sans focus.
+/// Was the app launched by a test? Its windows are then created hidden, without focus.
 const essai = () => process.argv.includes("--banc");
 
 const gestionnaires = new Map();
-/// Ce que chaque page a demandé, par fenêtre (son numéro chez Electron).
+/// What each page asked, by window (its number in Electron).
 const demandes = new Map();
-/// Les fenêtres vues à l'écran après chaque ordre, même reparties depuis : un passage bref compte aussi.
+/// The windows seen on screen after each command, even if gone since: a brief appearance counts too.
 const vues = new Map();
-/// Ce que le cœur a voulu montrer depuis le dernier ordre, retenu ; `regarder` le range dans `vues` sous cet ordre.
+/// What the core tried to show since the last command, held back; `regarder` files it in `vues` under that command.
 let retenus = [];
 let temoin = null;
 let lance = false;
 
 function dire(mot, d) { process.stdout.write(d === undefined ? `${mot}\n` : `${mot} ${JSON.stringify(d)}\n`); }
 
-/// Les fenêtres de l'app, sans la page témoin.
+/// The app's windows, without the control page.
 const fenetres = () => BrowserWindow.getAllWindows().filter((w) => w !== temoin && !w.isDestroyed()).sort((a, b) => a.id - b.id);
-/// La fenêtre principale : la première ouverte.
+/// The main window: the first opened.
 const principale = () => fenetres()[0];
 
-/// Electron ne dit pas où sont les feux d'une fenêtre : sur macOS, `feux.m` les mesure sur la vraie fenêtre. Il se compile une fois
-/// par poste, à côté de `invisible.m` (`navigateur.py`). Hors de macOS, ou sans les outils d'Apple, rien : les feux sont repris du
-/// relevé, et la sortie le dit.
+/// Electron doesn't say where a window's traffic lights are: on macOS, `feux.m` measures them on the real window. It is compiled
+/// once per computer, next to `invisible.m` (`navigateur.py`). Outside macOS, or without Apple's tools, nothing: the traffic
+/// lights are taken from the recording, and the output says so.
 let natif;
 function mesureur() {
   if (natif !== undefined || process.platform !== "darwin") return natif;
@@ -63,10 +63,10 @@ function mesureur() {
     const nom = crypto.createHash("sha256").update(fs.readFileSync(source)).digest("hex").slice(0, 12) + ".node";
     const dossier = path.join(os.tmpdir(), `duppel-invisible-${os.userInfo().username}`);
     fs.mkdirSync(dossier, { recursive: true, mode: 0o700 });
-    if (fs.statSync(dossier).uid !== process.getuid()) throw new Error(`${dossier} est à quelqu'un d'autre`);
+    if (fs.statSync(dossier).uid !== process.getuid()) throw new Error(`${dossier} belongs to someone else`);
     const fait = path.join(dossier, nom);
     if (!fs.existsSync(fait)) {
-      // À côté, puis déplacé d'un coup : plusieurs essais peuvent s'ouvrir en même temps.
+      // Built alongside, then moved in one go: several tests can start at the same time.
       const brouillon = `${fait}.${process.pid}`;
       execFileSync("/usr/bin/xcrun", ["clang", "-fobjc-arc", "-framework", "AppKit", "-bundle", "-undefined", "dynamic_lookup", source, "-o", brouillon], { stdio: "ignore", timeout: 60000 });
       fs.renameSync(brouillon, fait);
@@ -75,7 +75,7 @@ function mesureur() {
     process.dlopen(m, fait);
     natif = m.exports;
   } catch (x) {
-    console.error(`les feux ne se mesurent pas sur ce poste (${x.message}) : repris du relevé`);
+    console.error(`traffic lights can't be measured on this computer (${x.message}): taken from the recording`);
   }
   return natif;
 }
@@ -83,12 +83,11 @@ function mesureur() {
 function mesures(w) {
   const [l, h] = w.getContentSize(), [L, H] = w.getSize(), [ml, mh] = w.getMinimumSize();
   const feux = mesureur()?.feux(w.getNativeWindowHandle());
-  // La plus petite taille est celle de la fenêtre entière, barre de menus comprise (sous Linux) : on en retire ce qui n'est pas la
-  // page.
+  // The minimum size is the whole window's, menu bar included (on Linux): what isn't the page is taken off.
   return { taille: [l, h], tailleMin: [ml - (L - l), mh - (H - h)], ...(feux ? { feux } : { nonMesures: ["feux"] }) };
 }
 
-/// L'adresse d'une page : son URL entière ; l'essai la rapporte aux fichiers de l'interface.
+/// A page's address: its full URL; the test maps it to the interface's files.
 const adresse = (w) => w.webContents.getURL();
 
 function texte(w) {
@@ -97,20 +96,20 @@ function texte(w) {
   return Promise.race([lu, muette]);
 }
 
-/// La demande entre par le gestionnaire que l'app a donné pour ce canal, envoyée par la page principale.
+/// The request comes in through the handler the app gave for this channel, sent by the main page.
 async function message(m) {
   const w = principale(), f = gestionnaires.get(m.commande), ecouteurs = ipcMain.listeners(m.commande);
   if (!w) return;
-  if (!f && !ecouteurs.length) return dire("reponse", { num: m.num, erreur: { code: `aucun gestionnaire pour « ${m.commande} »` } });
+  if (!f && !ecouteurs.length) return dire("reponse", { num: m.num, erreur: { code: `no handler for “${m.commande}”` } });
   const cadre = w.webContents.mainFrame;
   const e = { sender: w.webContents, senderFrame: cadre, frameId: cadre.routingId, processId: cadre.processId, duBanc: true, reply() {}, returnValue: undefined };
   const args = Array.isArray(m.args) ? m.args : [m.args ?? {}];
   try {
-    // Un canal sans réponse : chaque écouteur, dans l'ordre où l'app les a posés ; la page n'attend rien.
+    // A channel without a reply: each listener, in the order the app added them; the page waits for nothing.
     const v = f ? await f(e, ...args) : (ecouteurs.forEach((g) => g(e, ...args)), null);
     dire("reponse", { num: m.num, valeur: v === undefined ? null : v });
   } catch (x) {
-    // Le message d'une erreur est le code du refus.
+    // An error's message is the error code.
     dire("reponse", { num: m.num, erreur: { code: x instanceof Error ? x.message : String(x) } });
   }
 }
@@ -123,7 +122,7 @@ async function obeir(l, neuf) {
     const w = principale(), d = w ? mesures(w) : {};
     d.visibles = fenetres().filter((x) => x.isVisible()).length;
     d.devant = fenetres().some((x) => x.isFocused());
-    d.vues = [...vues].map(([f, o]) => `${f}, après « ${o} »`);
+    d.vues = [...vues].map(([f, o]) => `${f}, after “${o}”`);
     return dire("fenetre", d);
   }
   if (ordre === "interface") {
@@ -134,7 +133,7 @@ async function obeir(l, neuf) {
   if (ordre === "apart") {
     const p = principale(), dites = [];
     for (const w of fenetres().filter((x) => x !== p)) {
-      // Le texte d'abord : une page qui vient de s'ouvrir n'a encore ni adresse, ni demandes.
+      // The text first: a page that has just opened has neither URL nor requests yet.
       const t = await texte(w);
       dites.push({ ...mesures(w), adresse: adresse(w), messages: demandes.get(w.id) ?? [], texte: t });
     }
@@ -147,22 +146,22 @@ async function obeir(l, neuf) {
       temoin.loadURL(`data:text/html;charset=utf-8,<title>${encodeURIComponent(TEMOIN)}</title>`).catch(() => {});
     }
     const t = temoin.webContents.isLoading() ? "" : temoin.getTitle();
-    return dire("temoin", { attendu: TEMOIN, texte: t === TEMOIN ? t : "", etat: t === TEMOIN ? "chargée" : "en chargement" });
+    return dire("temoin", { attendu: TEMOIN, texte: t === TEMOIN ? t : "", etat: t === TEMOIN ? "loaded" : "en chargement" });
   }
   console.error(`ordre inconnu : ${ordre}`);
 }
 
-/// Chaque fenêtre visible, nommée, et l'ordre après lequel elle est apparue.
+/// Each visible window, named, and the command after which it appeared.
 function regarder(ordre) {
   for (const r of retenus.splice(0)) if (!vues.has(r)) vues.set(r, [...ordre].slice(0, 80).join(""));
   for (const w of fenetres().filter((x) => x.isVisible())) {
     const [l, h] = w.getSize(), [x, y] = w.getPosition();
-    const nom = `fenêtre ${w.id} « ${w.getTitle()} » ${l}×${h} en ${x},${y}`;
+    const nom = `window ${w.id} “${w.getTitle()}” ${l}×${h} at ${x},${y}`;
     if (!vues.has(nom)) vues.set(nom, [...ordre].slice(0, 80).join(""));
   }
 }
 
-/// Noter ce qu'une page a demandé : un argument se note seul, plusieurs en liste.
+/// Note what a page asked: one argument is noted alone, several as a list.
 function noter(e, canal, args) {
   const w = BrowserWindow.fromWebContents(e.sender);
   if (!w) return;
@@ -170,51 +169,51 @@ function noter(e, canal, args) {
   demandes.get(w.id).push({ commande: canal, args: args.length > 1 ? args : args.length ? args[0] ?? null : null });
 }
 
-/// Ce qui viendrait à l'écran, retenu pendant l'essai et dit comme vu.
+/// Whatever would come on screen, held back during the test and reported as seen.
 function retenir() {
-  const nom = (w) => `fenêtre ${w.id} « ${w.getTitle()} »`;
+  const nom = (w) => `window ${w.id} “${w.getTitle()}”`;
   for (const g of ["show", "showInactive", "focus", "moveTop"]) {
     BrowserWindow.prototype[g] = function () { if (this !== temoin) retenus.push(`${nom(this)} : ${g}(), retenu`); };
   }
   const titre = (a) => { const o = a.find((x) => x && typeof x === "object" && !(x instanceof BrowserWindow)) || {}; return o.title || o.message || ""; };
   for (const g of ["showMessageBox", "showOpenDialog", "showSaveDialog", "showErrorBox", "showCertificateTrustDialog"]) {
     if (!dialog[g]) continue;
-    dialog[g] = (...a) => { retenus.push(`dialogue ${g} « ${String(titre(a) || a[0] || "").slice(0, 60)} », retenu`); return new Promise(() => {}); };
+    dialog[g] = (...a) => { retenus.push(`dialog ${g} “${String(titre(a) || a[0] || "").slice(0, 60)}”, held back`); return new Promise(() => {}); };
     const sync = `${g}Sync`;
-    if (dialog[sync]) dialog[sync] = (...a) => { retenus.push(`dialogue ${sync} « ${String(titre(a)).slice(0, 60)} », retenu`); return undefined; };
+    if (dialog[sync]) dialog[sync] = (...a) => { retenus.push(`dialog ${sync} “${String(titre(a)).slice(0, 60)}”, held back`); return undefined; };
   }
-  dialog.showErrorBox = (t) => { retenus.push(`dialogue showErrorBox « ${String(t).slice(0, 60)} », retenu`); };
+  dialog.showErrorBox = (t) => { retenus.push(`dialog showErrorBox “${String(t).slice(0, 60)}”, held back`); };
   for (const g of ["openExternal", "openPath", "showItemInFolder"]) {
-    shell[g] = (x) => { retenus.push(`shell.${g}(« ${String(x).slice(0, 60)} »), retenu`); return g === "showItemInFolder" ? undefined : Promise.resolve(g === "openPath" ? "" : undefined); };
+    shell[g] = (x) => { retenus.push(`shell.${g}(“${String(x).slice(0, 60)}”), held back`); return g === "showItemInFolder" ? undefined : Promise.resolve(g === "openPath" ? "" : undefined); };
   }
 }
 
-/// Le banc, en extension de l'app. `neuf` : revenir à l'état de départ, et le redire aux pages.
+/// The bench, as an extension of the app. `neuf`: go back to the starting state, and tell the pages again.
 function banc({ neuf }) {
   if (!essai() || lance) return;
   lance = true;
   retenir();
-  // Retenir chaque gestionnaire, et noter au passage ce que les pages demandent.
+  // Keep each handler, and note on the way what the pages ask.
   const handle = ipcMain.handle.bind(ipcMain);
   ipcMain.handle = (canal, f) => {
     gestionnaires.set(canal, f);
     handle(canal, (e, ...args) => { noter(e, canal, args); return f(e, ...args); });
   };
-  // Ce qu'une page envoie sans attendre de réponse (`ipcRenderer.send`) se note aussi.
+  // What a page sends without waiting for a reply (`ipcRenderer.send`) is noted too.
   app.on("web-contents-created", (_, wc) => wc.on("ipc-message", (e, canal, ...args) => noter({ sender: wc }, canal, args)));
   const removeHandler = ipcMain.removeHandler.bind(ipcMain);
   ipcMain.removeHandler = (canal) => { gestionnaires.delete(canal); removeHandler(canal); };
-  // Ni icône dans le Dock, ni menu, ni focus.
+  // No Dock icon, no menu, no focus.
   if (process.platform === "darwin") app.setActivationPolicy?.("accessory");
   app.whenReady().then(async () => {
     app.dock?.hide();
-    // Compilé avant d'être prête : aucun ordre n'attend la compilation.
+    // Compiled before being ready: no command waits for the compilation.
     mesureur();
-    // Prête quand l'app a ouvert sa fenêtre principale : ses gestionnaires sont alors posés.
+    // Ready when the app has opened its main window: its handlers are then in place.
     await new Promise((oui) => setImmediate(oui));
     if (!fenetres().length) await new Promise((oui) => app.once("browser-window-created", () => setImmediate(oui)));
     dire("pret");
-    // Un ordre après l'autre : le suivant n'est lu qu'une fois celui-ci fini.
+    // One command after another: the next is read only once this one is finished.
     const lignes = readline.createInterface({ input: process.stdin })[Symbol.asyncIterator]();
     (async () => {
       for (let n = 1; ; n++) {
@@ -224,7 +223,7 @@ function banc({ neuf }) {
         regarder(l);
         dire(`ok ${n}`);
       }
-      // L'essai est parti : l'app cachée ne lui survit pas.
+      // The test has gone: the hidden app doesn't outlive it.
       app.exit(0);
     })();
   });

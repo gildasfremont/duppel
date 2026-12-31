@@ -1,0 +1,10 @@
+{
+  "interface": "../interface",
+  "entry": "index.html",
+  "recording": "releve.json",
+  "rules": "regles.js",
+  "fakeMac": ["../../methode/fake-mac.js"],
+  "settings": {"language": ["fr-FR", "en-US"]},
+  "fullScreen": {"object": "window", "field": "fullScreen"},
+  "shapes": {"window": {"size": [1080, 700], "clicks": 1}, "smallest": {"size": "min"}}
+}

@@ -1,26 +1,26 @@
 import AppKit
 import WebKit
 
-/// La fenêtre de l'application : l'interface web, un passage unique vers le cœur, et rien d'autre.
-/// Sa barre de titre est transparente, l'interface va jusqu'en haut : les feux du Mac sont posés sur elle.
+/// The app's window: the web interface, a single passage to the core, and nothing else.
+/// Its title bar is transparent and the interface reaches the top: the Mac's traffic lights sit on it.
 ///
-/// Une fenêtre peut être faite de plusieurs pages que le Swift place lui-même (`page(_:)`, puis sa propre vue de contenu) :
-/// toutes passent par le même pont, et chacune reçoit ses propres réponses.
+/// A window can be made of several pages that Swift places itself (`page(_:)`, then its own content view): they all go
+/// through the same bridge, and each gets its own replies.
 ///
-/// Une application peut avoir plusieurs fenêtres : une `Fenetre` par fenêtre, sur le même pont. Le cœur dit lesquelles sont
-/// ouvertes (un objet du contrat), et l'application ouvre et ferme les siennes d'après lui.
+/// An app can have several windows: one `Fenetre` per window, on the same bridge. The core says which are open (an object of
+/// the contract), and the app opens and closes its windows according to it.
 @MainActor public final class Fenetre: NSObject, NSWindowDelegate, WKScriptMessageHandler, WKNavigationDelegate {
     public let fenetre: NSWindow
     public let vue: WKWebView
     private let pont: Pont
-    /// Les autres pages de la fenêtre, chacune dans sa vue web, que l'application place où elle veut.
+    /// The window's other pages, each in its own web view, which the app places where it likes.
     public private(set) var autres: [WKWebView] = []
-    /// Le passage en plein écran change ce que l'interface doit montrer : le cœur l'apprend par ici.
+    /// Going full screen changes what the interface must show: the core learns of it here.
     public var pleinEcranChange: (Bool) -> Void = { _ in }
     public private(set) var pleinEcran = false
-    /// La personne vient de fermer la fenêtre : au cœur de l'apprendre. Muet quand l'application la ferme d'elle-même (`partir`).
+    /// The person has just closed the window: up to the core to learn of it. Silent when the app closes it itself (`partir`).
     public var fermee: () -> Void = {}
-    /// Ce que la page a envoyé, gardé seulement pendant un essai (`Banc`).
+    /// What the page sent, kept only during a test (`Banc`).
     var recus: [[String: Any]]? = Fenetre.essai ? [] : nil
     static var essai = false
 
@@ -44,7 +44,7 @@ import WebKit
         vue.loadFileURL(page, allowingReadAccessTo: page.deletingLastPathComponent())
     }
 
-    /// Fermer la fenêtre depuis l'application, et ne plus rien suivre : son sujet n'existe plus, ou le cœur l'a fermée.
+    /// Close the window from the app, and stop watching anything: its subject no longer exists, or the core closed it.
     public func partir() {
         fermee = {}
         fenetre.close()
@@ -60,16 +60,16 @@ import WebKit
         vue.configuration.userContentController.removeAllScriptMessageHandlers()
     }
 
-    /// Le nom de la page principale, pour le pont, qui sert toutes les fenêtres.
+    /// The main page's name, for the bridge, which serves all windows.
     private var principale: AnyHashable { ObjectIdentifier(vue) }
 
-    /// L'adresse donnée à chaque vue web : elle la nomme tant que la page n'est pas chargée.
+    /// The URL given to each web view: it names the view until the page has loaded.
     private var demandees: [ObjectIdentifier: URL] = [:]
 
-    /// L'adresse demandée pour la page principale : son fichier, et ce qui dit son sujet (`?id=t1`).
+    /// The URL requested for the main page: its file, and what says its subject (`?id=t1`).
     var adresse: String { demandees[ObjectIdentifier(vue)].map { $0.lastPathComponent + ($0.query.map { "?" + $0 } ?? "") } ?? "" }
 
-    /// Une page de plus, dans sa vue web, reliée au même pont. `transparente` : son fond laisse voir ce qui est dessous.
+    /// One more page, in its own web view, connected to the same bridge. `transparente`: its background shows what is underneath.
     public func page(_ url: URL, transparente: Bool = false) -> WKWebView {
         let c = WKWebViewConfiguration()
         c.userContentController = vue.configuration.userContentController
@@ -82,26 +82,26 @@ import WebKit
         return w
     }
 
-    /// Les pages que la fenêtre montre en ce moment : dans la fenêtre, et ni cachées ni dans une vue cachée.
+    /// The pages the window shows right now: in the window, and neither hidden nor inside a hidden view.
     var presentes: [WKWebView] {
         ([vue] + autres).filter { $0.window === fenetre && !$0.isHiddenOrHasHiddenAncestor }
     }
 
-    /// La réponse va à la page qui a écrit : la page principale (`nil`), ou celle que `page` désigne.
+    /// The reply goes to the page that wrote: the main page (`nil`), or the one `page` designates.
     func envoyer(_ r: [String: Any], _ page: AnyHashable?) {
         guard let page else { return vue.callAsyncJavaScript("window.pont.recevoir(r)", arguments: ["r": r], in: nil, in: .page) { _ in } }
         guard let c = cadres[page] else { return }
         c.vue.callAsyncJavaScript("window.pont.recevoir(r)", arguments: ["r": r], in: c.cadre.isMainFrame ? nil : c.cadre, in: .page) { _ in }
     }
 
-    /// Les pages qui ont écrit, sous leur nom, avec leur vue web : on leur répond par là.
+    /// The pages that wrote, under their name, with their web view: replies go to them that way.
     private(set) var cadres: [AnyHashable: (vue: WKWebView, cadre: WKFrameInfo)] = [:]
 
-    /// Le nom d'une page : sa vue web, puis son cadre dans la vue (`nil` pour la page de la vue).
+    /// A page's name: its web view, then its frame in the view (`nil` for the view's own page).
     private struct Nom: Hashable { let vue: ObjectIdentifier; let cadre: AnyHashable? }
 
-    /// Le nom d'un cadre, le même d'un message à l'autre. WebKit n'en donne pas de public : son `_handle` le désigne (sinon, son
-    /// adresse). `nil` pour la page principale.
+    /// A frame's name, the same from one message to the next. WebKit gives no public one: its `_handle` designates it (otherwise,
+    /// its address). `nil` for the main page.
     private func nom(_ f: WKFrameInfo, _ w: WKWebView) -> AnyHashable? {
         if f.isMainFrame { return w === vue ? nil : Nom(vue: ObjectIdentifier(w), cadre: nil) }
         let cadre: AnyHashable
@@ -118,7 +118,7 @@ import WebKit
         pont.recevoir(m, de: page ?? principale) { [weak self] r in self?.envoyer(r, page) }
     }
 
-    /// Une page qui en remplace une autre ne suit rien encore : la page d'une vue emporte ses cadres, un cadre ne part que seul.
+    /// A page that replaces another watches nothing yet: a view's page takes its frames with it, a frame goes only on its own.
     public func webView(_ w: WKWebView, decidePolicyFor a: WKNavigationAction, decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void) {
         if let f = a.targetFrame {
             let page = nom(f, w)
@@ -130,7 +130,7 @@ import WebKit
         decisionHandler(.allow)
     }
 
-    /// Le texte que montre chaque page qui a écrit, parmi celles que la fenêtre montre.
+    /// The text shown by each page that wrote, among those the window shows.
     func textesDesCadres(_ fini: @escaping ([String]) -> Void) {
         let ici = presentes
         let liste = cadres.values.filter { c in ici.contains { $0 === c.vue } }
@@ -145,7 +145,7 @@ import WebKit
         }
     }
 
-    /// Le texte de la page principale, et combien de pages s'y ajoutent : les cadres de chaque page montrée, et chaque autre page.
+    /// The main page's text, and how many pages are added to it: the frames of each page shown, and each other page.
     func compter(_ fini: @escaping (String, Int) -> Void) {
         let ici = presentes
         var texte = "", emboitees = ici.filter { $0 !== vue }.count, restants = ici.count
@@ -161,8 +161,8 @@ import WebKit
         }
     }
 
-    /// Chaque vue web de la fenêtre, dans l'ordre où elles se recouvrent (la dernière par-dessus) : son adresse, sa place en points
-    /// depuis le coin haut gauche du contenu, et si elle se voit (ni cachée, ni transparente toute, elle ou une vue qui la contient).
+    /// Each web view of the window, in stacking order (the last on top): its URL, its frame in points from the content's
+    /// top-left corner, and whether it is visible (neither hidden nor fully transparent, itself or a view that contains it).
     func places() -> [[String: Any]] {
         guard let contenu = fenetre.contentView else { return [] }
         let h = contenu.bounds.height
@@ -183,8 +183,8 @@ import WebKit
         return l
     }
 
-    /// Les places, une fois la mise en page posée : relevées jusqu'à ce que deux relevés de suite soient les mêmes. Une mise en
-    /// page qui se refait au tour suivant (SwiftUI) n'est donc pas lue à mi-chemin.
+    /// The placements, once layout is done: read until two readings in a row are the same. A layout that redoes itself on the
+    /// next pass (SwiftUI) is therefore not read halfway.
     func placesPosees(_ fini: @escaping ([[String: Any]]) -> Void, tours: Int = 0, avant: Data? = nil) {
         fenetre.contentView?.layoutSubtreeIfNeeded()
         let p = places(), d = Pont.json(p)
@@ -192,8 +192,8 @@ import WebKit
         DispatchQueue.main.async { MainActor.assumeIsolated { self.placesPosees(fini, tours: tours + 1, avant: d) } }
     }
 
-    /// La photo de la fenêtre cachée : chaque vue web qui se voit, rendue par WebKit, posée à sa place, dans l'ordre où elles se
-    /// recouvrent. Rien ne passe par l'écran : la barre de titre et ses feux n'y sont pas. Rend le chemin écrit, ou `nil`.
+    /// The capture of the hidden window: each visible web view, rendered by WebKit, placed in its frame, in stacking order.
+    /// Nothing goes through the screen: the title bar and its traffic lights are not in it. Returns the path written, or `nil`.
     func photographier(vers fichier: URL, _ fini: @escaping (String?) -> Void) {
         guard let contenu = fenetre.contentView else { return fini(nil) }
         let taille = contenu.bounds.size, h = taille.height
@@ -237,8 +237,8 @@ import WebKit
         }
     }
 
-    /// Une page photographiée avant d'être chargée sort blanche : on attend son document et ses polices. Pas d'image d'animation
-    /// à attendre : dans une fenêtre jamais montrée, requestAnimationFrame ne vient pas.
+    /// A page captured before it has loaded comes out white: wait for its document and its fonts. No animation frame to wait
+    /// for: in a window never shown, requestAnimationFrame never comes.
     static func dessinee(_ w: WKWebView, _ puis: @escaping () -> Void) {
         let encore = { DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { dessinee(w, puis) } }
         guard !w.isLoading else { return encore() }
@@ -247,7 +247,7 @@ import WebKit
         }
     }
 
-    /// Le plein écran vu par l'application : par la vraie fenêtre, ou par le banc, qui fait comme si elle y passait sans rien montrer.
+    /// Full screen as the app sees it: through the real window, or through the bench, which acts as if it went there without showing anything.
     func mettrePleinEcran(_ p: Bool) {
         pleinEcran = p
         pleinEcranChange(p)
@@ -257,7 +257,7 @@ import WebKit
     public func windowDidEnterFullScreen(_ n: Notification) { mettrePleinEcran(true) }
     public func windowDidExitFullScreen(_ n: Notification) { mettrePleinEcran(false) }
 
-    /// La place des trois feux dans l'interface, mesurée sur la vraie fenêtre : gauche, haut, droite, bas, depuis le coin haut gauche.
+    /// Where the three traffic lights are in the interface, measured on the real window: left, top, right, bottom, from the top-left corner.
     var feux: [Int] {
         let r = [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton].compactMap { fenetre.standardWindowButton($0) }
             .map { $0.convert($0.bounds, to: nil) }.reduce(NSRect.null) { $0.union($1) }

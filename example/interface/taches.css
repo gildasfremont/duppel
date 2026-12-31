@@ -1,0 +1,98 @@
+* { box-sizing: border-box; margin: 0; }
+:root { --ink: #1f2328; --muted: #646b75; --line: #e2e4e8; --blue: #2459c5; --red: #b3261e; --side-bg: #f1f2f5; --side: 200px; --detail: 270px; }
+html, body, #app { height: 100%; overflow: hidden; }
+body { font: 14px/1.4 system-ui, sans-serif; color: var(--ink); background: #fff; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 0; border-radius: 7px; padding: 6px 10px; background: #e9ebef; text-align: left; }
+button:hover:not(:disabled) { background: #dde0e6; }
+button:disabled { opacity: .4; }
+button.primary { background: var(--blue); color: #fff; }
+button.danger { background: var(--red); color: #fff; }
+button[aria-pressed=true], button[aria-checked=true][role=radio], button[aria-selected=true] { background: #cfdcf7; }
+input, select, textarea { border: 1px solid #c9cdd4; border-radius: 7px; padding: 6px 8px; background: #fff; width: 100%; }
+[hidden] { display: none !important; }
+
+/* Three columns: the lists, the center, the detail. */
+#app { position: relative; display: grid; grid-template: "side top top" 52px "side center detail" 1fr / var(--side) minmax(0, 1fr) auto; }
+/* In a window, the Mac's traffic lights take the top of the lists column. In full screen, the room is given back. */
+#side { grid-area: side; background: var(--side-bg); padding: 52px 10px 10px; display: flex; flex-direction: column; gap: 3px; overflow: auto; }
+.full #side { padding-top: 12px; }
+#side button { background: none; display: flex; justify-content: space-between; gap: 8px; }
+#side button:hover { background: #e4e6eb; }
+#side button[aria-pressed=true] { background: #d8dce5; }
+#side small, .task small, .field, .empty { color: var(--muted); }
+#side hr { border: 0; border-top: 1px solid #d9dce2; margin: 6px 4px; width: auto; flex: none; }
+#top { grid-area: top; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--line); min-width: 0; }
+#top h1 { font-size: 16px; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-left: 6px; }
+#top input { width: 180px; flex: none; }
+#center { grid-area: center; overflow: auto; padding: 12px 14px 84px; min-width: 0; }
+.task { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); padding: 5px 0; }
+.task > .open-task { flex: 1; min-width: 0; background: none; }
+.task small { display: block; }
+.task.done .open-task { text-decoration: line-through; color: var(--muted); }
+.task .check { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 1.5px solid #9aa1ac; background: none; padding: 0; text-align: center; line-height: 1; }
+.task.done .check { background: var(--blue); border-color: var(--blue); color: #fff; }
+.task.selected { background: #f2f6fe; }
+.late { color: var(--red) !important; }
+.empty { height: 100%; display: grid; place-content: center; justify-items: center; gap: 10px; }
+#detail { grid-area: detail; width: var(--detail); overflow: auto; border-left: 1px solid var(--line); padding: 14px; display: grid; gap: 12px; align-content: start; }
+#detail h2 { font-size: 16px; overflow-wrap: anywhere; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+/* The bar floats over the list, which scrolls underneath. */
+#bar { position: absolute; bottom: 16px; left: calc(var(--side) + 14px); display: flex; gap: 10px; align-items: center; background: #2b3038; color: #fff; border-radius: 11px; padding: 7px; box-shadow: 0 6px 20px #0003; max-width: calc(100% - var(--side) - 28px); }
+#bar button { color: var(--ink); white-space: nowrap; }
+#bar button.primary { color: #fff; }
+#bar span { padding-left: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); border-width: 1px 0 0 1px; }
+.month > * { border: 1px solid var(--line); border-width: 0 1px 1px 0; padding: 4px; min-height: 74px; }
+.month > .weekday { min-height: 0; color: var(--muted); }
+.month .outside-month { background: #fafafb; color: #a5abb4; }
+.month .today b { background: var(--blue); color: #fff; border-radius: 9px; padding: 0 6px; }
+.month button { display: block; width: 100%; font-size: 12px; padding: 2px 5px; margin-top: 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.month small { display: block; color: var(--muted); font-size: 11px; }
+
+/* A task in its own window: the top is left to the traffic lights. */
+.detached { overflow: auto; }
+#single { padding: 44px 18px 18px; display: grid; gap: 14px; justify-items: start; }
+.full #single { padding-top: 18px; }
+#single h1 { font-size: 17px; overflow-wrap: anywhere; }
+
+.overlay { position: fixed; inset: 0; background: #0005; display: grid; place-items: center; padding: 16px; }
+.dialog { background: #fff; border-radius: 13px; padding: 18px; width: 380px; max-width: 100%; max-height: 100%; overflow: auto; display: grid; gap: 12px; box-shadow: 0 16px 50px #0004; }
+.dialog h2 { font-size: 17px; }
+.dialog .row.end { justify-content: flex-end; }
+.field { display: grid; gap: 4px; }
+.error { color: var(--red); }
+.backdrop { position: fixed; inset: 0; }
+.menu { position: fixed; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 5px; box-shadow: 0 10px 30px #0003; width: 200px; display: grid; }
+.menu button { background: none; }
+.menu button:hover, .menu button[aria-expanded=true] { background: #e6edfb; }
+
+/* The gestures (gestes.js). A panel's edge can be grabbed over 8 pixels, and only shows a line when the pointer comes near. */
+.edge { position: absolute; top: 0; bottom: 0; width: 8px; cursor: col-resize; touch-action: none; }
+.edge::after { content: ""; position: absolute; inset: 0 3px; background: var(--blue); opacity: 0; transition: opacity .12s; }
+.edge:hover::after, .edge:focus-visible::after, .resizing .edge:active::after { opacity: .7; }
+.edge:focus { outline: 0; }
+#edge-side { left: calc(var(--side) - 4px); }
+#edge-detail { top: 52px; right: calc(var(--detail) - 5px); display: none; }
+.open > #edge-detail { display: block; }
+.resizing { cursor: col-resize; user-select: none; -webkit-user-select: none; }
+[data-task], .edge { user-select: none; -webkit-user-select: none; }
+.dragging, .dragging * { cursor: grabbing !important; }
+.dragged { opacity: .4; }
+.drag-image { position: fixed; left: 0; top: 0; z-index: 9; max-width: 260px; padding: 7px 12px; border-radius: 8px; background: #fff; box-shadow: 0 6px 20px #0004; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none; }
+#side button.drop-target, .month > .drop-target { background: #cfdcf7; box-shadow: inset 0 0 0 2px var(--blue); }
+
+/* Narrow: the lists shrink to their initial, and the detail takes the center's place. */
+@media (max-width: 800px) {
+  #app { grid-template-columns: 84px 1fr 0; }
+  #app.open { grid-template-columns: 84px 0 1fr; }
+  #app.open #center, #app.open #bar, #side button span { display: none; }
+  #side button { justify-content: center; }
+  #side button::before { content: attr(data-initial); }
+  #detail { width: auto; border: 0; }
+  .edge, .open > #edge-detail { display: none; }
+  #top input { width: 130px; }
+  #bar { left: 98px; max-width: calc(100% - 112px); }
+}
