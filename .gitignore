@@ -1,0 +1,9 @@
+.build/
+__pycache__/
+.venv/
+.DS_Store
+exemple/captures/
+target/
+exemple/tauri/dist/
+exemple/tauri/gen/
+node_modules/

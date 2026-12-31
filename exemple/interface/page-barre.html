@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Barre</title>
+<link rel="stylesheet" href="taches.css">
+<!-- Une page de la fenêtre que le Swift assemble (app-fenetre.json) : la barre du haut, seule dans sa vue web. -->
+<style>
+html #app { display: block; }
+html #haut { height: 100%; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="haut">
+    <button id="reculer" aria-label="Revenir">‹</button>
+    <button id="avancer" aria-label="Avancer">›</button>
+    <h1 id="titre"></h1>
+    <input id="chercher" type="search" placeholder="Rechercher" aria-label="Rechercher">
+  </header>
+</div>
+<script src="pont.js"></script>
+<script src="taches.js"></script>
+</body>
+</html>

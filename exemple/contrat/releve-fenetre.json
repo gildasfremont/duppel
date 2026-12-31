@@ -1,0 +1,7506 @@
+{
+ "aPart": {
+  "tâche à part": {
+   "feux": [
+    9,
+    6,
+    63,
+    22
+   ],
+   "taille": [
+    400,
+    440
+   ],
+   "tailleMin": [
+    300,
+    300
+   ]
+  }
+ },
+ "apres": [
+  {
+   "ecran": {
+    "liste": null,
+    "mois": "2030-05",
+    "vue": "calendrier"
+   },
+   "historique": {
+    "avance": false,
+    "retour": true
+   }
+  },
+  {
+   "ecran": {
+    "liste": "l3",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "historique": {
+    "avance": false,
+    "retour": true
+   },
+   "ouverte": null
+  },
+  {
+   "ecran": {
+    "liste": "l3",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "historique": {
+    "avance": false,
+    "retour": true
+   },
+   "recherche": {
+    "texte": ""
+   }
+  },
+  {},
+  {
+   "ecran": {
+    "liste": "l3",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "historique": {
+    "avance": false,
+    "retour": true
+   }
+  },
+  {},
+  {},
+  {
+   "ecran": {
+    "liste": null,
+    "mois": "2030-06",
+    "vue": "calendrier"
+   }
+  },
+  {},
+  {
+   "ecran": {
+    "liste": "l1",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "historique": {
+    "avance": true,
+    "retour": false
+   }
+  },
+  {
+   "ecran": {
+    "liste": "l1",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "historique": {
+    "avance": true,
+    "retour": false
+   }
+  },
+  {},
+  {
+   "ecran": {
+    "liste": null,
+    "mois": "2030-05",
+    "vue": "calendrier"
+   },
+   "historique": {
+    "avance": false,
+    "retour": true
+   }
+  },
+  {},
+  {
+   "recherche": {
+    "texte": "porte"
+   }
+  },
+  {
+   "recherche": {
+    "texte": ""
+   }
+  },
+  {
+   "ouverte": {
+    "id": "t5"
+   }
+  },
+  {},
+  {
+   "ouverte": null
+  },
+  {
+   "aPart": [
+    {
+     "id": "t1"
+    }
+   ]
+  },
+  {
+   "aPart": [
+    {
+     "id": "t1"
+    },
+    {
+     "id": "t2"
+    }
+   ]
+  },
+  {},
+  {},
+  {
+   "aPart": []
+  },
+  {},
+  {
+   "aPart": [],
+   "supprimee": {
+    "titre": "Changer l'ampoule du couloir"
+   },
+   "taches": [
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  {
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": "2030-05-14T09:00:00Z",
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  {
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  {},
+  {
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l2",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  {},
+  {
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "basse",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  {},
+  {
+   "modale": {
+    "genre": "tache",
+    "id": null
+   }
+  },
+  {
+   "modale": {
+    "genre": "tache",
+    "id": "t1"
+   }
+  },
+  {
+   "modale": {
+    "genre": "liste",
+    "id": null
+   }
+  },
+  {},
+  {
+   "modale": null
+  },
+  {
+   "modale": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    },
+    {
+     "echeance": "2030-05-16",
+     "faiteLe": null,
+     "id": "n1",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Acheter une ampoule"
+    }
+   ]
+  },
+  {},
+  {
+   "modale": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l3",
+     "note": "Avec les mèches.",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  {},
+  {
+   "ecran": {
+    "liste": "n1",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "historique": {
+    "avance": false,
+    "retour": true
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    },
+    {
+     "id": "n1",
+     "nom": "Cadeaux"
+    }
+   ],
+   "modale": null
+  },
+  {},
+  {
+   "confirmation": {
+    "id": "t1"
+   }
+  },
+  {},
+  {
+   "confirmation": null
+  },
+  {
+   "confirmation": null,
+   "modale": null,
+   "ouverte": null,
+   "supprimee": {
+    "titre": "Rendre la perceuse aux voisins"
+   },
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  {
+   "supprimee": {
+    "titre": "Trier la pile de courrier"
+   },
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  {},
+  {
+   "supprimee": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  {},
+  {
+   "supprimee": null
+  }
+ ],
+ "chemins": {
+  "calendrier": [
+   {
+    "action": "ecran.aller",
+    "args": {
+     "vue": "calendrier"
+    }
+   }
+  ],
+  "confirmation": [
+   {
+    "action": "tache.ouvrir",
+    "args": {
+     "id": "t2"
+    }
+   },
+   {
+    "action": "modale.ouvrir",
+    "args": {
+     "genre": "tache",
+     "id": "t2"
+    }
+   },
+   {
+    "action": "confirmation.ouvrir",
+    "args": {
+     "id": "t2"
+    }
+   }
+  ],
+  "creation": [
+   {
+    "action": "modale.ouvrir",
+    "args": {
+     "genre": "tache"
+    }
+   }
+  ],
+  "detail": [
+   {
+    "action": "tache.ouvrir",
+    "args": {
+     "id": "t1"
+    }
+   }
+  ],
+  "liste": [],
+  "modification": [
+   {
+    "action": "modale.ouvrir",
+    "args": {
+     "genre": "tache",
+     "id": "t1"
+    }
+   }
+  ],
+  "nouvelle liste": [
+   {
+    "action": "modale.ouvrir",
+    "args": {
+     "genre": "liste"
+    }
+   }
+  ],
+  "recherche": [
+   {
+    "action": "recherche.ecrire",
+    "args": {
+     "texte": "le"
+    }
+   }
+  ],
+  "retour": [
+   {
+    "action": "ecran.aller",
+    "args": {
+     "liste": "l2",
+     "vue": "liste"
+    }
+   },
+   {
+    "action": "ecran.aller",
+    "args": {
+     "vue": "calendrier"
+    }
+   },
+   {
+    "action": "historique.reculer",
+    "args": {}
+   }
+  ],
+  "supprimee": [
+   {
+    "action": "tache.supprimer",
+    "args": {
+     "id": "t3"
+    }
+   }
+  ],
+  "tâche à part": [
+   {
+    "action": "tache.ouvrirAPart",
+    "args": {
+     "id": "t1"
+    }
+   }
+  ],
+  "vide": [
+   {
+    "action": "ecran.aller",
+    "args": {
+     "liste": "l4",
+     "vue": "liste"
+    }
+   }
+  ]
+ },
+ "depart": "liste",
+ "fenetre": {
+  "feux": [
+   9,
+   6,
+   63,
+   22
+  ],
+  "tailleMin": [
+   620,
+   440
+  ]
+ },
+ "heure": "2030-05-14T09:00:00Z",
+ "lectures": {
+  "feries": [
+   {
+    "params": {
+     "annee": 2029
+    },
+    "valeur": {
+     "annee": 2029,
+     "jours": [
+      {
+       "date": "2029-01-01",
+       "nom": "Jour de l'an"
+      },
+      {
+       "date": "2029-05-01",
+       "nom": "Fête du Travail"
+      },
+      {
+       "date": "2029-12-25",
+       "nom": "Noël"
+      }
+     ]
+    }
+   },
+   {
+    "params": {
+     "annee": 2030
+    },
+    "valeur": {
+     "annee": 2030,
+     "jours": [
+      {
+       "date": "2030-01-01",
+       "nom": "Jour de l'an"
+      },
+      {
+       "date": "2030-05-01",
+       "nom": "Fête du Travail"
+      },
+      {
+       "date": "2030-12-25",
+       "nom": "Noël"
+      }
+     ]
+    }
+   },
+   {
+    "params": {
+     "annee": 2031
+    },
+    "valeur": {
+     "annee": 2031,
+     "jours": [
+      {
+       "date": "2031-01-01",
+       "nom": "Jour de l'an"
+      },
+      {
+       "date": "2031-05-01",
+       "nom": "Fête du Travail"
+      },
+      {
+       "date": "2031-12-25",
+       "nom": "Noël"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "lieux": {
+  "calendrier": {
+   "aPart": [],
+   "confirmation": null,
+   "ecran": {
+    "liste": null,
+    "mois": "2030-05",
+    "vue": "calendrier"
+   },
+   "fenetre": {
+    "pleinEcran": false
+   },
+   "historique": {
+    "avance": false,
+    "retour": true
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    }
+   ],
+   "modale": null,
+   "ouverte": null,
+   "recherche": {
+    "texte": ""
+   },
+   "semaine": {
+    "premierJour": 2
+   },
+   "supprimee": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  "confirmation": {
+   "aPart": [],
+   "confirmation": {
+    "id": "t2"
+   },
+   "ecran": {
+    "liste": "l1",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "fenetre": {
+    "pleinEcran": false
+   },
+   "historique": {
+    "avance": false,
+    "retour": false
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    }
+   ],
+   "modale": {
+    "genre": "tache",
+    "id": "t2"
+   },
+   "ouverte": {
+    "id": "t2"
+   },
+   "recherche": {
+    "texte": ""
+   },
+   "semaine": {
+    "premierJour": 2
+   },
+   "supprimee": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  "creation": {
+   "aPart": [],
+   "confirmation": null,
+   "ecran": {
+    "liste": "l1",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "fenetre": {
+    "pleinEcran": false
+   },
+   "historique": {
+    "avance": false,
+    "retour": false
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    }
+   ],
+   "modale": {
+    "genre": "tache",
+    "id": null
+   },
+   "ouverte": null,
+   "recherche": {
+    "texte": ""
+   },
+   "semaine": {
+    "premierJour": 2
+   },
+   "supprimee": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  "detail": {
+   "aPart": [],
+   "confirmation": null,
+   "ecran": {
+    "liste": "l1",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "fenetre": {
+    "pleinEcran": false
+   },
+   "historique": {
+    "avance": false,
+    "retour": false
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    }
+   ],
+   "modale": null,
+   "ouverte": {
+    "id": "t1"
+   },
+   "recherche": {
+    "texte": ""
+   },
+   "semaine": {
+    "premierJour": 2
+   },
+   "supprimee": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  "liste": {
+   "aPart": [],
+   "confirmation": null,
+   "ecran": {
+    "liste": "l1",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "fenetre": {
+    "pleinEcran": false
+   },
+   "historique": {
+    "avance": false,
+    "retour": false
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    }
+   ],
+   "modale": null,
+   "ouverte": null,
+   "recherche": {
+    "texte": ""
+   },
+   "semaine": {
+    "premierJour": 2
+   },
+   "supprimee": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  "modification": {
+   "aPart": [],
+   "confirmation": null,
+   "ecran": {
+    "liste": "l1",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "fenetre": {
+    "pleinEcran": false
+   },
+   "historique": {
+    "avance": false,
+    "retour": false
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    }
+   ],
+   "modale": {
+    "genre": "tache",
+    "id": "t1"
+   },
+   "ouverte": null,
+   "recherche": {
+    "texte": ""
+   },
+   "semaine": {
+    "premierJour": 2
+   },
+   "supprimee": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  "nouvelle liste": {
+   "aPart": [],
+   "confirmation": null,
+   "ecran": {
+    "liste": "l1",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "fenetre": {
+    "pleinEcran": false
+   },
+   "historique": {
+    "avance": false,
+    "retour": false
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    }
+   ],
+   "modale": {
+    "genre": "liste",
+    "id": null
+   },
+   "ouverte": null,
+   "recherche": {
+    "texte": ""
+   },
+   "semaine": {
+    "premierJour": 2
+   },
+   "supprimee": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  "recherche": {
+   "aPart": [],
+   "confirmation": null,
+   "ecran": {
+    "liste": "l1",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "fenetre": {
+    "pleinEcran": false
+   },
+   "historique": {
+    "avance": false,
+    "retour": false
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    }
+   ],
+   "modale": null,
+   "ouverte": null,
+   "recherche": {
+    "texte": "le"
+   },
+   "semaine": {
+    "premierJour": 2
+   },
+   "supprimee": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  "retour": {
+   "aPart": [],
+   "confirmation": null,
+   "ecran": {
+    "liste": "l2",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "fenetre": {
+    "pleinEcran": false
+   },
+   "historique": {
+    "avance": true,
+    "retour": true
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    }
+   ],
+   "modale": null,
+   "ouverte": null,
+   "recherche": {
+    "texte": ""
+   },
+   "semaine": {
+    "premierJour": 2
+   },
+   "supprimee": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  "supprimee": {
+   "aPart": [],
+   "confirmation": null,
+   "ecran": {
+    "liste": "l1",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "fenetre": {
+    "pleinEcran": false
+   },
+   "historique": {
+    "avance": false,
+    "retour": false
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    }
+   ],
+   "modale": null,
+   "ouverte": null,
+   "recherche": {
+    "texte": ""
+   },
+   "semaine": {
+    "premierJour": 2
+   },
+   "supprimee": {
+    "titre": "Purger les radiateurs"
+   },
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  "tâche à part": {
+   "aPart": [
+    {
+     "id": "t1"
+    }
+   ],
+   "confirmation": null,
+   "ecran": {
+    "liste": "l1",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "fenetre": {
+    "pleinEcran": false
+   },
+   "historique": {
+    "avance": false,
+    "retour": false
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    }
+   ],
+   "modale": null,
+   "ouverte": null,
+   "recherche": {
+    "texte": ""
+   },
+   "semaine": {
+    "premierJour": 2
+   },
+   "supprimee": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  },
+  "vide": {
+   "aPart": [],
+   "confirmation": null,
+   "ecran": {
+    "liste": "l4",
+    "mois": "2030-05",
+    "vue": "liste"
+   },
+   "fenetre": {
+    "pleinEcran": false
+   },
+   "historique": {
+    "avance": false,
+    "retour": true
+   },
+   "listes": [
+    {
+     "id": "l1",
+     "nom": "Maison"
+    },
+    {
+     "id": "l2",
+     "nom": "Courses"
+    },
+    {
+     "id": "l3",
+     "nom": "Vacances"
+    },
+    {
+     "id": "l4",
+     "nom": "Un jour peut-être"
+    }
+   ],
+   "modale": null,
+   "ouverte": null,
+   "recherche": {
+    "texte": ""
+   },
+   "semaine": {
+    "premierJour": 2
+   },
+   "supprimee": null,
+   "taches": [
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t1",
+     "liste": "l1",
+     "note": "Culot à vis, le grand modèle.",
+     "priorite": "haute",
+     "titre": "Changer l'ampoule du couloir"
+    },
+    {
+     "echeance": "2030-05-13",
+     "faiteLe": null,
+     "id": "t2",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Rendre la perceuse aux voisins"
+    },
+    {
+     "echeance": "2030-05-20",
+     "faiteLe": null,
+     "id": "t3",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Purger les radiateurs"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t4",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Trier la pile de courrier"
+    },
+    {
+     "echeance": "2030-05-15",
+     "faiteLe": null,
+     "id": "t5",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Réparer la poignée de la cave"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-12T10:00:00Z",
+     "id": "t6",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Laver les rideaux"
+    },
+    {
+     "echeance": "2030-05-17",
+     "faiteLe": null,
+     "id": "t7",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Descendre les cartons au local, puis demander au gardien quand passe le ramassage"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t8",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Détartrer la bouilloire"
+    },
+    {
+     "echeance": "2030-05-28",
+     "faiteLe": null,
+     "id": "t9",
+     "liste": "l1",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Remplacer le joint de l'évier"
+    },
+    {
+     "echeance": "2030-06-01",
+     "faiteLe": null,
+     "id": "t10",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Vérifier le détecteur de fumée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t11",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Recoudre le bouton du manteau"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t12",
+     "liste": "l1",
+     "note": "",
+     "priorite": "basse",
+     "titre": "Graisser la porte du garage"
+    },
+    {
+     "echeance": "2030-05-25",
+     "faiteLe": null,
+     "id": "t13",
+     "liste": "l1",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Poser l'étagère de l'entrée"
+    },
+    {
+     "echeance": null,
+     "faiteLe": null,
+     "id": "t14",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Farine"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t15",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Piles rondes"
+    },
+    {
+     "echeance": null,
+     "faiteLe": "2030-05-13T17:40:00Z",
+     "id": "t16",
+     "liste": "l2",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Savon"
+    },
+    {
+     "echeance": "2030-05-14",
+     "faiteLe": null,
+     "id": "t17",
+     "liste": "l3",
+     "note": "",
+     "priorite": "haute",
+     "titre": "Réserver le train"
+    },
+    {
+     "echeance": "2030-06-08",
+     "faiteLe": null,
+     "id": "t18",
+     "liste": "l3",
+     "note": "",
+     "priorite": "normale",
+     "titre": "Choisir le sentier du deuxième jour"
+    }
+   ]
+  }
+ },
+ "places": [
+  {
+   "lieu": "liste",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      700
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      880,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      880,
+      648
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1080,
+    700
+   ]
+  },
+  {
+   "lieu": "liste",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      440
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      548,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    620,
+    440
+   ]
+  },
+  {
+   "lieu": "liste",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      1000
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1500,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      1500,
+      948
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1700,
+    1000
+   ]
+  },
+  {
+   "lieu": "liste",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1312,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      44,
+      1312,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    1512,
+    945
+   ]
+  },
+  {
+   "lieu": "liste",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      684,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    756,
+    945
+   ]
+  },
+  {
+   "lieu": "detail",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      700
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      880,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      610,
+      648
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      810,
+      52,
+      270,
+      648
+     ],
+     "page": "detail",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1080,
+    700
+   ]
+  },
+  {
+   "lieu": "detail",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      440
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      548,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "centre",
+     "visible": false,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "detail",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    620,
+    440
+   ]
+  },
+  {
+   "lieu": "detail",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      1000
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1500,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      1230,
+      948
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      1430,
+      52,
+      270,
+      948
+     ],
+     "page": "detail",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1700,
+    1000
+   ]
+  },
+  {
+   "lieu": "detail",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1312,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      44,
+      1042,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      1242,
+      44,
+      270,
+      901
+     ],
+     "page": "detail",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    1512,
+    945
+   ]
+  },
+  {
+   "lieu": "detail",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      684,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "centre",
+     "visible": false,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "detail",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    756,
+    945
+   ]
+  },
+  {
+   "lieu": "vide",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      700
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      880,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      880,
+      648
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1080,
+    700
+   ]
+  },
+  {
+   "lieu": "vide",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      440
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      548,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    620,
+    440
+   ]
+  },
+  {
+   "lieu": "vide",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      1000
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1500,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      1500,
+      948
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1700,
+    1000
+   ]
+  },
+  {
+   "lieu": "vide",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1312,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      44,
+      1312,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    1512,
+    945
+   ]
+  },
+  {
+   "lieu": "vide",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      684,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    756,
+    945
+   ]
+  },
+  {
+   "lieu": "calendrier",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      700
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      880,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      880,
+      648
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1080,
+    700
+   ]
+  },
+  {
+   "lieu": "calendrier",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      440
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      548,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    620,
+    440
+   ]
+  },
+  {
+   "lieu": "calendrier",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      1000
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1500,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      1500,
+      948
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1700,
+    1000
+   ]
+  },
+  {
+   "lieu": "calendrier",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1312,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      44,
+      1312,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    1512,
+    945
+   ]
+  },
+  {
+   "lieu": "calendrier",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      684,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    756,
+    945
+   ]
+  },
+  {
+   "lieu": "retour",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      700
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      880,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      880,
+      648
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1080,
+    700
+   ]
+  },
+  {
+   "lieu": "retour",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      440
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      548,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    620,
+    440
+   ]
+  },
+  {
+   "lieu": "retour",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      1000
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1500,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      1500,
+      948
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1700,
+    1000
+   ]
+  },
+  {
+   "lieu": "retour",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1312,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      44,
+      1312,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    1512,
+    945
+   ]
+  },
+  {
+   "lieu": "retour",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      684,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    756,
+    945
+   ]
+  },
+  {
+   "lieu": "recherche",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      700
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      880,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      880,
+      648
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1080,
+    700
+   ]
+  },
+  {
+   "lieu": "recherche",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      440
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      548,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    620,
+    440
+   ]
+  },
+  {
+   "lieu": "recherche",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      1000
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1500,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      1500,
+      948
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1700,
+    1000
+   ]
+  },
+  {
+   "lieu": "recherche",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1312,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      44,
+      1312,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    1512,
+    945
+   ]
+  },
+  {
+   "lieu": "recherche",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      684,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    756,
+    945
+   ]
+  },
+  {
+   "lieu": "creation",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      700
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      880,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      880,
+      648
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      1080,
+      700
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1080,
+    700
+   ]
+  },
+  {
+   "lieu": "creation",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      440
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      548,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      620,
+      440
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    620,
+    440
+   ]
+  },
+  {
+   "lieu": "creation",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      1000
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1500,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      1500,
+      948
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      1700,
+      1000
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1700,
+    1000
+   ]
+  },
+  {
+   "lieu": "creation",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1312,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      44,
+      1312,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      1512,
+      945
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    1512,
+    945
+   ]
+  },
+  {
+   "lieu": "creation",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      684,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      756,
+      945
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    756,
+    945
+   ]
+  },
+  {
+   "lieu": "modification",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      700
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      880,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      880,
+      648
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      1080,
+      700
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1080,
+    700
+   ]
+  },
+  {
+   "lieu": "modification",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      440
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      548,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      620,
+      440
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    620,
+    440
+   ]
+  },
+  {
+   "lieu": "modification",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      1000
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1500,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      1500,
+      948
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      1700,
+      1000
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1700,
+    1000
+   ]
+  },
+  {
+   "lieu": "modification",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1312,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      44,
+      1312,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      1512,
+      945
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    1512,
+    945
+   ]
+  },
+  {
+   "lieu": "modification",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      684,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      756,
+      945
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    756,
+    945
+   ]
+  },
+  {
+   "lieu": "nouvelle liste",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      700
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      880,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      880,
+      648
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      1080,
+      700
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1080,
+    700
+   ]
+  },
+  {
+   "lieu": "nouvelle liste",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      440
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      548,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      620,
+      440
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    620,
+    440
+   ]
+  },
+  {
+   "lieu": "nouvelle liste",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      1000
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1500,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      1500,
+      948
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      1700,
+      1000
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1700,
+    1000
+   ]
+  },
+  {
+   "lieu": "nouvelle liste",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1312,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      44,
+      1312,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      1512,
+      945
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    1512,
+    945
+   ]
+  },
+  {
+   "lieu": "nouvelle liste",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      684,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      756,
+      945
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    756,
+    945
+   ]
+  },
+  {
+   "lieu": "confirmation",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      700
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      880,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      610,
+      648
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      810,
+      52,
+      270,
+      648
+     ],
+     "page": "detail",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      1080,
+      700
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1080,
+    700
+   ]
+  },
+  {
+   "lieu": "confirmation",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      440
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      548,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "centre",
+     "visible": false,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "detail",
+     "visible": true,
+     "z": 1
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      620,
+      440
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 2
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    620,
+    440
+   ]
+  },
+  {
+   "lieu": "confirmation",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      1000
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1500,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      1230,
+      948
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      1430,
+      52,
+      270,
+      948
+     ],
+     "page": "detail",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      1700,
+      1000
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1700,
+    1000
+   ]
+  },
+  {
+   "lieu": "confirmation",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1312,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      44,
+      1042,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      1242,
+      44,
+      270,
+      901
+     ],
+     "page": "detail",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      1512,
+      945
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 1
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    1512,
+    945
+   ]
+  },
+  {
+   "lieu": "confirmation",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      684,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "centre",
+     "visible": false,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "detail",
+     "visible": true,
+     "z": 1
+    },
+    {
+     "cadre": [
+      0,
+      0,
+      756,
+      945
+     ],
+     "page": "calques",
+     "visible": true,
+     "z": 2
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    756,
+    945
+   ]
+  },
+  {
+   "lieu": "supprimee",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      700
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      880,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      880,
+      648
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1080,
+    700
+   ]
+  },
+  {
+   "lieu": "supprimee",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      440
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      548,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    620,
+    440
+   ]
+  },
+  {
+   "lieu": "supprimee",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      1000
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1500,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      1500,
+      948
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1700,
+    1000
+   ]
+  },
+  {
+   "lieu": "supprimee",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1312,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      44,
+      1312,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    1512,
+    945
+   ]
+  },
+  {
+   "lieu": "supprimee",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      684,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    756,
+    945
+   ]
+  },
+  {
+   "lieu": "tâche à part",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      700
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      880,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      880,
+      648
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1080,
+    700
+   ]
+  },
+  {
+   "lieu": "tâche à part",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      440
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      548,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      52,
+      548,
+      388
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    620,
+    440
+   ]
+  },
+  {
+   "lieu": "tâche à part",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      1000
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1500,
+      52
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      52,
+      1500,
+      948
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": false,
+   "taille": [
+    1700,
+    1000
+   ]
+  },
+  {
+   "lieu": "tâche à part",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      200,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      0,
+      1312,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      200,
+      44,
+      1312,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    1512,
+    945
+   ]
+  },
+  {
+   "lieu": "tâche à part",
+   "pages": [
+    {
+     "cadre": [
+      0,
+      0,
+      72,
+      945
+     ],
+     "page": "listes",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      0,
+      684,
+      44
+     ],
+     "page": "barre",
+     "visible": true,
+     "z": 0
+    },
+    {
+     "cadre": [
+      72,
+      44,
+      684,
+      901
+     ],
+     "page": "centre",
+     "visible": true,
+     "z": 0
+    }
+   ],
+   "pleinEcran": true,
+   "taille": [
+    756,
+    945
+   ]
+  }
+ ]
+}

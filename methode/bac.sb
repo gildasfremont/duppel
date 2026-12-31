@@ -1,0 +1,20 @@
+(version 1)
+; L'app cachée, enfermée ("bac": true dans la fiche). Changer son dossier personnel (HOME) ne suffit pas à la tenir loin des
+; vraies données : macOS sert les contacts et l'agenda par des services, quel que soit ce dossier. PROJET : le dépôt de l'app.
+(allow default)
+; Les fichiers : du dossier personnel, le dépôt de l'app seul, en lecture. Elle n'écrit que dans les dossiers temporaires.
+(deny file-read* (subpath "/Users"))
+(allow file-read-metadata (literal "/Users"))
+(allow file-read* (subpath (param "PROJET")))
+(deny file-write* (require-not (require-any (subpath "/private/tmp") (subpath "/private/var/folders") (subpath "/dev"))))
+; Les services : contacts, agenda, photos, comptes, autorisations (donc micro et caméra), trousseau, presse-papiers, notifications.
+(deny mach-lookup (global-name-regex #"^com\.apple\.(contactsd|AddressBook|calaccessd|CalendarAgent|CalendarStore|iCal|photos|accountsd|tccd|SecurityServer|securityd|secd|pasteboard|usernoted|usernotifications|imagent|identityservicesd|suggestd)"))
+; Le micro, la caméra et la photothèque passent par leurs serveurs, qui demandent eux-mêmes l'autorisation : couper tccd ne
+; suffit pas, on coupe le serveur. Le son de l'app part avec le micro (même serveur audio). Sur macOS 27.2, applecamerad,
+; photolibraryd et mediaanalysisd n'existent pas (PhotoKit n'y lit pourtant rien sous ce profil) : gardés pour d'autres
+; versions.
+(deny mach-lookup (global-name-regex #"^com\.apple\.(audio\.|cmio|appleh13camerad|applecamerad|photolibraryd|photoanalysisd|mediaanalysisd)"))
+; Le dehors : ni réseau, ni autre app ouverte ou commandée.
+(deny network-outbound (remote ip))
+(deny lsopen)
+(deny appleevent-send)

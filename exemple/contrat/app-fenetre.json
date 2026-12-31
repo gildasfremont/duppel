@@ -1,0 +1,30 @@
+{
+  "lancer": ["../.build/debug/Taches", "--banc", "--donnees", "../donnees/taches.json", "--heure", "2030-05-14T09:00:00Z", "--interface", "../interface", "--fenetre-faite"],
+  "interface": "../interface",
+  "fenetreFaite": {
+    "titre": "Tâches",
+    "pages": {"listes": "cadre-cote.html", "barre": "page-barre.html", "centre": "page-centre.html", "detail": "page-detail.html", "calques": "page-calques.html"},
+    "selon": ["ouverte?", "modale?", "confirmation?"]
+  },
+  "contrat": "contrat.json",
+  "essais": "essais.json",
+  "aPart": {
+    "tâche à part": {"entree": "tache.html?id=$id", "objet": "aPart", "fermer": {"action": "tache.fermerAPart", "args": {"id": "$id"}}}
+  },
+  "releve": "releve-fenetre.json",
+  "regles": "regles.js",
+  "portee": {
+    "coeur": ["../Sources", "../Package.swift", "../../methode/pont"],
+    "sansEffet": ["../donnees"],
+    "dansLApp": "relance"
+  },
+  "calques": ["confirmation", "modale"],
+  "pleinEcran": {"objet": "fenetre", "champ": "pleinEcran"},
+  "formes": {
+    "fenêtre": {"taille": [1080, 700], "clics": {"liste": 3, "*": 1}},
+    "la plus petite": {"taille": "min", "clics": 1},
+    "grande": {"taille": [1700, 1000]},
+    "plein écran": {"taille": [1512, 945], "pleinEcran": true, "clics": 1},
+    "moitié d'écran": {"taille": [756, 945], "pleinEcran": true}
+  }
+}

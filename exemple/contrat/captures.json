@@ -1,0 +1,11 @@
+{
+  "fiche": "app.json",
+  "vers": "../captures",
+  "commun": {"taille": "fenêtre", "echelle": 2, "fenetre": {"rayon": 12}},
+  "captures": {
+    "accueil": {"dit": "Les tâches d'une liste", "lieu": "liste"},
+    "calendrier": {"dit": "Les tâches posées sur leur date", "lieu": "calendrier", "taille": [1400, 860]},
+    "deplacer": {"dit": "Une tâche qu'on change de liste", "lieu": "liste", "gestes": ["clic Autres actions : Changer l'ampoule du couloir", "survol Déplacer vers"]},
+    "supprimer": {"dit": "La confirmation, seule", "lieu": "confirmation", "autour": "[role=alertdialog]"}
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "regles": "externe-regles.js",
+  "contrat": {
+    "objets": {
+      "compte": {"vide": true, "champs": {"courriel": "texte"}, "_": "le compte de messagerie, vide tant qu'on n'est pas connecté"},
+      "envoi": {"vide": true, "champs": {"etat": "texte", "vers": "texte?", "part": "nombre", "erreur": "texte?"}, "_": "etat « saisie », « en cours », « envoyé » ou « échoué » ; part, de 0 à 100"},
+      "dictee": {"vide": true, "champs": {"secondes": "nombre"}, "_": "l'enregistrement en cours"}
+    },
+    "actions": {
+      "envoi.ouvrir": {"args": {}, "change": ["envoi"]},
+      "envoi.fermer": {"args": {}, "change": ["envoi"]},
+      "compte.connecter": {"args": {"courriel": "texte", "motDePasse": "texte"}, "change": ["compte"], "refus": ["refuse", "expire", "reseau"], "mac": "se connecte à la messagerie"},
+      "envoi.lancer": {"args": {"vers": "texte"}, "change": ["envoi"], "refus": ["adresse"], "mac": "envoie vraiment un courriel"},
+      "dictee.commencer": {"args": {}, "change": ["dictee"], "refus": ["micro"], "mac": "ouvre le micro"},
+      "dictee.arreter": {"args": {}, "change": ["dictee", "taches"], "refus": ["rien"]}
+    }
+  },
+  "depart": {"compte": null, "envoi": null, "dictee": null},
+  "actions": {
+    "compte.connecter": {
+      "imite": "la connexion à la messagerie",
+      "args": {"courriel": "camille@exemple.fr", "motDePasse": "tournesol"},
+      "issues": {
+        "connecté": "Le compte s'ouvre.",
+        "mot de passe refusé": "La messagerie refuse le mot de passe.",
+        "compte expiré": "Le compte existe, mais il est fermé.",
+        "pas de réseau": "La messagerie ne répond pas."
+      }
+    },
+    "envoi.lancer": {
+      "imite": "l'envoi d'une liste par courriel",
+      "avant": [{"action": "envoi.ouvrir"}],
+      "args": {"vers": "sacha@exemple.fr"},
+      "issues": {
+        "envoyé": "L'envoi avance, puis arrive.",
+        "adresse refusée": "Refusé tout de suite : l'adresse n'existe pas.",
+        "coupure en route": "L'envoi commence, puis la connexion tombe."
+      }
+    },
+    "dictee.commencer": {
+      "imite": "l'enregistrement au micro",
+      "issues": {
+        "enregistre": "Les secondes passent ; à l'arrêt, une tâche dictée s'ajoute.",
+        "micro refusé": "macOS n'autorise pas le micro."
+      }
+    }
+  },
+  "remplir": [
+    {"nom": "Compte normal", "champs": {"username": "camille@exemple.fr", "current-password": "tournesol", "destinataire": "sacha@exemple.fr"}},
+    {"nom": "Mot de passe oublié", "dit": "la connexion est refusée", "champs": {"username": "camille@exemple.fr", "current-password": "tournevis"}, "issues": {"compte.connecter": "mot de passe refusé"}},
+    {"nom": "Compte expiré", "dit": "la connexion est refusée", "champs": {"username": "ancien@exemple.fr", "current-password": "coquelicot"}, "issues": {"compte.connecter": "compte expiré"}},
+    {"nom": "Adresse très longue", "dit": "pour voir si elle tient", "champs": {"username": "marie-antoinette.de-la-villardiere@service-des-abonnements.exemple.fr", "current-password": "tournesol", "destinataire": "marie-antoinette.de-la-villardiere@service-des-abonnements.exemple.fr"}}
+  ]
+}

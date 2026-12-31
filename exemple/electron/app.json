@@ -1,0 +1,100 @@
+{
+  "lancer": [
+    "node_modules/.bin/electron",
+    ".",
+    "--banc",
+    "--donnees",
+    "../donnees/taches.json",
+    "--heure",
+    "2030-05-14T09:00:00Z"
+  ],
+  "electron": true,
+  "interface": "..",
+  "entree": "electron/interface/index.html",
+  "contrat": "../contrat/contrat.json",
+  "essais": "../contrat/essais.json",
+  "releve": "releve.json",
+  "regles": "../contrat/regles.js",
+  "portee": {
+    "coeur": [
+      "main.js",
+      "coeur.js",
+      "preload.js",
+      "package.json",
+      "package-lock.json",
+      "../../methode/pont-electron"
+    ],
+    "sansEffet": [
+      "../donnees"
+    ],
+    "dansLApp": "relance"
+  },
+  "calques": [
+    "confirmation",
+    "modale"
+  ],
+  "aPart": {
+    "tâche à part": {
+      "entree": "electron/interface/tache.html?id=$id",
+      "objet": "aPart",
+      "fermer": {
+        "action": "tache.fermerAPart",
+        "args": {
+          "id": "$id"
+        }
+      }
+    }
+  },
+  "voulues": {
+    "titres : corps 16px et 17px, 700, rgb(31, 35, 40)": "le titre d'une modale est un peu plus grand que celui de la page qu'elle couvre"
+  },
+  "parametres": {
+    "texte": {
+      "ordinaire": {},
+      "agrandi": {
+        "script": "../contrat/texte-agrandi.js"
+      }
+    }
+  },
+  "pleinEcran": {
+    "objet": "fenetre",
+    "champ": "pleinEcran"
+  },
+  "formes": {
+    "fenêtre": {
+      "taille": [
+        1080,
+        700
+      ],
+      "clics": {
+        "liste": 3,
+        "*": 1
+      }
+    },
+    "la plus petite": {
+      "taille": "min",
+      "clics": 1
+    },
+    "grande": {
+      "taille": [
+        1700,
+        1000
+      ]
+    },
+    "plein écran": {
+      "taille": [
+        1512,
+        945
+      ],
+      "pleinEcran": true,
+      "clics": 1
+    },
+    "moitié d'écran": {
+      "taille": [
+        756,
+        945
+      ],
+      "pleinEcran": true
+    }
+  }
+}

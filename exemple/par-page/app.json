@@ -1,0 +1,12 @@
+{
+  "lancer": ["../.build/debug/Taches", "--banc", "--donnees", "../donnees/taches.json", "--heure", "2030-05-14T09:00:00Z", "--interface", "../interface"],
+  "interface": "..",
+  "entree": "par-page/index.html",
+  "fauxMac": ["faux-mac.js"],
+  "pages": {"noms": "objet", "montree": "ecran.vue"},
+  "contrat": "../contrat/contrat.json",
+  "releve": "../contrat/releve.json",
+  "regles": "../contrat/regles.js",
+  "pleinEcran": {"objet": "fenetre", "champ": "pleinEcran"},
+  "formes": {"fenêtre": {"taille": [1080, 700], "clics": 1}, "la plus petite": {"taille": "min"}}
+}

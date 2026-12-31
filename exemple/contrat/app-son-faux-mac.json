@@ -1,0 +1,10 @@
+{
+  "interface": "../interface",
+  "entree": "index.html",
+  "releve": "releve.json",
+  "regles": "regles.js",
+  "fauxMac": ["../../methode/faux-mac.js"],
+  "parametres": {"langue": ["fr-FR", "en-US"]},
+  "pleinEcran": {"objet": "fenetre", "champ": "pleinEcran"},
+  "formes": {"fenêtre": {"taille": [1080, 700], "clics": 1}, "la plus petite": {"taille": "min"}}
+}

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Fenêtre d'essai</title>
+<meta name="claude:search" content="L'interface d'une application, seule, dans une page web, à essayer soi-même. Elle a deux états : en fenêtre, qu'on redimensionne par ses bords,  et en pleine taille, où elle prend toute la page, avec ou sans le volet des trois ronds.">
+<style>
+/* L'interface de l'app, et l'essai autour, qui se donne pour un essai : une barre, un fond uni, des poignées. Rien n'imite un
+   système. À la place des feux, trois ronds de couleur, qui ne font rien. */
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #3b3f47; }
+body { font: 13px/1.3 system-ui, sans-serif; color: #fff; user-select: none; -webkit-user-select: none; }
+#barre { position: absolute; inset: 0 0 auto; height: 44px; padding: 0 14px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; background: #17191d; }
+#barre p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c3c8d1; }
+#barre b { color: #fff; }
+/* La taille, près de la poignée, quand on la survole ou qu'on la tire. */
+#mesure { position: fixed; z-index: 7; padding: 3px 7px; border-radius: 6px; background: #17191d; color: #fff; font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; visibility: hidden; }
+.regle:not(.plein) #mesure { visibility: visible; }
+#etats { display: flex; padding: 2px; border-radius: 8px; background: #34383f; }
+#etats button { font: inherit; color: #d5d9e0; background: none; border: 0; border-radius: 6px; height: 28px; padding: 0 12px; cursor: pointer; white-space: nowrap; }
+#etats [aria-pressed=true] { background: #fff; color: #17191d; }
+#etats button:focus-visible { outline: 2px solid #7db0ff; outline-offset: 1px; }
+#fenetre { position: absolute; transform-origin: 0 0; background: #fff; border-radius: 12px; }
+#app { display: block; width: 100%; height: 100%; border: 0; border-radius: inherit; }
+.plein #fenetre { border-radius: 0; }
+#feux { position: absolute; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+#feux i { flex: none; width: 14px; height: 14px; border-radius: 50%; } #feux i:nth-child(1) { background: #e5534b; } #feux i:nth-child(2) { background: #e0a526; } #feux i:nth-child(3) { background: #3fa657; }
+.bord { position: absolute; touch-action: none; display: grid; place-items: center; }
+.bord::after { content: ""; background: #aeb4bf; border-radius: 2px; }
+.bord:hover::after, .tire::after { background: #7db0ff; }
+.x::after { width: 4px; height: 44px; } .y::after { width: 44px; height: 4px; } .xy::after { width: 10px; height: 10px; }
+.plein .bord { display: none; }
+/* En pleine taille, les trois ronds sont dans un volet, qui descend en haut de la fenêtre ou se range. L'interface lui laisse la place : il ne couvre rien. */
+#volet { position: absolute; inset: 0 0 auto; height: var(--volet); background: #e9eaee; border-bottom: 1px solid #0002; display: none; }
+.plein #fenetre { overflow: hidden; }
+.plein #volet { display: block; }
+.plein.volet #app { margin-top: var(--volet); height: calc(100% - var(--volet)); }
+.plein #volet, .plein #feux { transform: translateY(-150%); visibility: hidden; transition: transform .18s ease-out, visibility .18s; }
+.plein.volet #volet, .plein.volet #feux { transform: none; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .plein #volet, .plein #feux { transition: none; } }
+#droite { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+#ouvrir-volet { font: inherit; color: #d5d9e0; background: #34383f; border: 0; border-radius: 8px; height: 32px; padding: 0 12px; cursor: pointer; }
+#ouvrir-volet[aria-pressed=true] { background: #fff; color: #17191d; }
+#ouvrir-volet:focus-visible { outline: 2px solid #7db0ff; outline-offset: 1px; }
+body:not(.plein) #ouvrir-volet { display: none; }
+/* Une fenêtre que l'app ouvre en plus de la principale : au-dessus d'elle, une barre de la page d'essai, pour la déplacer et la fermer. */
+.a-part { position: absolute; z-index: 5; border-radius: 12px; background: #fff; box-shadow: 0 12px 40px #0008; }
+.a-part iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: inherit; }
+.a-part .poignee { position: absolute; inset: -32px 0 auto; height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 10px; border-radius: 8px; background: #17191d; cursor: move; touch-action: none; }
+.a-part .poignee span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.a-part .poignee button { flex: none; font: inherit; color: #d5d9e0; background: #34383f; border: 0; border-radius: 6px; height: 22px; padding: 0 8px; cursor: pointer; }
+.a-part .poignee button:focus-visible { outline: 2px solid #7db0ff; }
+.a-part .ronds { position: absolute; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.ronds i { width: 14px; height: 14px; border-radius: 50%; background: #e5534b; } .ronds i:nth-child(2) { background: #e0a526; } .ronds i:nth-child(3) { background: #3fa657; }
+.a-part .coin { position: absolute; right: -6px; bottom: -6px; width: 18px; height: 18px; border-radius: 5px; background: #aeb4bf; cursor: nwse-resize; touch-action: none; }
+/* Le bandeau des simulations : ce qui vient d'être simulé, de quoi remplir l'écran, et le choix de la prochaine réaction. */
+#bandeau { position: absolute; inset: 44px 0 auto; height: 40px; padding: 0 14px; display: flex; gap: 12px; align-items: center; background: #ffe9b0; color: #2b2410; }
+#bandeau[hidden], #choix[hidden], #remplir[hidden] { display: none; }
+#dit { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#bandeau button, #bandeau select, #choix select { font: inherit; color: #2b2410; background: #fff; border: 1px solid #b99a45; border-radius: 7px; height: 28px; padding: 0 8px; cursor: pointer; max-width: 100%; }
+#bandeau :focus-visible, #choix :focus-visible { outline: 2px solid #1d5fd1; outline-offset: 1px; }
+#remplir { flex: none; display: flex; gap: 6px; align-items: center; }
+#ouvrir-choix { flex: none; }
+#choix { position: absolute; z-index: 8; top: 88px; right: 14px; width: 400px; max-width: calc(100% - 28px); max-height: calc(100% - 102px); overflow: auto; padding: 14px; display: grid; gap: 14px; background: #fff8e4; color: #2b2410; border-radius: 10px; box-shadow: 0 10px 34px #0007; }
+#choix label { display: grid; gap: 4px; }
+#choix small { color: #6a5a2b; }
+/* Ce qui attend une recompilation : la liste, et le go. */
+#ouvrir-attente { flex: none; font: inherit; font-weight: 600; color: #17191d; background: #ffd66b; border: 0; border-radius: 8px; height: 32px; padding: 0 12px; cursor: pointer; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#ouvrir-attente.go { color: #d5d9e0; background: #34383f; }
+#ouvrir-attente[hidden], #attente[hidden], #attente [hidden], #attente small:empty { display: none; }
+#attente { position: absolute; z-index: 10; top: 50px; right: 14px; width: 380px; max-width: calc(100% - 28px); max-height: calc(100% - 64px); overflow: auto; padding: 16px; display: grid; gap: 14px; background: #fff; color: #17191d; border-radius: 10px; box-shadow: 0 10px 34px #0007; user-select: text; -webkit-user-select: text; }
+#attente h2 { font-size: 15px; }
+#attente ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+#attente li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; overflow-wrap: anywhere; }
+#attente li small { grid-column: 1; }
+#attente svg { width: 20px; height: 18px; color: #5c636e; }
+#attente small { display: block; margin-top: 2px; font-size: 12px; color: #5c636e; }
+#attente textarea { width: 100%; font: inherit; color: inherit; border: 1px solid #aeb4bf; border-radius: 7px; padding: 8px; resize: none; }
+#donner-go { font: inherit; font-weight: 600; color: #fff; background: #1d5fd1; border: 0; border-radius: 8px; height: 36px; cursor: pointer; }
+#attente :focus-visible, #ouvrir-attente:focus-visible { outline: 2px solid #7db0ff; outline-offset: 2px; }
+#voile { position: fixed; inset: 0; z-index: 9; }
+@media (max-width: 620px) { #barre { grid-template-columns: auto 1fr auto; } #etats { justify-self: start; } #barre { padding: 0 8px; gap: 8px; } #barre #etats button, #barre #droite button { padding: 0 8px; } #droite { gap: 8px; } #barre p span { display: none; } }
+</style>
+</head>
+<body>
+<div id="barre">
+  <p><b>Essai</b><span> · données fictives</span></p>
+  <div id="etats" role="group" aria-label="Taille"><button id="en-fenetre">En fenêtre</button><button id="en-plein">Pleine taille</button></div>
+  <div id="droite"><button id="ouvrir-volet" title="Montrer ou cacher le volet des trois ronds">Volet</button><button id="ouvrir-attente" aria-expanded="false" aria-controls="attente" hidden></button></div>
+</div>
+<div id="bandeau" hidden>
+  <p id="dit" role="status"></p>
+  <label id="remplir" hidden>Remplir avec <select id="jeu"></select></label>
+  <button id="ouvrir-choix" aria-expanded="false" aria-controls="choix">Choisir le résultat</button>
+</div>
+<div id="fenetre">
+  <iframe id="app" title="L'application"></iframe>
+  <div id="volet" aria-hidden="true"></div>
+  <div id="feux" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
+<div id="mesure"></div>
+<div id="attente" role="group" aria-label="Mise à jour" hidden>
+  <h2>Modifications en attente</h2>
+  <ul id="liste-attente"></ul>
+  <small id="duree-attente"></small>
+  <button id="donner-go">Mettre à jour</button>
+  <p id="dit-attente" role="status" hidden></p>
+  <textarea id="phrase-go" rows="4" readonly aria-label="Message à coller dans la conversation" hidden></textarea>
+</div>
+<div id="choix" role="group" aria-label="Résultats simulés" hidden></div>
+<script>
+{
+  const $ = (id) => document.getElementById(id), MARGE = 26;
+  let BARRE = 44;
+  const fen = $("fenetre"), app = $("app");
+  // Le faux Mac vit dans le cadre de l'app. D'ici, on le retrouve sous le même nom.
+  Object.defineProperty(window, "FAUX_MAC", { get: () => app.contentWindow.FAUX_MAC });
+  // Une fenêtre que le Swift assemble : la place de ses pages, et si un relevé la donne (assemblee.js).
+  Object.defineProperty(window, "PLACES", { get: () => app.contentWindow.PLACES });
+  let m, lieu, voulue, taille = [0, 0], plein = false, volet = false, hauteur = 0, echelle = 1;
+
+  /// En fenêtre, la taille voulue, jamais sous la plus petite que permet l'app ni plus grande que la page. En pleine taille, la page.
+  function poser() {
+    const page = [innerWidth, innerHeight - BARRE], place = page.map((v) => v - 2 * MARGE), bas = m.tailleMin;
+    taille = plein ? page.map((v, k) => Math.max(v, bas[k])) : voulue.map((v, k) => Math.round(Math.max(bas[k], Math.min(v, place[k]))));
+    // Une page plus petite que la plus petite fenêtre (un téléphone) : tout se voit, en réduction.
+    echelle = Math.min(1, ...(plein ? page : place).map((v, k) => v / taille[k]));
+    const [x, y] = plein ? [0, 0] : place.map((v, k) => MARGE + Math.max(0, (v - taille[k] * echelle) / 2));
+    Object.assign(fen.style, { left: x + "px", top: BARRE + y + "px", width: taille[0] + "px", height: taille[1] + "px", transform: echelle < 1 ? `scale(${echelle})` : "" });
+    $("en-fenetre").setAttribute("aria-pressed", !plein); $("en-plein").setAttribute("aria-pressed", plein);
+    $("mesure").textContent = taille.join(" × ");
+    if (tenue) placerMesure();
+  }
+  /// Le cartouche se met où il y a de la place : au-dessus des poignées de côté, à côté de celles du bas ; jamais hors de la page.
+  let tenue = null;
+  function placerMesure() {
+    const p = tenue.getBoundingClientRect(), c = $("mesure"), [l, h] = [c.offsetWidth, c.offsetHeight], [cx, cy] = [p.left + p.width / 2, p.top + p.height / 2];
+    const [x, y] = tenue.classList.contains("x") ? [cx - l / 2, cy - 30 - h] : tenue.classList.contains("y") ? [cx + 30, cy - h / 2] : [p.left - l - 4, cy - h / 2];
+    Object.assign(c.style, { left: Math.max(4, Math.min(x, innerWidth - l - 4)) + "px", top: Math.max(BARRE + 4, Math.min(y, innerHeight - h - 2)) + "px" });
+  }
+  function tenir(b) { if (b) { tenue = b; placerMesure(); } else tenue = null; document.body.classList.toggle("regle", !!b); }
+  /// La taille est celle de l'interface : le volet descendu lui prend sa hauteur.
+  const etat = () => { const v = plein && volet; return { lieu, pleineTaille: plein, volet: v, taille: [taille[0], taille[1] - (v ? hauteur : 0)] }; };
+  function pleineTaille(oui) {
+    if (oui === plein) return;
+    plein = oui;
+    document.body.classList.toggle("plein", oui);
+    poser();
+    if (m.pleinEcran) FAUX_MAC.poser(m.pleinEcran.objet, m.pleinEcran.champ, oui);
+  }
+  function ouvrirVolet(oui) {
+    volet = oui;
+    document.body.classList.toggle("volet", oui);
+    $("ouvrir-volet").setAttribute("aria-pressed", oui);
+    if (m) poser();
+  }
+  function aller(l) {
+    lieu = l; plein = false;
+    document.body.classList.remove("plein");
+    poser();
+    app.src = m.page + "?lieu=" + encodeURIComponent(l);
+  }
+  $("en-plein").onclick = () => pleineTaille(true);
+  $("en-fenetre").onclick = () => pleineTaille(false);
+  $("ouvrir-volet").onclick = () => ouvrirVolet(!volet);
+  ouvrirVolet(false);
+
+  // Quatre poignées, hors de l'app : droite, gauche, bas, et le coin. La fenêtre reste au milieu : ce qu'on tire d'un côté se
+  // rend de l'autre.
+  for (const [sx, sy, style] of [[1, 0, "top:0;bottom:0;right:-20px;width:20px"], [-1, 0, "top:0;bottom:0;left:-20px;width:20px"], [0, 1, "left:0;right:0;bottom:-20px;height:20px"], [1, 1, "right:-20px;bottom:-20px;width:20px;height:20px"]]) {
+    const b = document.createElement("div"), curseur = sx && sy ? "nwse" : sx ? "ew" : "ns";
+    b.className = "bord " + (sx && sy ? "xy" : sx ? "x" : "y");
+    b.style.cssText = style + `;cursor:${curseur}-resize`;
+    b.onpointerenter = () => tenir(b);
+    b.onpointerleave = () => b.classList.contains("tire") || tenir(null);
+    b.onpointerdown = (e) => {
+      e.preventDefault();
+      b.setPointerCapture(e.pointerId);
+      const [x, y] = [e.clientX, e.clientY], [l, h] = taille, v = document.createElement("div");
+      // Un voile : sans lui, le cadre de l'app prendrait la souris.
+      v.id = "voile"; v.style.cursor = curseur + "-resize"; document.body.append(v); b.classList.add("tire"); tenir(b);
+      b.onpointermove = (f) => { voulue = [l + 2 * sx * (f.clientX - x) / echelle, h + 2 * sy * (f.clientY - y) / echelle]; poser(); voulue = [...taille]; };
+      b.onlostpointercapture = () => { v.remove(); b.classList.remove("tire"); b.onpointermove = null; b.matches(":hover") || tenir(null); };
+    };
+    fen.append(b);
+  }
+
+  // --- Les fenêtres à part. Un objet de l'app dit lesquelles sont ouvertes : elles s'ouvrent et se ferment ici d'après lui, comme
+  // dans la vraie app, et parlent au même faux Mac que la principale. Ce qu'on fait dans l'une se voit donc dans l'autre.
+  window.PRINCIPALE = () => app.contentWindow;
+  const aPart = new Map();
+  let dessus = 5, rang = 0;
+  // « $id » : le champ id de la fenêtre.
+  const rempli = (v, x) => typeof v === "string" && v[0] === "$" ? v.slice(1).split(".").reduce((o, c) => o?.[c], x) : v;
+  function ouvrirAPart(g, x) {
+    const d = document.createElement("div"), f = document.createElement("iframe"), [page, q = ""] = g.page.split("?"), n = rang++ % 5;
+    const adresse = page + "?" + new URLSearchParams([...new URLSearchParams(q)].map(([k, v]) => [k, rempli(v, x)]));
+    let [l, h] = g.taille;
+    d.className = "a-part"; f.title = "Fenêtre à part";
+    d.innerHTML = '<div class="poignee"><span></span><button type="button">Fermer</button></div><div class="ronds" aria-hidden="true"><i></i><i></i><i></i></div><div class="coin"></div>';
+    const [barre, ronds, coin] = [d.children[0], d.children[1], d.children[2]], [x0, y0, x1, y1] = g.feux;
+    Object.assign(ronds.style, { left: x0 + "px", top: y0 + "px", width: x1 - x0 + "px", height: y1 - y0 + "px" });
+    const mettre = (gx, gy) => Object.assign(d.style, { left: Math.max(60 - l, Math.min(gx, innerWidth - 60)) + "px", top: Math.max(BARRE + 34, Math.min(gy, innerHeight - 20)) + "px", width: l + "px", height: h + "px" });
+    mettre(innerWidth - l - 40 - 28 * n, BARRE + 60 + 28 * n);
+    const devant = () => { d.style.zIndex = Math.min(++dessus, 7); if (dessus > 7) { dessus = 6; for (const y of aPart.values()) if (y.d !== d) y.d.style.zIndex = 5; } };
+    const tirer = (b, faire) => { b.onpointerdown = (e) => {
+      if (e.target.closest("button")) return;
+      e.preventDefault(); devant(); b.setPointerCapture(e.pointerId);
+      const [ex, ey, dx, dy, dl, dh] = [e.clientX, e.clientY, d.offsetLeft, d.offsetTop, l, h];
+      b.onpointermove = (m) => faire(m.clientX - ex, m.clientY - ey, dx, dy, dl, dh);
+      b.onlostpointercapture = () => { b.onpointermove = null; };
+    }; };
+    tirer(barre, (a, b, dx, dy) => mettre(dx + a, dy + b));
+    tirer(coin, (a, b, dx, dy, dl, dh) => { l = Math.max(g.tailleMin[0], dl + a); h = Math.max(g.tailleMin[1], dh + b); mettre(dx, dy); });
+    barre.lastChild.hidden = !g.fermer;
+    barre.lastChild.onclick = () => FAUX_MAC.demander(g.fermer.action, Object.fromEntries(Object.entries(g.fermer.args || {}).map(([k, v]) => [k, rempli(v, x)])));
+    d.insertBefore(f, ronds); f.src = adresse; document.body.append(d); devant();
+    return { d, f, nom: () => { barre.firstChild.textContent = f.contentDocument?.title || ""; } };
+  }
+  function accorderAPart() {
+    const monde = app.contentDocument?.readyState === "complete" && app.contentWindow.FAUX_MAC?.monde;
+    if (!monde) return;
+    // « page/objet » : la liste est rangée sous une page, comme le monde d'un faux Mac par page ; sinon, à plat.
+    const dans = (o) => monde[o] ?? o.split("/").reduce((v, c) => v?.[c], monde) ?? monde[o.split("/").pop()];
+    const voulues = new Map(m.aPart.flatMap((g) => (dans(g.objet) || []).map((x) => [g.objet + JSON.stringify(x), [g, x]])));
+    for (const [k, y] of aPart) if (!voulues.has(k)) { y.d.remove(); aPart.delete(k); }
+    for (const [k, [g, x]] of voulues) { if (!aPart.has(k)) aPart.set(k, ouvrirAPart(g, x)); aPart.get(k).nom(); }
+  }
+  /// Un faux Mac neuf ne connaît pas les pages d'avant : les fenêtres se rouvrent d'après lui.
+  const fermerAPart = () => { for (const y of aPart.values()) y.d.remove(); aPart.clear(); };
+
+  // --- Les simulations. Les choix vivent ici : ils tiennent quand on repart d'un autre lieu, où le faux Mac est neuf.
+  const choisies = {};
+  let S = { actions: {}, remplir: [] }, jeu = null, seul = true, vus = 0, sans = 0, faites = 0, coupee = null, connus = new WeakSet();
+  const titre = (a) => S.actions[a].imite, issueDe = (a) => choisies[a] || Object.keys(S.actions[a].issues)[0];
+  function issue(a, nom) {
+    if (!S.actions[a]?.issues[nom]) throw new Error(`pas une issue de ${a} : ${nom}`);
+    choisies[a] = nom;
+    FAUX_MAC.choisir(a, nom);
+    for (const s of $("choix").querySelectorAll("select")) if (s.name === a) s.value = nom;
+  }
+  /// Les champs qui se voient, dans l'app et ses pages emboîtées, avec la valeur que leur donne un jeu. Un champ se reconnaît à
+  /// son `autocomplete` (username, current-password, cc-number…), à son `name` ou à son `id`.
+  function champs(d, j) {
+    if (!d) return [];
+    const ici = [...d.querySelectorAll("input, textarea, select")].flatMap((e) => {
+      const cle = [...e.autocomplete.split(" "), e.name, e.id].find((c) => c && c in j.champs);
+      return cle && !e.disabled && !e.closest("[inert]") && e.getClientRects().length ? [[e, j.champs[cle]]] : [];
+    });
+    return [...ici, ...[...d.querySelectorAll("iframe")].flatMap((f) => { try { return champs(f.contentDocument, j); } catch (x) { return []; } })];
+  }
+  /// Comme une frappe, pour qu'une interface qui surveille ses champs (React, par exemple) la voie.
+  function ecrire(e, v) {
+    const w = e.ownerDocument.defaultView, genre = { INPUT: "HTMLInputElement", TEXTAREA: "HTMLTextAreaElement", SELECT: "HTMLSelectElement" }[e.tagName];
+    if (/^(checkbox|radio)$/.test(e.type)) { if (e.checked !== !!v) e.click(); return; }
+    Object.getOwnPropertyDescriptor(w[genre].prototype, "value").set.call(e, v);
+    for (const n of ["input", "change"]) e.dispatchEvent(new w.Event(n, { bubbles: true }));
+  }
+  /// Remplir avec un jeu, et prendre les issues qui vont avec ; celles que d'autres jeux changent reviennent à la première.
+  function remplir(nom) {
+    const j = S.remplir.find((x) => x.nom === nom);
+    if (!j) throw new Error("pas un jeu : " + nom);
+    jeu = j; $("jeu").value = nom;
+    for (const a of new Set(S.remplir.flatMap((x) => Object.keys(x.issues || {})))) issue(a, j.issues?.[a] || Object.keys(S.actions[a].issues)[0]);
+    const l = champs(app.contentDocument, j);
+    for (const [e, v] of l) { connus.add(e); ecrire(e, v); }
+    return l.length;
+  }
+  /// Un champ vide qui apparaît se remplit une fois ; ce qu'on y met ensuite, ou qu'on en retire, reste.
+  function veiller() {
+    const f = app.contentWindow?.FAUX_MAC;
+    if (!f) return;
+    if (jeu) {
+      const l = champs(app.contentDocument, jeu);
+      $("remplir").hidden = !l.length;
+      if (seul) for (const [e, v] of l) if (!connus.has(e)) { connus.add(e); if (!e.value) ecrire(e, v); }
+    }
+    if (f.simules.length > vus) {
+      const x = f.simules[f.simules.length - 1];
+      $("dit").textContent = `Simulé : ${titre(x.action)}, « ${x.issue} »`;
+    }
+    vus = f.simules.length;
+    if (f.faites.length > faites) $("dit").textContent = `Fait pour de vrai : ${titre(f.faites.at(-1))}`;
+    faites = f.faites.length;
+    // La liaison avec la vraie app, dite quand elle change d'état ; le détail au survol.
+    if (m.relie && coupee !== !f.vrai) {
+      coupee = !f.vrai;
+      $("dit").textContent = coupee ? "L'app ne répond pas. Recharge la page pour réessayer." : "Reliée à l'app";
+      $("dit").title = coupee ? f.coupure : f.absents.length ? `Simulé : ${f.absents.join(", ")}` : "";
+    }
+    for (const a of f.sansRegle.slice(sans)) $("dit").textContent = `Indisponible dans l'essai : ${m.mac[a] || a}`;
+    sans = f.sansRegle.length;
+  }
+  function preparer() {
+    S = m.simulations;
+    if (!Object.keys(S.actions).length && !S.remplir.length && !m.relie) return;
+    BARRE = 84; $("bandeau").hidden = false;
+    $("dit").textContent = "Simulation : rien n'est envoyé.";
+    const option = (v, dit) => Object.assign(document.createElement("option"), { value: v, textContent: dit });
+    $("jeu").append(...S.remplir.map((j) => option(j.nom, j.nom)));
+    jeu = S.remplir[0] || null;
+    $("ouvrir-choix").hidden = !Object.keys(S.actions).length;
+    for (const [a, s] of Object.entries(S.actions)) {
+      const l = document.createElement("label"), c = Object.assign(document.createElement("select"), { name: a }), p = document.createElement("small");
+      c.append(...Object.keys(s.issues).map((n) => option(n, n)));
+      const dire = () => { p.textContent = s.issues[c.value]; };
+      c.onchange = () => { issue(a, c.value); dire(); };
+      l.append(titre(a)[0].toUpperCase() + titre(a).slice(1), c, p); dire();
+      $("choix").append(l);
+    }
+    $("jeu").onchange = () => remplir($("jeu").value);
+    const ouvrir = (oui) => { $("choix").hidden = !oui; $("ouvrir-choix").setAttribute("aria-expanded", oui); if (oui) for (const c of $("choix").querySelectorAll("select")) { c.value = issueDe(c.name); c.nextSibling.textContent = S.actions[c.name].issues[c.value]; } };
+    $("ouvrir-choix").onclick = () => ouvrir($("choix").hidden);
+    addEventListener("keydown", (e) => { if (e.key === "Escape") ouvrir(false); });
+    // Un clic dans l'app la rend active : le panneau se range.
+    addEventListener("blur", () => setTimeout(() => document.activeElement === app && ouvrir(false)));
+    // Dix regards par seconde : rien dans l'app n'annonce qu'un champ apparaît, et elle peut être faite de plusieurs pages.
+    setInterval(veiller, 100);
+  }
+
+  // --- Les modifications pas encore dans l'app. Servie sur ce poste, la page enregistre le go, et la session le lit. Ouverte par un lien,
+  // elle n'a personne à qui l'envoyer : elle donne la phrase à coller dans la conversation.
+  const REGARD = 2000;
+  const MAC = '<svg role="img" aria-label="Sur le Mac" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><title>Sur le Mac</title><rect x="3.5" y="3" width="13" height="9" rx="1.5"/><path d="M1 15h18"/></svg>';
+  let A = { attente: [], direct: false }, lu = "";
+  const sansGo = () => A.attente.filter((x) => !x.go), heure = (t) => new Date(t).toLocaleString("fr", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  async function lireAttente() {
+    const r = await fetch("attente.json", { cache: "no-store" });
+    if (!r.ok) return;
+    const n = await r.json(), cle = JSON.stringify(n.attente);
+    if (cle === lu) return;
+    lu = cle; A = n;
+    const reste = sansGo().length, b = $("ouvrir-attente");
+    b.hidden = !A.attente.length;
+    b.classList.toggle("go", !reste);
+    b.textContent = reste ? `Mise à jour · ${reste}` : "Mise à jour";
+    if (b.hidden) ouvrirAttente(false);
+    $("liste-attente").replaceChildren(...A.attente.map((x) => {
+      const l = document.createElement("li"), p = document.createElement("small");
+      p.textContent = x.go ? (reste ? "Demandée" : "") : x.ecrit ? "" : "En préparation";
+      l.append(x.dit);
+      // Seule l'exception se montre : ce qui passe par le Mac.
+      if (!x.sansMac) l.insertAdjacentHTML("beforeend", MAC);
+      if (p.textContent) l.append(p);
+      return l;
+    }));
+    $("duree-attente").textContent = [A.duree && A.attente.some((x) => !x.go && !x.sansMac) && `Environ ${A.duree.secondes} s`, !A.direct && `Liste du ${heure(A.lue)}`].filter(Boolean).join(" · ");
+    $("donner-go").hidden = !reste;
+    $("phrase-go").hidden = true;
+    $("dit-attente").hidden = !!reste;
+    $("dit-attente").textContent = "Mise à jour demandée.";
+  }
+  function ouvrirAttente(oui) { $("attente").hidden = !oui; $("ouvrir-attente").setAttribute("aria-expanded", oui); }
+  $("ouvrir-attente").onclick = () => ouvrirAttente($("attente").hidden);
+  $("donner-go").onclick = async () => {
+    // Le go ne porte que sur les modifications affichées : une autre a pu s'inscrire depuis.
+    const l = sansGo(), dire = (t) => { $("dit-attente").textContent = t; $("dit-attente").hidden = false; };
+    if (A.direct) {
+      const r = await fetch("go", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reperes: l.map((x) => x.id) }) }).catch(() => null);
+      return r?.ok ? lireAttente() : dire("La demande n'est pas partie. Réessaie.");
+    }
+    const t = $("phrase-go");
+    t.value = "Mets à jour l'app :\n" + l.map((x) => `- ${x.dit}`).join("\n");
+    t.hidden = false; t.select();
+    let copie = false;
+    try { copie = document.execCommand("copy"); } catch (x) { /* le texte reste sélectionné */ }
+    dire(copie ? "Copié. Colle ce message dans la conversation." : "Copie ce message dans la conversation.");
+  };
+  addEventListener("keydown", (e) => { if (e.key === "Escape") ouvrirAttente(false); });
+  addEventListener("blur", () => setTimeout(() => document.activeElement === app && ouvrirAttente(false)));
+  const regarder = () => lireAttente().catch(() => {}).finally(() => { if (A.direct || m?.vif || !lu) setTimeout(regarder, REGARD); });
+  regarder();
+
+  // --- En direct : un fichier de l'interface change, la page le prend sans qu'on recharge, et reste où l'on était.
+  let version = null, garde = null;
+  function restyler(d) {
+    if (!d) return;
+    for (const l of d.querySelectorAll('link[rel~="stylesheet"]')) { const u = new URL(l.href); if (u.origin === location.origin) { u.searchParams.set("essai", version.styles); l.href = u; } }
+    for (const f of d.querySelectorAll("iframe")) { try { restyler(f.contentDocument); } catch (x) { /* une page d'une autre origine */ } }
+  }
+  async function suivre() {
+    const r = await fetch("version.json", { cache: "no-store" });
+    if (!r.ok) return;
+    const n = await r.json(), a = version;
+    version = n;
+    if (!a || JSON.stringify(a) === JSON.stringify(n)) return;
+    if (a.reste === n.reste && a.releve === n.releve) { for (const f of [app, ...document.querySelectorAll(".a-part iframe")]) restyler(f.contentDocument); return; }
+    // Le monde du faux Mac passe à la page neuve : l'écran où l'on était en vient. Un relevé neuf, ou la vraie app, font foi.
+    const f = app.contentWindow?.FAUX_MAC;
+    garde = a.releve === n.releve && f && window.FAUX_MAC.constructor === app.contentWindow.FauxMac && !f.vrai ? JSON.stringify(f.monde) : null;
+    app.contentWindow.location.reload();
+  }
+  const reprendre = () => { if (garde) { Object.assign(FAUX_MAC.monde, JSON.parse(garde)); garde = null; FAUX_MAC.rafraichir(); } };
+
+  app.onload = () => { if (m) { fermerAPart(); vus = sans = faites = 0; reprendre(); for (const [a, n] of Object.entries(choisies)) FAUX_MAC.choisir(a, n); if (m.aPart.length) accorderAPart(); document.documentElement.dataset.pret = lieu; } };
+  addEventListener("resize", () => m && poser());
+  /// Pour qui pilote : les mêmes états, par leur nom.
+  window.FENETRE = { aller, pleineTaille, volet: ouvrirVolet, issue, remplir, issues: () => ({ ...choisies }), seul: (oui) => { seul = oui; }, taille: (l, h) => { pleineTaille(false); voulue = [l, h]; poser(); }, etat };
+
+  fetch("fenetre.json").then((r) => r.json()).then((d) => {
+    m = d; voulue = [...m.taille];
+    preparer();
+    if (m.aPart.length) setInterval(accorderAPart, 100);
+    if (m.vif) { const tour = () => suivre().catch(() => {}).finally(() => setTimeout(tour, REGARD)); tour(); }
+    document.title = m.nom;
+    const [x0, y0, x1, y1] = m.feux;
+    Object.assign($("feux").style, { left: x0 + "px", top: y0 + "px", width: x1 - x0 + "px", height: y1 - y0 + "px" });
+    hauteur = y0 + y1; fen.style.setProperty("--volet", hauteur + "px");
+    const l = new URLSearchParams(location.search).get("lieu");
+    aller(m.lieux.includes(l) ? l : m.lieux[0]);
+  });
+}
+</script>
+</body>
+</html>

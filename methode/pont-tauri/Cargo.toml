@@ -1,0 +1,21 @@
+[package]
+name = "duppel"
+version = "0.0.0"
+edition = "2021"
+description = "Le banc de Düppel pour une application Tauri : l'app se laisse interroger ligne par ligne, sans rien montrer."
+publish = false
+
+[dependencies]
+serde_json = "1"
+tauri = { version = "2", default-features = false, features = ["wry"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSButton", "NSControl", "NSGraphics", "NSResponder", "NSView", "NSWindow", "NSRunningApplication"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSGeometry", "NSString"] }
+
+# Hors de macOS : de quoi vérifier le cœur sans Mac, sous Linux (WebKitGTK). Les versions de Tauri, celles de 2.x qui en ont deux :
+# l'extension prend celles que l'app a déjà, sans la faire changer de version de Tauri.
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+gtk = ">=0.18, <0.20"
+webkit2gtk = ">=2, <4"
