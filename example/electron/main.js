@@ -1,7 +1,7 @@
 // The example app built with Electron: the same interface and the same contract as the Swift one, with a core in JavaScript.
 //
 //     electron .                                                the app
-//     electron . --banc --data <taches.json> --time <ISO 8601>  hidden, on made-up data, at a frozen time
+//     electron . --banc --data <tasks.json> --time <ISO 8601>  hidden, on made-up data, at a frozen time
 //
 // One channel per object and per action (ipcMain.handle), named as in the contract, as in any Electron app. An object that
 // changes goes out to every window, on a channel named after it.
@@ -9,7 +9,7 @@ const { app, BrowserWindow, ipcMain, shell } = require("electron");
 const fs = require("fs");
 const path = require("path");
 const duppel = require("../../methode/pont-electron");
-const { Tasks, Rejected, WATCHED, ACTIONS } = require("./coeur");
+const { Tasks, Rejected, WATCHED, ACTIONS } = require("./core");
 
 const option = (name) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : undefined; };
 const data = option("--data") && JSON.parse(fs.readFileSync(option("--data"), "utf8"));
@@ -47,7 +47,7 @@ function syncWindows(list) {
   for (const id of wanted.filter((id) => !detached.has(id))) {
     const w = makeWindow({ title: "Task", width: 400, height: 440, minWidth: 300, minHeight: 300 });
     detached.set(id, w);
-    w.loadFile(page("tache.html"), { query: { id } });
+    w.loadFile(page("task.html"), { query: { id } });
     // Closed by the person: the core learns of it, and the list follows.
     w.on("close", () => act((t) => t["task.closeDetached"]({ id })));
   }

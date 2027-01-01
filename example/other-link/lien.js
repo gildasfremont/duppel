@@ -1,4 +1,4 @@
-// The adapter from this app's link to the method's shape, and back (see methode/fake-mac.js). It is only used by the test.
+// The adapter from this app's link to the method's shape, and back (see method/fake-mac.js). It is only used by the test.
 window.LIEN = {
   entrant(m) {
     const geste = { get: "lire", watch: "suivre", do: "faire", unwatch: "oublier" }[m.type];

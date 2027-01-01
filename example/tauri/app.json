@@ -3,17 +3,17 @@
     "target/debug/tasks-tauri",
     "--banc",
     "--data",
-    "../data/taches.json",
+    "../data/tasks.json",
     "--time",
     "2030-05-14T09:00:00Z"
   ],
   "tauri": true,
   "interface": "..",
   "entry": "tauri/interface/index.html",
-  "contract": "../contract/contrat.json",
-  "checks": "../contract/essais.json",
-  "recording": "releve.json",
-  "rules": "../contract/regles.js",
+  "contract": "../contract/contract.json",
+  "checks": "../contract/checks.json",
+  "recording": "recording.json",
+  "rules": "../contract/rules.js",
   "scope": {
     "core": [
       "src",
@@ -35,7 +35,7 @@
   ],
   "extraWindows": {
     "detached task": {
-      "entry": "tauri/interface/tache.html?id=$id",
+      "entry": "tauri/interface/task.html?id=$id",
       "object": "detached",
       "close": {
         "action": "task.closeDetached",
@@ -52,7 +52,7 @@
     "text": {
       "normal": {},
       "enlarged": {
-        "script": "../contract/texte-agrandi.js"
+        "script": "../contract/text-enlarged.js"
       }
     }
   },

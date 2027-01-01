@@ -4,21 +4,21 @@
     ".",
     "--banc",
     "--data",
-    "../data/taches.json",
+    "../data/tasks.json",
     "--time",
     "2030-05-14T09:00:00Z"
   ],
   "electron": true,
   "interface": "..",
   "entry": "electron/interface/index.html",
-  "contract": "../contract/contrat.json",
-  "checks": "../contract/essais.json",
-  "recording": "releve.json",
-  "rules": "../contract/regles.js",
+  "contract": "../contract/contract.json",
+  "checks": "../contract/checks.json",
+  "recording": "recording.json",
+  "rules": "../contract/rules.js",
   "scope": {
     "core": [
       "main.js",
-      "coeur.js",
+      "core.js",
       "preload.js",
       "package.json",
       "package-lock.json",
@@ -35,7 +35,7 @@
   ],
   "extraWindows": {
     "detached task": {
-      "entry": "electron/interface/tache.html?id=$id",
+      "entry": "electron/interface/task.html?id=$id",
       "object": "detached",
       "close": {
         "action": "task.closeDetached",
@@ -52,7 +52,7 @@
     "text": {
       "normal": {},
       "enlarged": {
-        "script": "../contract/texte-agrandi.js"
+        "script": "../contract/text-enlarged.js"
       }
     }
   },

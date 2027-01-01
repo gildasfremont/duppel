@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tasks</title>
+<link rel="stylesheet" href="tasks.css">
+<link rel="stylesheet" href="outside.css">
+</head>
+<body>
+<div id="app">
+  <nav id="side" aria-label="Lists"></nav>
+  <header id="top">
+    <button id="back" aria-label="Back">‹</button>
+    <button id="forward" aria-label="Forward">›</button>
+    <h1 id="title"></h1>
+    <input id="search" type="search" placeholder="Search" aria-label="Search">
+    <button id="dictate"></button>
+    <button id="send">Send…</button>
+  </header>
+  <main id="center"></main>
+  <aside id="detail" aria-label="Detail" hidden></aside>
+  <div id="bar"></div>
+</div>
+<div id="layers"></div>
+<div id="outside"></div>
+<script src="pont.js"></script>
+<script src="tasks.js"></script>
+<script src="outside.js"></script>
+</body>
+</html>

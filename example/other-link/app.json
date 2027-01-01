@@ -1,13 +1,13 @@
 {
-  "launch": ["../.build/debug/Taches", "--banc", "--data", "../data/taches.json", "--time", "2030-05-14T09:00:00Z", "--interface", "../interface"],
+  "launch": ["../.build/debug/Taches", "--banc", "--data", "../data/tasks.json", "--time", "2030-05-14T09:00:00Z", "--interface", "../interface"],
   "interface": "..",
   "entry": "other-link/index.html",
   "link": {"name": "tasks", "adapter": "lien.js"},
   "served": ["/thumbnails/"],
-  "contract": "../contract/contrat.json",
-  "checks": "../contract/essais.json",
-  "recording": "../contract/releve.json",
-  "rules": "../contract/regles.js",
+  "contract": "../contract/contract.json",
+  "checks": "../contract/checks.json",
+  "recording": "../contract/recording.json",
+  "rules": "../contract/rules.js",
   "scope": {
     "core": ["../Sources", "../Package.swift", "../../methode/pont"],
     "noEffect": ["../data"],

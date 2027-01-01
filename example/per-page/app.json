@@ -1,12 +1,12 @@
 {
-  "launch": ["../.build/debug/Taches", "--banc", "--data", "../data/taches.json", "--time", "2030-05-14T09:00:00Z", "--interface", "../interface"],
+  "launch": ["../.build/debug/Taches", "--banc", "--data", "../data/tasks.json", "--time", "2030-05-14T09:00:00Z", "--interface", "../interface"],
   "interface": "..",
   "entry": "per-page/index.html",
   "fakeMac": ["faux-mac.js"],
   "pages": {"names": "object", "shown": "screen.view"},
-  "contract": "../contract/contrat.json",
-  "recording": "../contract/releve.json",
-  "rules": "../contract/regles.js",
+  "contract": "../contract/contract.json",
+  "recording": "../contract/recording.json",
+  "rules": "../contract/rules.js",
   "fullScreen": {"object": "window", "field": "fullScreen"},
   "shapes": {"window": {"size": [1080, 700], "clicks": 1}, "smallest": {"size": "min"}}
 }

@@ -179,7 +179,7 @@ fn a_part(mut reste: Vec<WebviewWindow>, mut dites: Vec<Value>, fini: Fini) {
     texte(&w, move |t| { d["texte"] = t; dites.push(d); a_part(reste, dites, fini) });
 }
 
-/// A page's URL, relative to the interface as the manifest writes it: "tache.html?id=n1".
+/// A page's URL, relative to the interface as the manifest writes it: "task.html?id=n1".
 fn adresse(w: &WebviewWindow) -> String {
     w.url().map(|u| u.path().trim_start_matches('/').to_owned() + &u.query().map(|q| format!("?{q}")).unwrap_or_default()).unwrap_or_default()
 }

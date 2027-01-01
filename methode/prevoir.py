@@ -1,7 +1,11 @@
-# Former name, kept so that projects set up before keep working.
-import runpy, sys
+# Former place of method/plan.py, kept so that projects set up before keep working.
+import importlib, runpy, sys
 from pathlib import Path
+CIBLE = Path(__file__).resolve().parent.parent / "method" / "plan.py"
 if __name__ == "__main__":
-    runpy.run_path(str(Path(__file__).with_name("plan.py")), run_name="__main__")
+    sys.path[0] = str(CIBLE.parent)
+    runpy.run_path(str(CIBLE), run_name="__main__")
 else:
-    sys.modules[__name__] = __import__("plan")
+    sys.path.insert(0, str(CIBLE.parent))
+    del sys.modules[__name__]
+    sys.modules[__name__] = importlib.import_module(CIBLE.stem)

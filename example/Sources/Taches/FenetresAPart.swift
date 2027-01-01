@@ -10,7 +10,7 @@ import Pont
 
     /// `show`: no on the bench, where the windows exist without ever coming on screen.
     init(core: Tasks, pont: Pont, interface: URL, show: Bool) {
-        (self.core, self.pont, self.page, self.show) = (core, pont, interface.appendingPathComponent("tache.html"), show)
+        (self.core, self.pont, self.page, self.show) = (core, pont, interface.appendingPathComponent("task.html"), show)
         let before = pont.change
         pont.change = { before(); self.sync() }
         core.bringBack = { [weak self] id in if show { self?.open[id]?.fenetre.makeKeyAndOrderFront(nil) } }

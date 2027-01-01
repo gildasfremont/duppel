@@ -1,7 +1,7 @@
 //! The example app built with Tauri: the same interface and the same contract as the Swift one, with a core in Rust.
 //!
-//!     tasks-tauri [--data <taches.json>]                             the app
-//!     tasks-tauri --banc --data <taches.json> --time <ISO 8601>      hidden, on made-up data, at a frozen time
+//!     tasks-tauri [--data <tasks.json>]                             the app
+//!     tasks-tauri --banc --data <tasks.json> --time <ISO 8601>      hidden, on made-up data, at a frozen time
 //!
 //! One command per object and per action, as in any Tauri app. An object that changes goes out to every window, in an event
 //! named after it.
@@ -38,7 +38,7 @@ fn sync_windows(app: &AppHandle, detached: &Value) {
     }
     for label in wanted.iter().filter(|n| app.get_webview_window(n).is_none()) {
         let id = label["task-".len()..].to_owned();
-        let w = WebviewWindowBuilder::new(app, label, WebviewUrl::App(format!("tauri/interface/tache.html?id={id}").into()))
+        let w = WebviewWindowBuilder::new(app, label, WebviewUrl::App(format!("tauri/interface/task.html?id={id}").into()))
             .title("Task").inner_size(400.0, 440.0).min_inner_size(300.0, 300.0)
             .visible(!duppel::essai()).focused(!duppel::essai());
         let w = no_title(w).build();

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Düppel</title>
+<style>
+/* An app's branches, one page each. The test page (window.html) fills the rest. */
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { font: 13px/1.35 system-ui, sans-serif; color: #17191d; background: #3b3f47; display: grid; grid-template-rows: auto auto 1fr; }
+[hidden] { display: none !important; }
+nav { display: flex; align-items: flex-end; gap: 2px; padding: 8px 10px 0; background: #dfe2e7; overflow-x: auto; }
+nav select { font: inherit; font-weight: 600; height: 30px; margin: 0 8px 4px 0; border: 1px solid #aeb4bf; border-radius: 7px; background: #fff; padding: 0 6px; flex: none; }
+nav a { flex: 0 1 230px; min-width: 110px; padding: 7px 12px 8px; border-radius: 9px 9px 0 0; color: #3c424c; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+nav a:hover { background: #ebedf1; }
+nav a[aria-current] { background: #fff; color: #17191d; font-weight: 600; }
+nav a.alert::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 7px; border-radius: 50%; background: #c8501e; }
+:focus-visible { outline: 2px solid #1d5fd1; outline-offset: -2px; }
+#bar { display: flex; align-items: center; gap: 14px; min-height: 36px; padding: 4px 14px; background: #fff; }
+#bar p { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #4a515c; }
+#bar p b { color: #17191d; }
+#bar button { flex: none; font: inherit; height: 28px; padding: 0 10px; border: 1px solid #aeb4bf; border-radius: 7px; background: #fff; color: inherit; cursor: pointer; }
+#bar button.alert { border-color: #c8501e; color: #9c3a12; font-weight: 600; }
+main { position: relative; min-height: 0; }
+iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
+iframe.shown { visibility: visible; }
+#empty { position: absolute; inset: 0; display: grid; place-content: center; padding: 30px; text-align: center; color: #fff; font-size: 15px; }
+#panel { position: absolute; z-index: 5; top: 6px; right: 14px; width: 420px; max-width: calc(100% - 28px); max-height: calc(100% - 12px); overflow: auto; padding: 16px; display: grid; gap: 14px; background: #fff; border-radius: 10px; box-shadow: 0 10px 34px #0007; }
+#panel h2 { font-size: 15px; }
+#panel label { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; cursor: pointer; }
+#panel label small { grid-column: 2; }
+#panel small { color: #5c636e; font-size: 12px; overflow-wrap: anywhere; }
+#panel li { margin-top: 8px; overflow-wrap: anywhere; } #panel ul { list-style: none; padding: 0; } #panel li small { display: block; }
+</style>
+</head>
+<body>
+<nav aria-label="Branches"><select id="apps" aria-label="App" hidden></select></nav>
+<div id="bar"><p id="status" role="status"></p><button id="choose" aria-expanded="false" aria-controls="panel" hidden></button></div>
+<main><p id="empty">Opening…</p><div id="panel" role="group" aria-label="Combined work" hidden></div></main>
+<script>
+{
+  const $ = (id) => document.getElementById(id), nav = document.querySelector("nav"), REGARD = 2000, TOGETHER = "together";
+  let S = { apps: [] }, R = {}, frames = new Map(), chosen = {}, drawn = "";
+  const el = (n, p = {}, ...c) => { const e = Object.assign(document.createElement(n), p); e.append(...c); return e; };
+  // The URL says which page: #app/branch. “Together” is not a branch, it has its own form: #app.
+  const here = () => { const [a, ...b] = location.hash.slice(1).split("/"); return { app: a, page: b.length ? decodeURIComponent(b.join("/")) : TOGETHER, together: !b.length }; };
+  const app = () => S.apps.find((a) => a.key === here().app) || S.apps[0];
+  const title = (b) => b.said.join(", ") || b.branch;
+  const nameOf = (a, key) => { const b = a.branches.find((x) => x.key === key); return b ? title(b) : key; };
+  const age = (t) => { const m = Math.max(0, Math.floor((Date.now() / 1000 - t) / 60)); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 2880 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} days ago`; };
+  const named = (l) => l.slice(0, 3).map((f) => f.split("/").pop()).join(", ") + (l.length > 3 ? ` and ${l.length - 3} more` : "");
+
+  async function ask(m) {
+    const r = await fetch("open", { method: "POST", headers: { "Content-Type": "application/json", "X-Duppel": "1" }, body: JSON.stringify(m) });
+    return r.json();
+  }
+  function tabs(a) {
+    const o = here(), l = [{ says: "Together", href: `#${a.key}`, current: o.together, title: "All work in progress, combined", alert: R[a.key]?.leftOut?.length }];
+    if (!a.main || (a.branches.length < 2 && !o.together)) l.pop();
+    for (const b of a.branches) l.push({ says: title(b), href: `#${a.key}/${encodeURIComponent(b.key)}`, current: !o.together && o.page === b.key, title: `Branch ${b.key}` });
+    const key = JSON.stringify([l, S.apps.map((x) => [x.key, x.name])]);
+    if (key === drawn) return;
+    drawn = key;
+    const focused = document.activeElement?.getAttribute?.("href");
+    nav.querySelectorAll("a").forEach((x) => x.remove());
+    for (const x of l) { const n = el("a", { href: x.href, title: x.title, textContent: x.says, className: x.alert ? "alert" : "" }); if (x.current) n.setAttribute("aria-current", "page"); nav.append(n); if (x.href === focused) n.focus(); }
+    $("apps").hidden = S.apps.length < 2;
+    $("apps").replaceChildren(...S.apps.map((x) => el("option", { value: x.key, textContent: x.name, selected: x.key === a.key })));
+  }
+  function say(a, r) {
+    const o = here(), p = $("status"), b = a.branches.find((x) => x.key === o.page);
+    if (o.together) {
+      const n = r?.combined?.length || 0;
+      p.replaceChildren(el("b", { textContent: n ? `${n} ${n > 1 ? "pieces of work combined" : "piece of work"} on ${a.main}` : `${a.main}, no other work` }), r?.leftOut?.length ? ` · ${r.leftOut.length} left out, in conflict` : "");
+    } else if (b) {
+      p.replaceChildren(el("b", { textContent: b.key }), " · " + [b.here ? "live, from this computer" : `last pushed ${age(b.when)}`, b.separate && `separate: ${b.separate}`, b.done && "done", b.files.length && `touches ${named(b.files)}`].filter(Boolean).join(" · "));
+    }
+    p.title = [p.textContent, b?.files.join("\n"), a.lag && `Not refreshed: ${a.lag}`].filter(Boolean).join("\n");
+    if (a.lag && !(b && b.here)) p.append(" · not refreshed");
+    const c = $("choose"), wrong = (r?.leftOut?.length || 0) + (r?.crossed?.length || 0);
+    c.hidden = !o.together;
+    c.textContent = r?.leftOut?.length ? `Conflicts · ${r.leftOut.length}` : wrong ? `To Check · ${wrong}` : "Choose Work";
+    c.classList.toggle("alert", !!r?.leftOut?.length);
+    if (!o.together) fold(false);
+    document.title = `${o.together ? "Together" : b ? title(b) : o.page} · ${a.name}`;
+  }
+  function panel(a, r) {
+    const l = a.branches.filter((b) => b.branch !== a.main), combined = chosen[a.key] || l.filter((b) => b.announced && !b.separate).map((b) => b.key);
+    const boxes = l.map((b) => {
+      const c = el("input", { type: "checkbox", checked: combined.includes(b.key) });
+      c.onchange = () => { chosen[a.key] = l.map((x) => x.key).filter((x) => (x === b.key ? c.checked : combined.includes(x))); show(); };
+      return el("label", {}, c, title(b), el("small", { textContent: [b.key, b.separate && `separate: ${b.separate}`, !b.announced && "not announced"].filter(Boolean).join(" · ") }));
+    });
+    const list = (h, x) => x.length ? [el("div", {}, el("h2", { textContent: h }), el("ul", {}, ...x))] : [];
+    $("panel").replaceChildren(
+      ...list("In Conflict", (r?.leftOut || []).map((x) => el("li", {}, `“${nameOf(a, x.key)}” conflicts with “${nameOf(a, x.with)}”`, el("small", { textContent: `Left out. Same lines changed: ${x.files.join(", ")}` })))),
+      ...list("To Check", (r?.crossed || []).map((x) => el("li", {}, `“${nameOf(a, x.keys[0])}” and “${nameOf(a, x.keys[1])}” change the same files`, el("small", { textContent: x.files.join(", ") })))),
+      el("h2", { textContent: "Combined Work" }), ...(boxes.length ? boxes : [el("small", { textContent: "No other work in progress." })]));
+  }
+  const fold = (open) => { $("panel").hidden = !open; $("choose").setAttribute("aria-expanded", open); };
+  $("choose").onclick = () => fold($("panel").hidden);
+  addEventListener("keydown", (e) => { if (e.key === "Escape") fold(false); });
+  addEventListener("blur", () => setTimeout(() => document.activeElement?.tagName === "IFRAME" && fold(false)));
+  $("apps").onchange = () => { location.hash = $("apps").value; };
+
+  let turn = 0, last = "";
+  async function show() {
+    const a = app(), n = ++turn;
+    if (!a) { $("empty").textContent = "No app open."; return; }
+    if (!here().app || here().app !== a.key) { history.replaceState(null, "", `#${a.key}`); }
+    const o = here();
+    tabs(a);
+    const r = await ask(o.together ? { app: a.key, with: chosen[a.key] ?? null } : { app: a.key, page: o.page });
+    if (n !== turn) return;
+    if (o.together) { R[a.key] = r; const key = JSON.stringify([a.branches, r]); if (key !== last) { last = key; panel(a, r); } }
+    tabs(a); say(a, r);
+    $("empty").hidden = !r.error;
+    if (r.error) $("empty").textContent = r.error;
+    // One frame per page, kept: you come back to a branch where you left it. The page keeps itself up to date.
+    if (r.port && !frames.has(r.port)) { const f = el("iframe", { title: document.title, src: `http://${location.hostname}:${r.port}/essai/window.html` }); frames.set(r.port, f); document.querySelector("main").prepend(f); }
+    for (const [p, f] of frames) f.classList.toggle("shown", p === r.port);
+  }
+  async function look() {
+    try { S = await (await fetch("state.json", { cache: "no-store" })).json(); await show(); }
+    catch (x) { $("empty").hidden = false; $("empty").textContent = "The test page is closed. A session reopens it with window.py."; for (const f of frames.values()) f.classList.remove("shown"); }
+    setTimeout(look, REGARD);
+  }
+  addEventListener("hashchange", () => show().catch(() => {}));
+  look();
+}
+</script>
+</body>
+</html>

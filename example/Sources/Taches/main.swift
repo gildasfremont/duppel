@@ -3,7 +3,7 @@ import Coeur
 import Pont
 
 // Taches --interface <folder>           the app
-// Taches --banc --data <taches.json> --time <ISO 8601 date> --interface <folder>
+// Taches --banc --data <tasks.json> --time <ISO 8601 date> --interface <folder>
 //                                       the hidden app, on made-up data, at a frozen time
 // --page <file>                         the interface's entry page, index.html without it
 // --composed-window                     the window made of five pages, laid out by SwiftUI (FenetreFaite.swift)
@@ -30,7 +30,7 @@ MainActor.assumeIsolated {
     let pont = Pont(core)
     let interface = URL(fileURLWithPath: option("--interface") ?? "interface")
     let composed = CommandLine.arguments.contains("--composed-window")
-    let f = Fenetre(pont: pont, page: interface.appendingPathComponent(composed ? "cadre-cote.html" : option("--page") ?? "index.html"),
+    let f = Fenetre(pont: pont, page: interface.appendingPathComponent(composed ? "frame-side.html" : option("--page") ?? "index.html"),
                     taille: NSSize(width: 1080, height: 700), tailleMin: NSSize(width: 620, height: 440), titre: "Tasks")
     f.pleinEcranChange = { core.fullScreen = $0 }
     if composed { compose(f, core: core, pont: pont, interface: interface) }

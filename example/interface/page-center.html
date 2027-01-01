@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tasks</title>
+<link rel="stylesheet" href="tasks.css">
+<!-- A page of the window that the Swift app composes (app-window.json): the task list, the action bar and a task's menu. The
+     detail is another page, which the Swift app lays next to it, or over it when the window is narrow. -->
+<style>
+html #app { display: block; }
+html #center { height: 100%; }
+html #bar { left: 14px; max-width: calc(100% - 28px); }
+html #app.open #center { display: block; }
+html #app.open #bar { display: flex; }
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="center"></main>
+  <div id="bar"></div>
+</div>
+<div id="menus"></div>
+<script src="pont.js"></script>
+<script src="tasks.js"></script>
+</body>
+</html>

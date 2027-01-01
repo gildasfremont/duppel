@@ -5,7 +5,7 @@ import SwiftUI
 import WebKit
 
 // --composed-window: the same app, whose window is made of five pages, each in its own web view, laid out by SwiftUI.
-// No page contains the others. Düppel rebuilds this window from the placements the bench records (app-fenetre.json).
+// No page contains the others. Düppel rebuilds this window from the placements the bench records (app-window.json).
 
 /// What the layout depends on: the core says it, and the window lays itself out again.
 @MainActor final class WindowLayout: ObservableObject {
@@ -49,10 +49,10 @@ struct Composition: View {
 }
 
 @MainActor func compose(_ f: Fenetre, core: Tasks, pont: Pont, interface: URL) {
-    let pages = ["lists": f.vue, "bar": f.page(interface.appendingPathComponent("page-barre.html")),
-                 "center": f.page(interface.appendingPathComponent("page-centre.html")),
+    let pages = ["lists": f.vue, "bar": f.page(interface.appendingPathComponent("page-bar.html")),
+                 "center": f.page(interface.appendingPathComponent("page-center.html")),
                  "detail": f.page(interface.appendingPathComponent("page-detail.html")),
-                 "layers": f.page(interface.appendingPathComponent("page-calques.html"), transparente: true)]
+                 "layers": f.page(interface.appendingPathComponent("page-layers.html"), transparente: true)]
     let d = WindowLayout()
     let present = { (o: String) in !((try? core.lire(o, [:])) is NSNull) }
     pont.change = {
